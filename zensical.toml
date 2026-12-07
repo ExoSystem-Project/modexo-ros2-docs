@@ -1,0 +1,36 @@
+[project]
+site_name = "ModExo Documentation"
+site_description = "Architecture, operations, and ROS 2 interface reference for the ModExo Orchestrator."
+extra_css = ["assets/site.css"]
+nav = [
+  { "Overview" = "index.md" },
+  { "Orchestrator" = [
+    { "Requirements & Containers" = "orchestrator/requirements.md" },
+    { "Components" = "orchestrator/components.md" },
+    { "Operation & Troubleshooting" = "orchestrator/operation.md" },
+    { "ROS 2 Reference" = [
+      { "Graph & packages" = "orchestrator/ros_reference.md" },
+      { "Parameters & launch files" = "orchestrator/ros_configuration.md" },
+      { "Message & service catalog" = "orchestrator/ros_interfaces.md" },
+    ] },
+  ] },
+  { "Licensing & Credits" = "license.md" },
+]
+
+[project.theme]
+custom_dir = "overrides"
+font = false
+language = "en"
+features = ["content.code.copy", "navigation.sections", "navigation.top", "search.highlight"]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "indigo"
+
+[project.markdown_extensions]
+attr_list = {}
+toc.permalink = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

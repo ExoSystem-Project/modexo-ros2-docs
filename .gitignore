@@ -1,0 +1,6 @@
+.venv/
+.cache/
+site/
+.DS_Store
+__pycache__/
+.qa/
