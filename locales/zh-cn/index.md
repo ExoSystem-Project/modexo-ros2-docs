@@ -1,0 +1,44 @@
+---
+title: 概览
+---
+
+# ModExo Orchestrator { #modexo-orchestrator }
+
+Orchestrator 运行在 Linux 主机上。它接收 EduExo 外骨骼的遥测数据，
+将数据发布到 ROS 2，向兼容客户端提供状态，并协调会话的录制和导出。
+硬件桥接节点负责与设备建立 UDP 通信。嵌入式控制器继续负责本地控制。
+
+[了解各组件](orchestrator/components.md){ .md-button .md-button--primary }
+[检查会话](orchestrator/operation.md){ .md-button }
+[查阅 ROS 接口](orchestrator/ros_reference.md){ .md-button }
+
+## 数据流 { #how-data-flows }
+
+```mermaid
+flowchart TB
+    EXO["EduExo"]
+    ORCH["Orchestrator · ROS 2 Jazzy"]
+    GAME["Game"]
+    DASH["Dashboard"]
+    EXO <-->|"UDP"| ORCH
+    ORCH -->|"ROS-TCP"| GAME
+    ORCH -->|"rosbridge WebSocket"| DASH
+```
+
+ROS **节点**各自承担特定任务。节点通过发布和订阅具名**话题**来交换
+消息流。多个节点直接从 ROS 图读取遥测数据，状态观察节点另外发布
+状态摘要，供其他节点与原始遥测数据一起使用。
+
+[组件指南](orchestrator/components.md#client-and-control-paths)说明了操作员的独立
+HTTPS 通道，以及控制请求发送到设备前的各项检查。可用端点取决于
+[运行配置](orchestrator/requirements.md#runtime-profiles)。
+
+## 文档对应版本 { #documentation-baseline }
+
+本版介绍 **2026 年 12 月 4 日的 Linux 源码交付包**，对应 ROS 源码修订
+`9d5831f1fed668ce5f83269ae59fa08532021a35`。容器在 **Ubuntu 24.04 Noble**
+中运行 **ROS 2 Jazzy**。请先查阅[主机和容器要求](orchestrator/requirements.md)。
+[验证记录](orchestrator/operation.md#verification-record)列出了适用于该版本的结果。
+
+操作示例以已配置的交付包为起点。新的 Linux 安装程序仍在开发中。本文介绍
+Dashboard 和 Game 与 Orchestrator 相连的接口。

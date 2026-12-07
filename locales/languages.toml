@@ -1,0 +1,126 @@
+[en]
+name = "English"
+lang = "en"
+theme_language = "en"
+site_name = "ModExo Documentation"
+site_description = "Architecture, operations, and ROS 2 interface reference for the ModExo Orchestrator."
+language_label = "Documentation language"
+license_label = "Licensing and credits"
+generator_label = "Made with"
+
+[de]
+name = "Deutsch"
+lang = "de"
+theme_language = "de"
+site_name = "ModExo-Dokumentation"
+site_description = "Architektur, Betrieb und ROS-2-Schnittstellen des ModExo Orchestrator."
+language_label = "Sprache der Dokumentation"
+license_label = "Lizenz und Mitwirkende"
+generator_label = "Erstellt mit"
+
+[de.nav]
+"Overview" = "Übersicht"
+"Requirements & Containers" = "Anforderungen und Container"
+"Components" = "Komponenten"
+"Operation & Troubleshooting" = "Betrieb und Fehlersuche"
+"ROS 2 Reference" = "ROS-2-Referenz"
+"Graph & packages" = "ROS-Graph und Pakete"
+"Parameters & launch files" = "Parameter und Launch-Dateien"
+"Message & service catalog" = "Nachrichten und Dienste"
+"Licensing & Credits" = "Lizenz und Mitwirkende"
+
+[pt-br]
+name = "Português (Brasil)"
+lang = "pt-BR"
+theme_language = "pt-BR"
+site_name = "Documentação ModExo"
+site_description = "Arquitetura, operação e referência de interfaces ROS 2 do ModExo Orchestrator."
+language_label = "Idioma da documentação"
+license_label = "Licença e créditos"
+generator_label = "Criado com"
+
+[pt-br.nav]
+"Overview" = "Visão geral"
+"Requirements & Containers" = "Requisitos e contêineres"
+"Components" = "Componentes"
+"Operation & Troubleshooting" = "Operação e diagnóstico"
+"ROS 2 Reference" = "Referência ROS 2"
+"Graph & packages" = "Grafo ROS e pacotes"
+"Parameters & launch files" = "Parâmetros e arquivos de launch"
+"Message & service catalog" = "Mensagens e serviços"
+"Licensing & Credits" = "Licença e créditos"
+
+[es]
+name = "Español"
+lang = "es"
+theme_language = "es"
+site_name = "Documentación de ModExo"
+site_description = "Arquitectura, operación y referencia de interfaces ROS 2 del ModExo Orchestrator."
+language_label = "Idioma de la documentación"
+license_label = "Licencia y créditos"
+generator_label = "Creado con"
+
+[es.nav]
+"Overview" = "Descripción general"
+"Requirements & Containers" = "Requisitos y contenedores"
+"Components" = "Componentes"
+"Operation & Troubleshooting" = "Operación y diagnóstico"
+"ROS 2 Reference" = "Referencia de ROS 2"
+"Graph & packages" = "Grafo ROS y paquetes"
+"Parameters & launch files" = "Parámetros y archivos de lanzamiento"
+"Message & service catalog" = "Mensajes y servicios"
+"Licensing & Credits" = "Licencia y créditos"
+
+[zh-cn]
+name = "简体中文"
+lang = "zh-Hans"
+theme_language = "zh"
+site_name = "ModExo 文档"
+site_description = "ModExo Orchestrator 的架构、操作与 ROS 2 接口参考。"
+language_label = "文档语言"
+license_label = "许可与致谢"
+generator_label = "采用"
+
+[zh-cn.nav]
+"Overview" = "概览"
+"Orchestrator" = "编排器"
+"Requirements & Containers" = "要求与容器"
+"Components" = "组件"
+"Operation & Troubleshooting" = "操作与故障排查"
+"ROS 2 Reference" = "ROS 2 参考"
+"Graph & packages" = "ROS 图与软件包"
+"Parameters & launch files" = "参数与启动文件"
+"Message & service catalog" = "消息与服务"
+"Licensing & Credits" = "许可与致谢"
+
+[de.dependency_labels]
+"Build tool" = "Build-Werkzeug"
+"Build" = "Build"
+"Runtime" = "Laufzeit"
+"Shared" = "Gemeinsam"
+"Test" = "Test"
+"Interface group" = "Schnittstellengruppe"
+
+[pt-br.dependency_labels]
+"Build tool" = "Ferramenta de compilação"
+"Build" = "Compilação"
+"Runtime" = "Execução"
+"Shared" = "Compartilhada"
+"Test" = "Teste"
+"Interface group" = "Grupo de interfaces"
+
+[es.dependency_labels]
+"Build tool" = "Herramienta de compilación"
+"Build" = "Compilación"
+"Runtime" = "Ejecución"
+"Shared" = "Compartida"
+"Test" = "Prueba"
+"Interface group" = "Grupo de interfaces"
+
+[zh-cn.dependency_labels]
+"Build tool" = "构建工具"
+"Build" = "构建"
+"Runtime" = "运行时"
+"Shared" = "共享"
+"Test" = "测试"
+"Interface group" = "接口组"

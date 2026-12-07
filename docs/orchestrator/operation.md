@@ -13,10 +13,12 @@ Run the following commands in separate terminals.
 
 **Terminal 1 — start and follow logs**
 
+<!-- shared: mock_start -->
 ```bash
 bash scripts/manage.sh start
 bash scripts/manage.sh logs
 ```
+<!-- /shared -->
 
 Use `start` when there is no container for this extraction. If it is already
 running, follow its logs. Use the guarded `recreate` when replacing a stopped
@@ -24,17 +26,20 @@ container or applying a profile change.
 
 **Terminal 2 — check availability and inspect the graph**
 
+<!-- shared: mock_status -->
 ```bash
 bash scripts/manage.sh health
 bash scripts/manage.sh status
 bash scripts/manage.sh shell
 ```
+<!-- /shared -->
 
 `health` exits successfully when the recording-library service can be reached.
 `status` lists the graph and reports gateway status in this profile. Inside
 `shell`, which loads the Jazzy environment and the matching workspace overlay,
 use read-only ROS commands.
 
+<!-- shared: mock_inspect -->
 ```bash
 printenv ROS_DISTRO ROS_DOMAIN_ID ROS_AUTOMATIC_DISCOVERY_RANGE
 ros2 node list
@@ -44,6 +49,7 @@ timeout 10s ros2 topic echo /eduexo/unity/telemetry --once
 timeout 10s ros2 topic hz /eduexo_mock/telemetry
 ros2 interface show eduexo_interfaces/msg/ExoTelemetry
 ```
+<!-- /shared -->
 
 Expect Jazzy, domain 44 and localhost discovery under the default mock
 configuration. When data are flowing, the acquisition and relay samples should
@@ -62,19 +68,23 @@ player test.
 
 Finish any active REC and use the original extraction to stop its runtime.
 
+<!-- shared: profile_stop -->
 ```bash
 bash scripts/manage.sh stop
 ```
+<!-- /shared -->
 
 In `.env`, set `MODEXO_MODE` to `replay` or `library`, with
 `MODEXO_ROS_DOMAIN_ID=42` and `MODEXO_TCP_PORT=10000` for the documented
 defaults. Use the guarded commands to bring up the selected profile.
 
+<!-- shared: profile_restart -->
 ```bash
 bash scripts/manage.sh config
 bash scripts/manage.sh recreate
 bash scripts/manage.sh logs
 ```
+<!-- /shared -->
 
 For replay, inspect `/eduexo_replay/telemetry` while playback is in progress.
 The fixture is played once and stops publishing at EOF. After the last sample,
@@ -84,10 +94,12 @@ output retains its default name.
 For library mode, run `bash scripts/manage.sh health`, then enter
 `bash scripts/manage.sh shell` to list sessions from the library service.
 
+<!-- shared: library_list -->
 ```bash
 ros2 service call /eduexo/recording/library eduexo_interfaces/srv/RecordingCommand \
   "{operation: list, request_json: '{}'}"
 ```
+<!-- /shared -->
 
 A successful response contains a `sessions` list, which can be empty, and a
 host recording root. Use completed session IDs when inspecting or exporting
@@ -113,11 +125,13 @@ groups in either hardware profile.
 
 **Terminal 1 — start the configured hardware profile and keep logs visible**
 
+<!-- shared: hardware_start -->
 ```bash
 bash scripts/manage.sh config
 bash scripts/manage.sh recreate
 bash scripts/manage.sh logs
 ```
+<!-- /shared -->
 
 Look for `Type=0 (Idle)`, `Send=63` and the six requested groups. The typed
 profile uses Type 0 for Idle. Its `Send=63` label describes acquisition
@@ -126,9 +140,11 @@ ongoing acquisition process.
 
 **Terminal 2 — run the passive full-acquisition gate**
 
+<!-- shared: hardware_check -->
 ```bash
 bash scripts/manage.sh check
 ```
+<!-- /shared -->
 
 The check subscribes for six seconds to the raw ROS telemetry, the Unity
 relay, dedicated IMU, bridge diagnostics and `SystemState`. It checks

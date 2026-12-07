@@ -20,6 +20,7 @@ experiment. The typed JSON control loop uses its own 20 ms timer.
 
 Owns UDP peer and bind settings, acquisition rates and units. The final rows configure the separate legacy mode path.
 
+<!-- shared: hardware_bridge -->
 | Parameter | Declared default |
 | --- | --- |
 | `remote_ip` | `""` |
@@ -48,60 +49,68 @@ Owns UDP peer and bind settings, acquisition rates and units. The final rows con
 | `control_enabled` | `false` |
 | `local_stop_verified` | `false` |
 | `mode_feedback_verified` | `false` |
-| `control_minimum_rad` | `NaN (unset)` |
-| `control_maximum_rad` | `NaN (unset)` |
-| `control_velocity_rad_s` | `NaN (unset)` |
-| `control_torque_nm` | `NaN (unset)` |
+| `control_minimum_rad` | `NaN` |
+| `control_maximum_rad` | `NaN` |
+| `control_velocity_rad_s` | `NaN` |
+| `control_torque_nm` | `NaN` |
 | `command_ttl_s` | `0.1` |
 | `telemetry_timeout_s` | `0.5` |
 | `reference_timeout_s` | `0.5` |
 | `control_period_s` | `0.01` |
 | `transition_timeout_s` | `2.0` |
+<!-- /shared -->
 
 ### `isolated_motor_bridge`
 
 Inherits the hardware bridge parameters. Adds two markers for the separate isolated diagnostic.
 
+<!-- shared: isolated_motor_bridge -->
 | Parameter | Declared default |
 | --- | --- |
 | `motor_isolated_probe` | `true` |
 | `motor_isolated_probe_version` | `2` |
+<!-- /shared -->
 
 ### `fake_monitor`
 
 Observes the synthetic joint stream in the standalone demonstration.
 
+<!-- shared: fake_monitor -->
 | Parameter | Declared default |
 | --- | --- |
 | `timeout_s` | `0.5` |
 | `report_period_s` | `1.0` |
 | `watchdog_period_s` | `0.05` |
 | `joint_name` | `'elbow_joint'` |
+<!-- /shared -->
 
 ### `telemetry_monitor`
 
 Observes typed acquisition or replay data. Each profile overrides the expected source as needed.
 
+<!-- shared: telemetry_monitor -->
 | Parameter | Declared default |
 | --- | --- |
 | `timeout_s` | `0.5` |
 | `report_period_s` | `1.0` |
 | `watchdog_period_s` | `0.05` |
 | `expected_source` | `'replay'` |
+<!-- /shared -->
 
 ### `mode_orchestrator`
 
 Configures the experimental legacy controller and its required source, limits and timing.
 
+<!-- shared: mode_orchestrator -->
 | Parameter | Declared default |
 | --- | --- |
 | `control_enabled` | `false` |
 | `local_stop_verified` | `false` |
 | `mode_feedback_verified` | `false` |
-| `control_minimum_rad` | `NaN (unset)` |
-| `control_maximum_rad` | `NaN (unset)` |
-| `control_velocity_rad_s` | `NaN (unset)` |
-| `control_torque_nm` | `NaN (unset)` |
+| `control_minimum_rad` | `NaN` |
+| `control_maximum_rad` | `NaN` |
+| `control_velocity_rad_s` | `NaN` |
+| `control_torque_nm` | `NaN` |
 | `command_ttl_s` | `0.1` |
 | `telemetry_timeout_s` | `0.5` |
 | `reference_timeout_s` | `0.5` |
@@ -109,21 +118,25 @@ Configures the experimental legacy controller and its required source, limits an
 | `transition_timeout_s` | `2.0` |
 | `expected_source` | `'udp_mock'` |
 | `input_namespace` | `'eduexo_mock'` |
+<!-- /shared -->
 
 ### `session_exporter`
 
 Reads the selected source's sessions. The host path is included in export metadata when supplied.
 
+<!-- shared: session_exporter -->
 | Parameter | Declared default |
 | --- | --- |
 | `recording_root` | `'/recordings'` |
 | `expected_source` | `'hardware'` |
 | `host_recording_root` | `""` |
+<!-- /shared -->
 
 ### `session_recorder`
 
 Selects the input namespace, source and recording location and sets writer queue size and split interval.
 
+<!-- shared: session_recorder -->
 | Parameter | Declared default |
 | --- | --- |
 | `input_namespace` | `'eduexo'` |
@@ -131,22 +144,26 @@ Selects the input namespace, source and recording location and sets writer queue
 | `recording_root` | `'/recordings'` |
 | `queue_capacity` | `1024` |
 | `split_seconds` | `60.0` |
+<!-- /shared -->
 
 ### `state_orchestrator`
 
 Selects the acquisition source for the passive state summary and its startup rate and timeout.
 
+<!-- shared: state_orchestrator -->
 | Parameter | Declared default |
 | --- | --- |
 | `input_namespace` | `'eduexo'` |
 | `expected_source` | `'hardware'` |
 | `state_rate_hz` | `10.0` |
 | `timeout_s` | `0.5` |
+<!-- /shared -->
 
 ### `fake_exo_state_publisher`
 
 Generates a synthetic sine wave for the standalone JointState demonstration.
 
+<!-- shared: fake_exo_state_publisher -->
 | Parameter | Declared default |
 | --- | --- |
 | `publish_rate_hz` | `50.0` |
@@ -154,22 +171,26 @@ Generates a synthetic sine wave for the standalone JointState demonstration.
 | `amplitude_rad` | `0.4363323129985824` |
 | `period_s` | `6.0` |
 | `joint_name` | `'elbow_joint'` |
+<!-- /shared -->
 
 ### `semantic_state_scenario`
 
 Publishes fixture state on an isolated topic.
 
+<!-- shared: semantic_state_scenario -->
 | Parameter | Declared default |
 | --- | --- |
 | `output_topic` | `'/eduexo_test/system_state'` |
 | `exercise_mode` | `0` |
 | `connection_status` | `'OK'` |
 | `cycle_period_s` | `0.0` |
+<!-- /shared -->
 
 ### `testdata_replay`
 
 Schedules playback from the input file, with polling, diagnostic and compatibility-output timing.
 
+<!-- shared: testdata_replay -->
 | Parameter | Declared default |
 | --- | --- |
 | `data_file` | `""` |
@@ -179,11 +200,13 @@ Schedules playback from the input file, with polling, diagnostic and compatibili
 | `report_period_s` | `1.0` |
 | `timeout_s` | `0.5` |
 | `joint_name` | `'elbow_joint'` |
+<!-- /shared -->
 
 ### `unity_bridge`
 
 Selects the input/output topics, source and rate for the reliable telemetry relay.
 
+<!-- shared: unity_bridge -->
 | Parameter | Declared default |
 | --- | --- |
 | `input_topic` | `'/eduexo/telemetry'` |
@@ -191,15 +214,18 @@ Selects the input/output topics, source and rate for the reliable telemetry rela
 | `expected_source` | `'hardware'` |
 | `publish_rate_hz` | `50.0` |
 | `timeout_s` | `0.5` |
+<!-- /shared -->
 
 ### `server`
 
 Vendored TCP server defaults. The handover launch passes the loopback address and the profile's port.
 
+<!-- shared: server -->
 | Parameter | Declared default |
 | --- | --- |
 | `ROS_IP` | `'0.0.0.0'` |
 | `ROS_TCP_PORT` | `10000` |
+<!-- /shared -->
 
 ## Launch arguments
 
@@ -209,6 +235,7 @@ The table under each launch gives its source defaults before handover overrides.
 
 Bridge and monitor. Hardware YAML is applied before explicit launch overrides. Typed hardware selects degree input.
 
+<!-- shared: hardware_telemetry_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `remote_ip` | `REQUIRED` |
@@ -219,27 +246,32 @@ Bridge and monitor. Hardware YAML is applied before explicit launch overrides. T
 | `recording_root` | `/recordings` |
 | `json_firmware_compatible` | `false` |
 | `local_stop_verified` | `false` |
+<!-- /shared -->
 
 ### `json_control_mock.launch.py`
 
 Separate loopback JSON experiment with optional coordinator. Wire choices are `json_v1` and `eduexo_json_6g_v1`.
 
+<!-- shared: json_control_mock_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `wire_profile` | `json_v1` |
 | `calibration_path` | `REQUIRED` |
 | `start_coordinator` | `true` |
 | `network_helper_root` | `/opt/modexo/deployment/common` |
+<!-- /shared -->
 
 ### `json_control_test.launch.py`
 
 JSON mock with a Unity relay and TCP link. Wire choices match the mock launch.
 
+<!-- shared: json_control_test_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `wire_profile` | `json_v1` |
 | `calibration_path` | `REQUIRED` |
 | `network_helper_root` | `/opt/modexo/deployment/common` |
+<!-- /shared -->
 
 ### `mode_bench.launch.py`
 
@@ -251,25 +283,30 @@ This launch declares no arguments.
 
 Standalone rosbag2 CLI recording of the chosen sensor namespace.
 
+<!-- shared: record_telemetry_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `namespace` | `eduexo_replay` |
 | `bag_directory` | `REQUIRED` |
+<!-- /shared -->
 
 ### `recording_library.launch.py`
 
 Recording exporter and loopback TCP endpoint without acquisition.
 
+<!-- shared: recording_library_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `recording_root` | `/recordings` |
 | `host_recording_root` | `""` |
 | `tcp_port` | `10000` |
+<!-- /shared -->
 
 ### `session_observation.launch.py`
 
 Passive state observer, on-demand recorder and exporter.
 
+<!-- shared: session_observation_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `input_namespace` | `eduexo` |
@@ -278,39 +315,47 @@ Passive state observer, on-demand recorder and exporter.
 | `host_recording_root` | `""` |
 | `state_rate_hz` | `10.0` |
 | `timeout_s` | `0.5` |
+<!-- /shared -->
 
 ### `synthetic_demo.launch.py`
 
 Synthetic JointState publisher and monitor.
 
+<!-- shared: synthetic_demo_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `namespace` | `eduexo` |
 | `publish_rate_hz` | `50.0` |
+<!-- /shared -->
 
 ### `telemetry_monitor.launch.py`
 
 Receive-only telemetry monitor. Source options are `replay`, `hardware` and `udp_mock`.
 
+<!-- shared: telemetry_monitor_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `namespace` | `eduexo_replay` |
 | `expected_source` | `replay` |
+<!-- /shared -->
 
 ### `testdata_replay.launch.py`
 
 File playback and telemetry monitor. A file path is required.
 
+<!-- shared: testdata_replay_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `data_file` | `REQUIRED` |
 | `namespace` | `eduexo_replay` |
 | `speed` | `1.0` |
+<!-- /shared -->
 
 ### `udp_mock.launch.py`
 
 Local UDP fixture, bridge and monitor. The packaged handover supplies its own UDP port defaults.
 
+<!-- shared: udp_mock_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `namespace` | `eduexo_mock` |
@@ -318,11 +363,13 @@ Local UDP fixture, bridge and monitor. The packaged handover supplies its own UD
 | `local_port` | `20210` |
 | `pause_after_s` | `15` |
 | `pause_duration_s` | `1` |
+<!-- /shared -->
 
 ### `unity_debug.launch.py`
 
 Validated telemetry relay and TCP endpoint.
 
+<!-- shared: unity_debug_launch -->
 | Argument | Launch default |
 | --- | --- |
 | `input_topic` | `/eduexo/telemetry` |
@@ -332,6 +379,7 @@ Validated telemetry relay and TCP endpoint.
 | `tcp_port` | `10000` |
 | `publish_rate_hz` | `50.0` |
 | `timeout_s` | `0.5` |
+<!-- /shared -->
 
 ### `endpoint.py`
 
@@ -343,6 +391,7 @@ This launch declares no arguments.
 
 These declarations come from the pinned package manifests. The image's actual APT inventory is recorded by `manage.sh versions`.
 
+<!-- shared: package_dependencies -->
 | Package | Build type | Dependencies |
 | --- | --- | --- |
 | `eduexo_bringup` | `ament_python` | **Build tool** `ament_python`<br>**Runtime** `ament_index_python`, `launch`, `launch_ros`, `eduexo_sim`, `eduexo_hardware_bridge`, `eduexo_interfaces`, `rosbag2`, `eduexo_monitoring`, `eduexo_unity_bridge`, `eduexo_orchestrator`, `ros_tcp_endpoint`<br>**Test** `python3-pytest`, `rclpy` |
@@ -353,3 +402,4 @@ These declarations come from the pinned package manifests. The image's actual AP
 | `eduexo_sim` | `ament_python` | **Build tool** `ament_python`<br>**Runtime** `rclpy`, `eduexo_orchestrator`, `rcl_interfaces`, `sensor_msgs`, `eduexo_hardware_bridge`, `eduexo_interfaces`<br>**Test** `python3-pytest` |
 | `eduexo_unity_bridge` | `ament_python` | **Build tool** `ament_python`<br>**Runtime** `rclpy`, `eduexo_interfaces`, `rcl_interfaces`, `eduexo_hardware_bridge`<br>**Test** `python3-pytest` |
 | `ros_tcp_endpoint` | `ament_python` | **Build tool** `ament_python`<br>**Runtime** `rclpy`<br>**Test** `ament_copyright`, `ament_flake8`, `ament_pep257`, `python3-pytest` |
+<!-- /shared -->

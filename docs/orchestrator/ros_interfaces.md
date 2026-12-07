@@ -26,6 +26,7 @@ physical movement.
 
 Legacy bridge receipt with command identity and an acceptance reason. It has no measurement of physical execution.
 
+<!-- shared: commandreceipt -->
 ```text
 std_msgs/Header header
 string request_id
@@ -34,11 +35,13 @@ uint64 telemetry_sequence
 bool sent
 string reason
 ```
+<!-- /shared -->
 
 ### `ControlCommand`
 
 Short-lived legacy control command issued for a specific source and session.
 
+<!-- shared: controlcommand -->
 ```text
 std_msgs/Header header
 string request_id
@@ -53,22 +56,26 @@ uint64 telemetry_sequence
 float64 valid_for_s
 string issuer
 ```
+<!-- /shared -->
 
 ### `ControlReference`
 
 Legacy control reference with requester identity, angle and reference lease.
 
+<!-- shared: controlreference -->
 ```text
 std_msgs/Header header
 string request_id
 float64 target_rad
 bool paused
 ```
+<!-- /shared -->
 
 ### `ExoCalibration`
 
 Revisioned shared calibration context and commanded-reference limits in radians.
 
+<!-- shared: exocalibration -->
 ```text
 std_msgs/Header header
 string source
@@ -80,11 +87,13 @@ bool capturing
 bool has_minimum
 bool has_maximum
 ```
+<!-- /shared -->
 
 ### `ExoDeviceState`
 
 Effective peer and acquisition session, transition status and recorder readiness.
 
+<!-- shared: exodevicestate -->
 ```text
 std_msgs/Header header
 string source
@@ -102,11 +111,13 @@ string error
 bool recorder_ready
 string recorder_status
 ```
+<!-- /shared -->
 
 ### `ExoTelemetry`
 
 Typed acquisition with host reception identity, device uptime when present, radians, raw values and availability flags.
 
+<!-- shared: exotelemetry -->
 ```text
 std_msgs/Header header
 string source
@@ -138,11 +149,13 @@ float64[3] acceleration_m_s2
 float64[3] angular_velocity_rad_s
 string raw_packet
 ```
+<!-- /shared -->
 
 ### `GameEvent`
 
 Discrete Game event with run identity and optional contextual metadata.
 
+<!-- shared: gameevent -->
 ```text
 std_msgs/Header header
 uint64 sequence
@@ -150,11 +163,13 @@ string event_type
 string context_json
 eduexo_interfaces/GameSample snapshot
 ```
+<!-- /shared -->
 
 ### `GameSample`
 
 Periodic Game observation with run identity, sequence, Game time and optional EXO context.
 
+<!-- shared: gamesample -->
 ```text
 std_msgs/Header header
 string game_run_id
@@ -176,11 +191,13 @@ string exo_session_id
 uint64 exo_sequence
 builtin_interfaces/Time exo_stamp
 ```
+<!-- /shared -->
 
 ### `JsonTransmissionStatus`
 
 Bridge transmission phase, payload, blocked control generation and acceptance/RTT observations.
 
+<!-- shared: jsontransmissionstatus -->
 ```text
 std_msgs/Header header
 string source
@@ -210,11 +227,13 @@ uint32 last_id
 bool has_last_id_progress
 float64 last_id_age_ms
 ```
+<!-- /shared -->
 
 ### `ModeControlState`
 
 Legacy mode controller state, reference and transition reason.
 
+<!-- shared: modecontrolstate -->
 ```text
 std_msgs/Header header
 string observer_id
@@ -237,11 +256,13 @@ uint64 control_ticks
 uint64 late_ticks
 float64 observed_rate_hz
 ```
+<!-- /shared -->
 
 ### `NormalizedControlIntent`
 
 Expiring normalized intent with authority, source/session, calibration context, reference and Gain.
 
+<!-- shared: normalizedcontrolintent -->
 ```text
 std_msgs/Header header
 string issuer
@@ -261,11 +282,13 @@ string reason
 float64 valid_for_s
 bool armed
 ```
+<!-- /shared -->
 
 ### `RecordingStatus`
 
 Writer state with recorder/session identity, sequence and storage status.
 
+<!-- shared: recordingstatus -->
 ```text
 std_msgs/Header header
 string recorder_id
@@ -279,11 +302,13 @@ uint64 dropped
 bool complete
 string message
 ```
+<!-- /shared -->
 
 ### `SystemState`
 
 Passive observation of source connectivity, session and requested/reported mode context.
 
+<!-- shared: systemstate -->
 ```text
 int8 UNKNOWN=-1
 int8 IDLE=0
@@ -305,6 +330,7 @@ uint64 received
 uint64 rejected
 string reason
 ```
+<!-- /shared -->
 
 ## Services
 
@@ -312,6 +338,7 @@ string reason
 
 Request a CSV or TXT export from a closed session and receive its relative output path.
 
+<!-- shared: exportrecording -->
 ```text
 string session_id
 string format
@@ -320,11 +347,13 @@ bool success
 string output_directory
 string message
 ```
+<!-- /shared -->
 
 ### `ManageExoCalibration`
 
 Request a bounded shared-calibration metadata operation and receive its status or response.
 
+<!-- shared: manageexocalibration -->
 ```text
 string operation
 string owner
@@ -334,11 +363,13 @@ bool success
 string message
 string response_json
 ```
+<!-- /shared -->
 
 ### `RecordingCommand`
 
 Dispatch a named metadata or recording operation with a JSON payload. Supported operations depend on the service provider.
 
+<!-- shared: recordingcommand -->
 ```text
 string operation
 string request_json
@@ -347,11 +378,13 @@ bool success
 string response_json
 string message
 ```
+<!-- /shared -->
 
 ### `RequestMode`
 
 Request a mode in the legacy experiment. The response indicates service acceptance.
 
+<!-- shared: requestmode -->
 ```text
 std_msgs/Header header
 string request_id
@@ -364,11 +397,13 @@ bool accepted
 string request_id
 string reason
 ```
+<!-- /shared -->
 
 ### `SelectExoDevice`
 
 Choose a confirmed IPv4 using the current source/session and expected revision.
 
+<!-- shared: selectexodevice -->
 ```text
 string request_id
 string source
@@ -382,11 +417,13 @@ string session_id
 uint64 revision
 string ipv4
 ```
+<!-- /shared -->
 
 ### `StartRecording`
 
 Request a recording with selected groups and configuration. Fresh recorder status confirms writer startup.
 
+<!-- shared: startrecording -->
 ```text
 string[] groups
 string configuration_json
@@ -395,14 +432,17 @@ bool success
 string session_id
 string message
 ```
+<!-- /shared -->
 
 ### `StopRecording`
 
 Request finalization for a specific recording session.
 
+<!-- shared: stoprecording -->
 ```text
 string session_id
 ---
 bool success
 string message
 ```
+<!-- /shared -->
