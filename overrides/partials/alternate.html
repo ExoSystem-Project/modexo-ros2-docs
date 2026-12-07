@@ -1,0 +1,28 @@
+{% if page and page.url != "404.html" %}
+  {% set root = "." | url %}
+  {% if root[-1:] == "/" %}
+    {% set root = root[:-1] %}
+  {% endif %}
+  {% if config.extra.edition_prefix %}
+    {% set root = root ~ "/.." %}
+  {% endif %}
+  {% set site_base = root ~ "/" %}
+  {% set destination = page.url %}
+{% else %}
+  {% set site_base = config.extra.site_root or "/" %}
+  {% set destination = "" %}
+{% endif %}
+<details class="doc-language-menu">
+  <summary class="doc-language-menu__trigger md-header__button md-icon" aria-label="{{ config.extra.language_label }}">
+    {% set icon = config.theme.icon.alternate or "material/translate" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+    <span class="doc-language-menu__code">{{ config.extra.edition | upper }}</span>
+  </summary>
+  <ul class="doc-language-menu__options">
+    {% for edition in config.extra.editions %}
+      <li>
+        <a href="{{ site_base ~ edition.prefix ~ destination }}" lang="{{ edition.lang }}" hreflang="{{ edition.lang }}"{% if edition.id == config.extra.edition %} aria-current="true"{% endif %}>{{ edition.name }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</details>

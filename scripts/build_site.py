@@ -74,6 +74,9 @@ def build_edition(work, edition, details, index, source_pages, site_root):
     if site_root:
         config["site_url"] = f"{site_root}{prefix}"
     config["extra"] = {
+        # Enable the theme's header slot. The custom menu reads editions instead
+        # of an alternate-link list, so the theme leaves hreflang to main.html.
+        "alternate": True,
         "editions": index,
         "edition": edition,
         "edition_prefix": prefix,

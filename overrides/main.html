@@ -9,22 +9,3 @@
     <link rel="alternate" hreflang="x-default" href="{{ config.extra.site_root ~ page.url }}">
   {% endif %}
 {% endblock %}
-
-{% block content %}
-  {% if config.extra.editions %}
-    {% set root = "." | url %}
-    {% if config.extra.edition_prefix %}
-      {% set root = root ~ "/.." %}
-    {% endif %}
-    <nav class="doc-languages" aria-label="{{ config.extra.language_label }}">
-      <ul>
-        {% for edition in config.extra.editions %}
-          <li>
-            <a href="{{ root ~ "/" ~ edition.prefix ~ page.url }}" lang="{{ edition.lang }}" hreflang="{{ edition.lang }}"{% if edition.id == config.extra.edition %} aria-current="true"{% endif %}>{{ edition.name }}</a>
-          </li>
-        {% endfor %}
-      </ul>
-    </nav>
-  {% endif %}
-  {{ super() }}
-{% endblock %}

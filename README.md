@@ -21,7 +21,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open `http://localhost:8000/`. The generated static site is in `site/`.
 English is at the site root. The other editions use `de/`, `pt-br/`, `es/`
-and `zh-cn/`. The language selector opens the corresponding page.
+and `zh-cn/`. The language selector at the upper right opens the corresponding page.
 
 English pages and common assets live in `docs/`. Translated pages live in
 `locales/<edition>/` with the same Markdown filenames. `zensical.toml`
