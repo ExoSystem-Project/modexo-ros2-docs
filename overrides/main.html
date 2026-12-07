@@ -2,6 +2,7 @@
 
 {% block extrahead %}
   {{ super() }}
+  <script src="{{ 'assets/theme_preference.js' | url }}" data-edition-prefix="{{ config.extra.edition_prefix | d('') }}"></script>
   {% if config.extra.site_root and page and page.url != "404.html" %}
     {% for edition in config.extra.editions %}
       <link rel="alternate" hreflang="{{ edition.lang }}" href="{{ config.extra.site_root ~ edition.prefix ~ page.url }}">

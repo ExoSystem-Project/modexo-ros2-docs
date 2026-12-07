@@ -69,6 +69,9 @@ def build_edition(work, edition, details, index, source_pages, site_root):
     config["site_name"] = details["site_name"]
     config["site_description"] = details["site_description"]
     config["theme"]["language"] = details["theme_language"]
+    palette_labels = {"default": details["switch_to_dark"], "slate": details["switch_to_light"]}
+    for option in config["theme"]["palette"]:
+        option["toggle"]["name"] = palette_labels[option["scheme"]]
     config["nav"] = translate_navigation(config["nav"], details.get("nav", {}))
     prefix = "" if edition == "en" else f"{edition}/"
     if site_root:
