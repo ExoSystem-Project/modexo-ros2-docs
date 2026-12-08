@@ -9,14 +9,14 @@ según las condiciones de la licencia.
 ## Atribución { #attribution }
 
 Al compartir el material, atribuya la autoría a los autores y colaboradores
-del proyecto de conectividad ModExo/EduExo dentro de 6G-life. Conserve los
+del proyecto ExoSystem dentro de 6G-life. Conserve los
 créditos individuales que acompañen el material, enlace a la página original
 y a la licencia e indique los cambios, incluidas las traducciones.
 
 Puede usar este modelo de atribución.
 
-> [Documentación de ModExo](index.md), de los autores y colaboradores del
-> proyecto de conectividad ModExo/EduExo dentro de 6G-life, bajo la licencia
+> [Documentación de ExoSystem](index.md), de los autores y colaboradores del
+> proyecto ExoSystem dentro de 6G-life, bajo la licencia
 > [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).
 
 Use como fuente la dirección de la página que ha reutilizado.

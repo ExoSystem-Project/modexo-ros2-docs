@@ -9,15 +9,15 @@ und übersetzen, auch für kommerzielle Zwecke.
 ## Namensnennung { #attribution }
 
 Nennen Sie bei der Weitergabe die Autorinnen, Autoren und Mitwirkenden
-des ModExo/EduExo-Konnektivitätsprojekts innerhalb von 6G-life. Übernehmen
+des ExoSystem-Projekts innerhalb von 6G-life. Übernehmen
 Sie die mit dem Material angegebenen persönlichen Namensnennungen und
 verlinken Sie die Originalseite und die Lizenz. Kennzeichnen Sie Änderungen,
 einschließlich Übersetzungen.
 
 So kann die Namensnennung aussehen.
 
-> [ModExo-Dokumentation](index.md), von den Autorinnen, Autoren und
-> Mitwirkenden des ModExo/EduExo-Konnektivitätsprojekts innerhalb von 6G-life,
+> [ExoSystem-Dokumentation](index.md), von den Autorinnen, Autoren und
+> Mitwirkenden des ExoSystem-Projekts innerhalb von 6G-life,
 > lizenziert unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
 
 Verwenden Sie als Quellenlink die Adresse der Seite, die Sie übernommen haben.

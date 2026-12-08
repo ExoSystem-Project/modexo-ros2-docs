@@ -18,9 +18,11 @@ installation_tutorial:
 
 # Downloads para Linux { #linux-downloads }
 
-Instale o ModExo pelo tutorial guiado ou [consulte todas as releases Linux](#linux-releases).
+Instale o ExoSystem pelo tutorial guiado ou [consulte todas as releases Linux](#linux-releases).
 
-## Instale o ModExo v0.3.0-rc.1 em um PC { #installation-tutorial }
+Os instaladores da v0.3.0-rc.1 distribuem os aplicativos do ExoSystem. O menu do Ubuntu usa os nomes originais com o prefixo ModExo para essa versão.
+
+## Instale o ExoSystem v0.3.0-rc.1 em um PC { #installation-tutorial }
 
 Este tutorial cobre o Orchestrator, o Dashboard e o Game com dados simulados. A instalação e a primeira abertura foram testadas no Ubuntu Desktop 22.04.5 com Docker, imagens correspondentes e pré-requisitos já instalados. A última etapa inclui a recuperação de um erro de encerramento da rc.1 publicada.
 

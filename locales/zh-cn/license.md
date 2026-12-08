@@ -6,13 +6,13 @@
 
 ## 署名 { #attribution }
 
-分享本材料时，应注明 6G-life 框架下 ModExo/EduExo 连接项目的
+分享本材料时，应注明 6G-life 框架下 ExoSystem 项目的
 作者和贡献者。请保留材料中已有的个人署名，链接至原始页面和许可协议，并标明
 包括翻译在内的改动。
 
 可参考以下署名示例。
 
-> [ModExo 文档](index.md)，由 6G-life 框架下 ModExo/EduExo 连接项目的作者
+> [ExoSystem 文档](index.md)，由 6G-life 框架下 ExoSystem 项目的作者
 > 和贡献者编写，采用
 > [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 许可。
 

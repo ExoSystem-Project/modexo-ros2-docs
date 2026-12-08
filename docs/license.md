@@ -9,14 +9,14 @@ under the license conditions.
 ## Attribution { #attribution }
 
 When sharing this material, credit the authors and contributors to the
-ModExo/EduExo connectivity project within 6G-life. Include any individual
+ExoSystem project within 6G-life. Include any individual
 credits supplied with the material, link to the original page and the
 license, and indicate any changes, including translations.
 
 Use this credit line as a model.
 
-> [ModExo Documentation](index.md), by the authors and contributors to the
-> ModExo/EduExo connectivity project within 6G-life, licensed under
+> [ExoSystem Documentation](index.md), by the authors and contributors to the
+> ExoSystem project within 6G-life, licensed under
 > [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Replace the documentation link with the address of the page you reused.

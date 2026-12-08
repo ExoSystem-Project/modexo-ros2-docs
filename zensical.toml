@@ -1,6 +1,6 @@
 [project]
-site_name = "ModExo Documentation"
-site_description = "Architecture, operations, and ROS 2 interface reference for the ModExo Orchestrator."
+site_name = "ExoSystem Documentation"
+site_description = "Public documentation for ExoSystem, a 6G-life project on connected wearable robotics."
 extra_css = ["assets/site.css"]
 nav = [
   { "Overview" = "index.md" },

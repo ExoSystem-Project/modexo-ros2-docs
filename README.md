@@ -1,11 +1,16 @@
-# ModExo documentation
+# ExoSystem documentation
 
-This repository contains the ModExo Orchestrator documentation in English,
-German, Brazilian Portuguese, Spanish and Simplified Chinese. It describes the ROS 2 Jazzy runtime in the 4 December 2026 Linux
-source handover, which declares source revision
-`9d5831f1fed668ce5f83269ae59fa08532021a35`. The development repository contains
-the implementation. You can build and move this site independently of that
-repository.
+ExoSystem is a 6G-life connectivity project developing a software ecosystem for
+upper- and lower-limb exoskeletons. This repository publishes the ExoSystem
+documentation in English, German, Brazilian Portuguese, Spanish and
+Simplified Chinese. It covers the ROS 2 Orchestrator, the clinician Dashboard
+and the rehabilitation Game.
+
+Development and testing used EduExo hardware and ModExo prototypes. ModExo
+hardware is still in development. The technical reference describes the ROS 2
+Jazzy runtime in the 4 December 2026 Linux source handover, which declares source
+revision `9d5831f1fed668ce5f83269ae59fa08532021a35`. The development repository
+contains the implementation. You can build and move this site independently.
 
 ## Build and preview
 

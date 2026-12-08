@@ -2,10 +2,11 @@
 title: 概览
 ---
 
-# ModExo Orchestrator { #modexo-orchestrator }
+# ExoSystem { #modexo-orchestrator }
 
-这是 6G-life 框架下使用 ModExo 和 EduExo 的连接项目公开文档，涵盖
-ROS 2 Orchestrator、Dashboard、Game 和外骨骼硬件。本版从 Orchestrator 开始。
+ExoSystem 是 6G-life 框架下的连接项目，旨在为上肢和下肢外骨骼构建软件生态系统。本文档介绍 ExoSystem 架构，并提供 ROS 2 Orchestrator 的技术参考、临床 Dashboard 和康复 Game 的使用指南。
+
+开发和测试使用了 EduExo 硬件和 ModExo 原型。ModExo 硬件仍在开发中。接口和测试结果适用于各页面所述的软硬件配置。
 
 Orchestrator 运行在 Linux 主机上。它接收 EduExo 外骨骼的遥测数据，
 将数据发布到 ROS 2，向兼容客户端提供状态，并协调会话的录制和导出。

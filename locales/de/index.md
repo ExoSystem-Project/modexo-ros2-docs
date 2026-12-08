@@ -2,11 +2,11 @@
 title: Übersicht
 ---
 
-# ModExo Orchestrator { #modexo-orchestrator }
+# ExoSystem { #modexo-orchestrator }
 
-Öffentliche Dokumentation eines 6G-life-Konnektivitätsprojekts mit ModExo
-und EduExo. Sie umfasst den ROS-2-Orchestrator, das Dashboard, das Game
-und die Exoskelett-Hardware. Diese Ausgabe beginnt mit dem Orchestrator.
+ExoSystem ist ein 6G-life-Konnektivitätsprojekt, das ein Software-Ökosystem für Exoskelette der oberen und unteren Extremitäten entwickelt. Diese Dokumentation beschreibt die ExoSystem-Architektur mit einer technischen Referenz zum ROS-2-Orchestrator und Anleitungen zum klinischen Dashboard und zum Rehabilitationsspiel.
+
+Für Entwicklung und Tests kamen EduExo-Hardware und ModExo-Prototypen zum Einsatz. Die ModExo-Hardware befindet sich noch in der Entwicklung. Die Schnittstellen und Testergebnisse beziehen sich auf die auf der jeweiligen Seite beschriebenen Hardware- und Softwarekonfigurationen.
 
 Der Orchestrator läuft auf einem Linux-Host. Er empfängt Telemetrie vom
 EduExo-Exoskelett, veröffentlicht sie in ROS 2, stellt Statusinformationen für
