@@ -30,4 +30,19 @@
     <p><a href="https://github.com/{{ config.extra.github_releases_repository }}/releases">{{ labels.browse }}</a></p>
     <script defer src="{{ 'assets/linux_releases.js' | url }}"></script>
   {% endif %}
+  {% if page.meta.installation_tutorial %}
+    {% set labels = page.meta.installation_tutorial %}
+    <template data-installation-controls>
+      <div class="installation-trail">
+        <ol class="installation-trail__steps" role="list" aria-label="{{ labels.navigation }}" data-installation-steps></ol>
+        <p class="installation-trail__progress" aria-live="polite" data-installation-progress="{{ labels.progress }}"></p>
+        <div data-installation-panels></div>
+        <div class="installation-trail__actions">
+          <button type="button" class="md-button" data-installation-previous>{{ labels.previous }}</button>
+          <button type="button" class="md-button md-button--primary" data-installation-next>{{ labels.next }}</button>
+        </div>
+      </div>
+    </template>
+    <script defer src="{{ 'assets/installation_trail.js' | url }}"></script>
+  {% endif %}
 {% endblock %}

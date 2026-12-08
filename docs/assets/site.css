@@ -147,3 +147,116 @@ a.doc-github-link:hover {
 .md-typeset .release-card__links {
   margin: 0.55rem 0 0;
 }
+
+.installation-trail {
+  scroll-margin-block-start: 4rem;
+}
+
+.md-typeset .installation-trail ol.installation-trail__steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.md-typeset .installation-trail ol.installation-trail__steps > li {
+  position: relative;
+  flex: 1 0 1.2rem;
+  margin: 0;
+}
+
+.installation-trail__steps > li:not(:last-child)::after {
+  position: absolute;
+  inset: 50% -50% auto 50%;
+  border-block-start: 2px dashed var(--md-default-fg-color--light);
+  content: "";
+}
+
+.installation-trail__steps > li.is-before-current::after {
+  border-color: var(--md-primary-fg-color);
+  border-block-start-style: solid;
+}
+
+.installation-trail__steps button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-block-size: 2.2rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.installation-trail__steps button::after {
+  inline-size: 0.72rem;
+  block-size: 0.72rem;
+  border: 2px solid var(--md-default-fg-color--light);
+  border-radius: 50%;
+  background: var(--md-default-bg-color);
+  content: "";
+}
+
+.installation-trail__steps .is-before-current button::after,
+.installation-trail__steps button[aria-current="step"]::after {
+  border-color: var(--md-primary-fg-color);
+  background: var(--md-primary-fg-color);
+}
+
+.installation-trail__steps button[aria-current="step"]::after {
+  outline: 2px solid var(--md-primary-fg-color);
+  outline-offset: 3px;
+}
+
+.installation-trail__steps button:hover::after {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 3px;
+}
+
+.installation-trail button:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+}
+
+.md-typeset .installation-trail__progress {
+  margin-block: 0 0.5rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.installation-trail__panel {
+  min-inline-size: 0;
+  padding: 0.8rem clamp(0.55rem, 3vw, 1rem);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.45rem;
+}
+
+.installation-trail__panel[hidden] {
+  display: none;
+}
+
+.md-typeset .installation-trail__panel > h3 {
+  margin-block-start: 0;
+  scroll-margin-block-start: 7rem;
+}
+
+.md-typeset .installation-trail__panel .md-code__button[data-md-type="copy"] {
+  color: var(--md-primary-fg-color);
+}
+
+.installation-trail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 0.5rem;
+}
+
+.md-typeset .installation-trail__actions > button:not(.md-button--primary):not(:disabled) {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .installation-trail__actions > button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
