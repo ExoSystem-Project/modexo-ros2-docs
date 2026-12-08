@@ -4,6 +4,10 @@ title: Übersicht
 
 # ModExo Orchestrator { #modexo-orchestrator }
 
+Öffentliche Dokumentation eines 6G-life-Konnektivitätsprojekts mit ModExo
+und EduExo. Sie umfasst den ROS-2-Orchestrator, das Dashboard, das Game
+und die Exoskelett-Hardware. Diese Ausgabe beginnt mit dem Orchestrator.
+
 Der Orchestrator läuft auf einem Linux-Host. Er empfängt Telemetrie vom
 EduExo-Exoskelett, veröffentlicht sie in ROS 2, stellt Statusinformationen für
 kompatible Clients bereit und koordiniert die Aufzeichnung und den Export von

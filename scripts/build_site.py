@@ -76,7 +76,7 @@ def build_edition(work, edition, details, index, source_pages, site_root):
     prefix = "" if edition == "en" else f"{edition}/"
     if site_root:
         config["site_url"] = f"{site_root}{prefix}"
-    config["extra"] = {
+    config.setdefault("extra", {}).update({
         # Enable the theme's header slot. The custom menu reads editions instead
         # of an alternate-link list, so the theme leaves hreflang to main.html.
         "alternate": True,
@@ -84,10 +84,11 @@ def build_edition(work, edition, details, index, source_pages, site_root):
         "edition": edition,
         "edition_prefix": prefix,
         "language_label": details["language_label"],
+        "github_organization_label": details["github_organization_label"],
         "license_label": details["license_label"],
         "generator_label": details["generator_label"],
         "site_root": site_root,
-    }
+    })
 
     prepare_content(work / "docs", edition, details, source_pages)
     shutil.copytree(SOURCE / "assets", work / "docs" / "assets")

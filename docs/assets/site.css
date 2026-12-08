@@ -87,7 +87,18 @@
   font-weight: 700;
 }
 
-.doc-language-menu :focus-visible {
+a.doc-github-link {
+  order: 2;
+  flex: none;
+  color: var(--md-default-fg-color);
+}
+
+a.doc-github-link:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.doc-language-menu :focus-visible,
+.doc-github-link:focus-visible {
   outline: 2px solid var(--md-accent-fg-color);
   outline-offset: -2px;
 }

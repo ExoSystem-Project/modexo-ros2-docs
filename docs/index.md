@@ -4,6 +4,10 @@ title: Overview
 
 # ModExo Orchestrator
 
+Public documentation for a 6G-life connectivity project using ModExo and EduExo,
+covering the ROS 2 Orchestrator, Dashboard, Game, and exoskeleton hardware.
+This edition starts with the Orchestrator.
+
 The Orchestrator runs on a Linux host. It receives telemetry from the EduExo
 exoskeleton, publishes it in ROS 2, exposes state to compatible clients and
 coordinates session recording and export. The hardware bridge owns the

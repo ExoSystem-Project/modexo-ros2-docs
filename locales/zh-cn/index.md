@@ -4,6 +4,9 @@ title: 概览
 
 # ModExo Orchestrator { #modexo-orchestrator }
 
+这是 6G-life 框架下使用 ModExo 和 EduExo 的连接项目公开文档，涵盖
+ROS 2 Orchestrator、Dashboard、Game 和外骨骼硬件。本版从 Orchestrator 开始。
+
 Orchestrator 运行在 Linux 主机上。它接收 EduExo 外骨骼的遥测数据，
 将数据发布到 ROS 2，向兼容客户端提供状态，并协调会话的录制和导出。
 硬件桥接节点负责与设备建立 UDP 通信。嵌入式控制器继续负责本地控制。

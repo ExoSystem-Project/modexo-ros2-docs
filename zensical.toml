@@ -17,6 +17,9 @@ nav = [
   { "Licensing & Credits" = "license.md" },
 ]
 
+[project.extra]
+github_organization_url = "https://github.com/ExoSystem-Project"
+
 [project.theme]
 custom_dir = "overrides"
 font = false
