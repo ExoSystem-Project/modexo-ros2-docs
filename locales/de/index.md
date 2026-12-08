@@ -14,7 +14,8 @@ kompatible Clients bereit und koordiniert die Aufzeichnung und den Export von
 Sitzungen. Die Hardware-Bridge verwaltet die UDP-Verbindung zum Gerät. Die
 lokale Regelung verbleibt beim eingebetteten Controller.
 
-[Komponenten verstehen](orchestrator/components.md){ .md-button .md-button--primary }
+[Für Linux herunterladen](downloads.md){ .md-button .md-button--primary }
+[Komponenten verstehen](orchestrator/components.md){ .md-button }
 [Sitzung prüfen](orchestrator/operation.md){ .md-button }
 [ROS-Schnittstelle finden](orchestrator/ros_reference.md){ .md-button }
 
@@ -50,6 +51,5 @@ verwendet **ROS 2 Jazzy auf Ubuntu 24.04 Noble**. Beginnen Sie mit den
 Der [Prüfnachweis](orchestrator/operation.md#verification-record) zeigt, welche
 Ergebnisse für diesen Stand vorliegen.
 
-Die Betriebsbeispiele setzen ein konfiguriertes Quellpaket voraus. Der neue
-Linux-Installer ist in Entwicklung. Dashboard und Game werden hier an ihren
-Schnittstellen zum Orchestrator beschrieben.
+Linux-Installer finden Sie unter [Downloads](downloads.md). Die
+Betriebsbeispiele dieser Ausgabe setzen ein konfiguriertes Quellpaket voraus.

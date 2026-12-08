@@ -4,6 +4,7 @@ site_description = "Architecture, operations, and ROS 2 interface reference for 
 extra_css = ["assets/site.css"]
 nav = [
   { "Overview" = "index.md" },
+  { "Downloads" = "downloads.md" },
   { "Orchestrator" = [
     { "Requirements & Containers" = "orchestrator/requirements.md" },
     { "Components" = "orchestrator/components.md" },
@@ -19,6 +20,7 @@ nav = [
 
 [project.extra]
 github_organization_url = "https://github.com/ExoSystem-Project"
+github_releases_repository = "ExoSystem-Project/modexo-ros2-docs"
 
 [project.theme]
 custom_dir = "overrides"

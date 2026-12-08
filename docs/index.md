@@ -13,7 +13,8 @@ exoskeleton, publishes it in ROS 2, exposes state to compatible clients and
 coordinates session recording and export. The hardware bridge owns the
 device's UDP connection. The embedded controller retains local control.
 
-[Understand the components](orchestrator/components.md){ .md-button .md-button--primary }
+[Download for Linux](downloads.md){ .md-button .md-button--primary }
+[Understand the components](orchestrator/components.md){ .md-button }
 [Verify a session](orchestrator/operation.md){ .md-button }
 [Find a ROS interface](orchestrator/ros_reference.md){ .md-button }
 
@@ -49,6 +50,5 @@ source revision `9d5831f1fed668ce5f83269ae59fa08532021a35`. Its container runs
 The [verification record](orchestrator/operation.md#verification-record)
 describes which results apply to this snapshot.
 
-Operational examples start from a configured handover. The new Linux installer
-is still in development. Dashboard and Game appear here where they connect to
-the Orchestrator.
+See [Downloads](downloads.md) for Linux installers. The operational examples
+in this edition use a configured source handover.

@@ -14,7 +14,8 @@ clientes compatíveis e coordena a gravação e a exportação de sessões.
 A ponte de hardware é responsável pela conexão UDP com o dispositivo.
 O controlador embarcado mantém o controle local.
 
-[Conhecer os componentes](orchestrator/components.md){ .md-button .md-button--primary }
+[Baixar para Linux](downloads.md){ .md-button .md-button--primary }
+[Conhecer os componentes](orchestrator/components.md){ .md-button }
 [Verificar uma sessão](orchestrator/operation.md){ .md-button }
 [Consultar uma interface ROS](orchestrator/ros_reference.md){ .md-button }
 
@@ -50,6 +51,5 @@ O contêiner usa **ROS 2 Jazzy no Ubuntu 24.04 Noble**. Comece pelos
 O [registro de verificações](orchestrator/operation.md#verification-record)
 indica quais resultados se aplicam a esta versão.
 
-Os exemplos de operação partem de um pacote já configurado. O novo instalador
-Linux está em desenvolvimento. Dashboard e Game aparecem nos pontos em que
-se conectam ao Orchestrator.
+Consulte [Downloads](downloads.md) para os instaladores Linux. Os exemplos
+operacionais desta edição partem de um pacote de código-fonte já configurado.

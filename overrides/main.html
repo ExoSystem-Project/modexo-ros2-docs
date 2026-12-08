@@ -10,3 +10,24 @@
     <link rel="alternate" hreflang="x-default" href="{{ config.extra.site_root ~ page.url }}">
   {% endif %}
 {% endblock %}
+
+{% block content %}
+  {{ super() }}
+  {% if page.meta.releases %}
+    {% set labels = page.meta.releases %}
+    <div class="release-list"
+         data-release-list
+         data-repository="{{ config.extra.github_releases_repository }}"
+         data-empty="{{ labels.empty }}"
+         data-unavailable="{{ labels.unavailable }}"
+         data-prerelease="{{ labels.prerelease }}"
+         data-download="{{ labels.download }}"
+         data-notes="{{ labels.notes }}"
+         data-checksums="{{ labels.checksums }}">
+      <p data-release-status role="status">{{ labels.loading }}</p>
+      <div data-release-entries></div>
+    </div>
+    <p><a href="https://github.com/{{ config.extra.github_releases_repository }}/releases">{{ labels.browse }}</a></p>
+    <script defer src="{{ 'assets/linux_releases.js' | url }}"></script>
+  {% endif %}
+{% endblock %}

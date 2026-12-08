@@ -53,6 +53,13 @@ Update the reference and the evidence notes across all editions when the baselin
 When the new installer is released, record its build and checksum and verify
 the instructions on the Linux platforms the release supports.
 
+The Downloads page reads public GitHub Releases from the repository configured
+in `project.extra.github_releases_repository` in `zensical.toml`. Publish the
+Linux assets as `modexo_<component>_linux_x86_64_<version>.run`, with
+`orchestrator`, `dashboard` or `game` as the component. Attach `SHA256SUMS`
+to offer checksum verification on the page. Published installers appear
+without rebuilding the site.
+
 ## License
 
 The documentation's original text and diagrams are licensed under

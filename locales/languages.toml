@@ -26,6 +26,7 @@ generator_label = "Erstellt mit"
 
 [de.nav]
 "Overview" = "Übersicht"
+"Downloads" = "Downloads"
 "Requirements & Containers" = "Anforderungen und Container"
 "Components" = "Komponenten"
 "Operation & Troubleshooting" = "Betrieb und Fehlersuche"
@@ -50,6 +51,7 @@ generator_label = "Criado com"
 
 [pt-br.nav]
 "Overview" = "Visão geral"
+"Downloads" = "Downloads"
 "Requirements & Containers" = "Requisitos e contêineres"
 "Components" = "Componentes"
 "Operation & Troubleshooting" = "Operação e diagnóstico"
@@ -74,6 +76,7 @@ generator_label = "Creado con"
 
 [es.nav]
 "Overview" = "Descripción general"
+"Downloads" = "Descargas"
 "Requirements & Containers" = "Requisitos y contenedores"
 "Components" = "Componentes"
 "Operation & Troubleshooting" = "Operación y diagnóstico"
@@ -98,6 +101,7 @@ generator_label = "采用"
 
 [zh-cn.nav]
 "Overview" = "概览"
+"Downloads" = "下载"
 "Orchestrator" = "编排器"
 "Requirements & Containers" = "要求与容器"
 "Components" = "组件"
