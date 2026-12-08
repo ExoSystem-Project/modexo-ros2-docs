@@ -34,10 +34,7 @@ references.
 
 ## Publish on GitHub Pages
 
-After the owner and publication rights are confirmed, add the approved
-`LICENSE` and update the [licensing page](docs/license.md) in each edition. Create
-`modexo-docs` under the chosen GitHub account or organization and push
-`main`. In **Settings → Pages**, select **GitHub Actions**. Set the repository
+Create `ExoSystem-Project/modexo-ros2-docs` on GitHub and push `main`. In **Settings → Pages**, select **GitHub Actions**. Set the repository
 Actions variable `PUBLISH_DOCS` to `true` and run the **Documentation**
 workflow on `main`. Pull requests build all five editions in strict mode. Deployments use the
 canonical site URL returned by GitHub Pages, so the repository can move to
@@ -56,4 +53,9 @@ Update the reference and the evidence notes across all editions when the baselin
 When the new installer is released, record its build and checksum and verify
 the instructions on the Linux platforms the release supports.
 
-The [licensing page](docs/license.md) records the current proposed license.
+## License
+
+The documentation's original text and diagrams are licensed under
+[Creative Commons Attribution 4.0 International](LICENSE).
+See [licensing and credits](docs/license.md) for the suggested attribution
+and the scope of the license.
