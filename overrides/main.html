@@ -3,6 +3,10 @@
 {% block extrahead %}
   {{ super() }}
   <script src="{{ 'assets/theme_preference.js' | url }}" data-edition-prefix="{{ config.extra.edition_prefix | d('') }}"></script>
+  <script defer src="{{ 'assets/section_navigation.js' | url }}"
+          data-orchestrator="{{ 'orchestrator/requirements/' | url }}"
+          data-game="{{ 'Game/user_guide/' | url }}"
+          data-toggle-label="{{ config.extra.toggle_section_label | d('Toggle section') }}"></script>
   {% if config.extra.site_root and page and page.url != "404.html" %}
     {% for edition in config.extra.editions %}
       <link rel="alternate" hreflang="{{ edition.lang }}" href="{{ config.extra.site_root ~ edition.prefix ~ page.url }}">
@@ -52,5 +56,11 @@
       </div>
     </template>
     <script defer src="{{ 'assets/installation_trail.js' | url }}"></script>
+  {% endif %}
+  {% if page.meta.last_edited %}
+    <footer class="documentation-last-edited">
+      {{ config.extra.last_edited_label | d('Last edited') }}
+      <time datetime="{{ page.meta.last_edited }}">{{ page.meta.last_edited }}</time>
+    </footer>
   {% endif %}
 {% endblock %}

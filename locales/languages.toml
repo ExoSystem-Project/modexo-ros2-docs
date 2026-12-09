@@ -1,4 +1,6 @@
 [en]
+last_edited_label = "Last edited"
+toggle_section_label = "Toggle section"
 english_guide_notice = "This guide is available in English."
 name = "English"
 lang = "en"
@@ -13,6 +15,8 @@ license_label = "Licensing and credits"
 generator_label = "Made with"
 
 [de]
+last_edited_label = "Zuletzt bearbeitet"
+toggle_section_label = "Abschnitt ein- oder ausklappen"
 english_guide_notice = "Dieser Game-Leitfaden ist auf Englisch verfügbar."
 name = "Deutsch"
 lang = "de"
@@ -27,6 +31,7 @@ license_label = "Lizenz und Mitwirkende"
 generator_label = "Erstellt mit"
 
 [de.nav]
+"User Guide" = "Benutzerhandbuch"
 "Overview" = "Übersicht"
 "Downloads" = "Downloads"
 "Requirements & Containers" = "Anforderungen und Container"
@@ -39,6 +44,8 @@ generator_label = "Erstellt mit"
 "Licensing & Credits" = "Lizenz und Mitwirkende"
 
 [pt-br]
+last_edited_label = "Última edição"
+toggle_section_label = "Expandir ou recolher a seção"
 english_guide_notice = "Este guia do Game está disponível em inglês."
 name = "Português (Brasil)"
 lang = "pt-BR"
@@ -53,6 +60,7 @@ license_label = "Licença e créditos"
 generator_label = "Criado com"
 
 [pt-br.nav]
+"User Guide" = "Guia do usuário"
 "Overview" = "Visão geral"
 "Downloads" = "Downloads"
 "Requirements & Containers" = "Requisitos e contêineres"
@@ -65,6 +73,8 @@ generator_label = "Criado com"
 "Licensing & Credits" = "Licença e créditos"
 
 [es]
+last_edited_label = "Última edición"
+toggle_section_label = "Expandir o contraer la sección"
 english_guide_notice = "Esta guía del Game está disponible en inglés."
 name = "Español"
 lang = "es"
@@ -79,6 +89,7 @@ license_label = "Licencia y créditos"
 generator_label = "Creado con"
 
 [es.nav]
+"User Guide" = "Guía de usuario"
 "Overview" = "Descripción general"
 "Downloads" = "Descargas"
 "Requirements & Containers" = "Requisitos y contenedores"
@@ -91,6 +102,8 @@ generator_label = "Creado con"
 "Licensing & Credits" = "Licencia y créditos"
 
 [zh-cn]
+last_edited_label = "最后编辑"
+toggle_section_label = "展开或折叠章节"
 english_guide_notice = "此 Game 指南提供英文版。"
 name = "简体中文"
 lang = "zh-Hans"
@@ -105,6 +118,7 @@ license_label = "许可与致谢"
 generator_label = "采用"
 
 [zh-cn.nav]
+"User Guide" = "用户指南"
 "Overview" = "概览"
 "Downloads" = "下载"
 "Orchestrator" = "编排器"

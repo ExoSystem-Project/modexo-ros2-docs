@@ -2,7 +2,7 @@
 english_only: true
 ---
 
-# ExoSystem Game user guide
+# User Guide { #exosystem-game-user-guide }
 
 The ExoSystem Game was developed with **Unity**. Learn how to navigate the Game, configure exercises, play a flight session and read
 the results. The guide covers the implemented Linux prototype, including Game

@@ -385,3 +385,15 @@ article.md-content__inner.md-typeset :is(p, li, dd, blockquote, td, figcaption) 
 [data-md-color-scheme="slate"] .md-typeset .behavior-color--yellow { color: #ffd329; }
 [data-md-color-scheme="slate"] .md-typeset .behavior-color--blue { color: #64a5ff; }
 [data-md-color-scheme="slate"] .md-typeset .behavior-color--red { color: #ff6070; }
+
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__container > a.md-nav__link {
+  font-weight: 700;
+}
+
+.documentation-last-edited {
+  margin-block-start: 2rem;
+  padding-block-start: .65rem;
+  border-block-start: 1px solid var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  font-size: .72rem;
+}

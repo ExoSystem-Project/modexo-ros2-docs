@@ -7,7 +7,10 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -31,6 +34,18 @@ def translate_block(block, labels):
     return re.sub(r"\*\*([^*]+)\*\*", lambda m: f"**{labels.get(m[1], m[1])}**", rows)
 
 
+@lru_cache(maxsize=None)
+def source_edit_date(path):
+    history = subprocess.run(
+        ["git", "log", "-1", "--format=%ct", "--", str(path.relative_to(ROOT))],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    timestamp = history.stdout.strip()
+    if history.returncode == 0 and timestamp:
+        return datetime.fromtimestamp(int(timestamp), ZoneInfo("Europe/Berlin")).date().isoformat()
+    return None
+
+
 def prepare_content(destination, edition, details, source_pages):
     translated = documents(LANGUAGES / edition) if edition != "en" else source_pages
     english_sources = {name: path.read_text(encoding="utf-8") for name, path in source_pages.items()}
@@ -48,13 +63,21 @@ def prepare_content(destination, edition, details, source_pages):
         shared = dict(SHARED.findall(english))
         if edition == "en" or name not in translated:
             content = SHARED.sub(r"\2", english)
+            source = source_pages[name]
         else:
-            content = translated[name].read_text(encoding="utf-8")
+            source = translated[name]
+            content = source.read_text(encoding="utf-8")
             referenced = INCLUDE.findall(content)
             if set(referenced) != shared.keys() or len(referenced) != len(shared):
                 raise ValueError(f"{edition}/{name}: shared block references must match English")
             labels = details.get("dependency_labels", {})
             content = INCLUDE.sub(lambda match: translate_block(shared[match[1]], labels), content)
+        if date := source_edit_date(source):
+            field = f'last_edited: "{date}"\n'
+            if content.startswith("---\n"):
+                content = "---\n" + field + content[4:]
+            else:
+                content = "---\n" + field + "---\n\n" + content
         page = destination / name
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(content, encoding="utf-8")
@@ -93,6 +116,8 @@ def build_edition(work, edition, details, index, source_pages, site_root):
         "license_label": details["license_label"],
         "generator_label": details["generator_label"],
         "english_guide_notice": details["english_guide_notice"],
+        "last_edited_label": details["last_edited_label"],
+        "toggle_section_label": details["toggle_section_label"],
         "site_root": site_root,
     })
 

@@ -39,6 +39,10 @@ references. Pages marked `english_only: true`, including the Game user guide,
 reuse the English source in editions that lack a translation and show a
 localized notice.
 
+The last edit date at the end of each page comes from the Git history of its
+Markdown source, using the Europe/Berlin time zone. English fallback pages
+use the date of the English source.
+
 ## Publish on GitHub Pages
 
 Create `ExoSystem-Project/modexo-ros2-docs` on GitHub and push `main`. In **Settings → Pages**, select **GitHub Actions**. Set the repository
