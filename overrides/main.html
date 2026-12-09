@@ -12,7 +12,15 @@
 {% endblock %}
 
 {% block content %}
-  {{ super() }}
+  {% if page.meta.english_only %}
+    {% if config.extra.edition != "en" %}
+      <p class="english-guide-notice">{{ config.extra.english_guide_notice }}</p>
+    {% endif %}
+    <div lang="en">{{ super() }}</div>
+    <script defer src="{{ 'assets/game_guide_annotations.js' | url }}"></script>
+  {% else %}
+    {{ super() }}
+  {% endif %}
   {% if page.meta.releases %}
     {% set labels = page.meta.releases %}
     <div class="release-list"

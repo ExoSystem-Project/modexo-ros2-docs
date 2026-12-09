@@ -35,7 +35,9 @@ the local navigation and interface labels. The build reuses shell commands,
 interface definitions and technical table rows from the English pages.
 Keep the `shared` and `include` comments when editing these blocks.
 Each build checks that every edition has the same pages and all shared
-references.
+references. Pages marked `english_only: true`, including the Game user guide,
+reuse the English source in editions that lack a translation and show a
+localized notice.
 
 ## Publish on GitHub Pages
 

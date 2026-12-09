@@ -1,4 +1,5 @@
 [en]
+english_guide_notice = "This guide is available in English."
 name = "English"
 lang = "en"
 theme_language = "en"
@@ -12,6 +13,7 @@ license_label = "Licensing and credits"
 generator_label = "Made with"
 
 [de]
+english_guide_notice = "Dieser Game-Leitfaden ist auf Englisch verfügbar."
 name = "Deutsch"
 lang = "de"
 theme_language = "de"
@@ -37,6 +39,7 @@ generator_label = "Erstellt mit"
 "Licensing & Credits" = "Lizenz und Mitwirkende"
 
 [pt-br]
+english_guide_notice = "Este guia do Game está disponível em inglês."
 name = "Português (Brasil)"
 lang = "pt-BR"
 theme_language = "pt-BR"
@@ -62,6 +65,7 @@ generator_label = "Criado com"
 "Licensing & Credits" = "Licença e créditos"
 
 [es]
+english_guide_notice = "Esta guía del Game está disponible en inglés."
 name = "Español"
 lang = "es"
 theme_language = "es"
@@ -87,6 +91,7 @@ generator_label = "Creado con"
 "Licensing & Credits" = "Licencia y créditos"
 
 [zh-cn]
+english_guide_notice = "此 Game 指南提供英文版。"
 name = "简体中文"
 lang = "zh-Hans"
 theme_language = "zh"

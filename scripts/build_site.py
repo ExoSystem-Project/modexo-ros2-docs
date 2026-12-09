@@ -33,15 +33,20 @@ def translate_block(block, labels):
 
 def prepare_content(destination, edition, details, source_pages):
     translated = documents(LANGUAGES / edition) if edition != "en" else source_pages
-    missing = source_pages.keys() - translated.keys()
+    english_sources = {name: path.read_text(encoding="utf-8") for name, path in source_pages.items()}
+    english_only = {
+        name for name, content in english_sources.items()
+        if content.startswith("---\n")
+        and (yaml.safe_load(content.split("---\n", 2)[1]) or {}).get("english_only")
+    }
+    missing = source_pages.keys() - translated.keys() - english_only
     extra = translated.keys() - source_pages.keys()
     if missing or extra:
         raise ValueError(f"{edition}: missing {sorted(missing)}, unexpected {sorted(extra)}")
 
-    for name, path in source_pages.items():
-        english = path.read_text(encoding="utf-8")
+    for name, english in english_sources.items():
         shared = dict(SHARED.findall(english))
-        if edition == "en":
+        if edition == "en" or name not in translated:
             content = SHARED.sub(r"\2", english)
         else:
             content = translated[name].read_text(encoding="utf-8")
@@ -87,6 +92,7 @@ def build_edition(work, edition, details, index, source_pages, site_root):
         "github_organization_label": details["github_organization_label"],
         "license_label": details["license_label"],
         "generator_label": details["generator_label"],
+        "english_guide_notice": details["english_guide_notice"],
         "site_root": site_root,
     })
 

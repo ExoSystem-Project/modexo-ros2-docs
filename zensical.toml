@@ -15,6 +15,22 @@ nav = [
       { "Message & service catalog" = "orchestrator/ros_interfaces.md" },
     ] },
   ] },
+  { "Game" = [
+    { "Game user guide" = "Game/user_guide/index.md" },
+    { "1. Getting to know ModExo" = "Game/user_guide/01_introduction.md" },
+    { "2. Menu and navigation" = "Game/user_guide/02_menu_and_navigation.md" },
+    { "3. How to play" = "Game/user_guide/03_how_to_play.md" },
+    { "4. The session cycle" = "Game/user_guide/04_session_cycle.md" },
+    { "5. HUD" = "Game/user_guide/05_hud.md" },
+    { "6. Calibration" = "Game/user_guide/06_calibration.md" },
+    { "7. Trajectories and exercises" = "Game/user_guide/07_trajectories_and_exercises.md" },
+    { "8. Exercise profiles" = "Game/user_guide/08_exercise_profiles.md" },
+    { "9. Debug mode" = "Game/user_guide/09_debug_mode.md" },
+    { "10. Exoskeleton behaviors" = "Game/user_guide/10_exoskeleton_behaviors.md" },
+    { "11. Results and evaluation" = "Game/user_guide/11_results_and_evaluation.md" },
+    { "12. Laboratory — Deprecated" = "Game/user_guide/12_laboratory_deprecated.md" },
+    { "13. Connection and troubleshooting" = "Game/user_guide/13_connection_and_troubleshooting.md" },
+  ] },
   { "Licensing & Credits" = "license.md" },
 ]
 
@@ -26,7 +42,7 @@ github_releases_repository = "ExoSystem-Project/modexo-ros2-docs"
 custom_dir = "overrides"
 font = false
 language = "en"
-features = ["content.code.copy", "navigation.sections", "navigation.top", "search.highlight"]
+features = ["content.code.copy", "navigation.top", "search.highlight"]
 
 [[project.theme.palette]]
 scheme = "default"

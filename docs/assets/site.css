@@ -260,3 +260,128 @@ a.doc-github-link:hover {
   opacity: 0.45;
   pointer-events: none;
 }
+
+.guide-figure {
+  --guide-annotation-legend-color: #b4232f;
+}
+[data-md-color-scheme="slate"] .guide-figure {
+  --guide-annotation-legend-color: #ff8290;
+}
+.md-typeset figure.guide-figure {
+  display: block;
+  max-width: none;
+  margin: 1.15rem 0;
+  text-align: start;
+}
+.guide-annotation__capture {
+  display: block;
+  width: 100%;
+  border-radius: .35rem;
+}
+.guide-annotation__surface {
+  position: relative;
+  display: block;
+  border-radius: inherit;
+}
+.guide-annotation__capture img {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+}
+.guide-annotation__capture:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 4px;
+}
+.guide-annotation__region {
+  position: absolute;
+  pointer-events: none;
+}
+.guide-annotation__region span {
+  position: absolute;
+  top: 50%;
+  right: clamp(.55rem, 3vw, 1rem);
+  display: grid;
+  place-items: center;
+  padding: .08rem .14rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  color: #ff626c;
+  text-shadow: 0 1px 2px #0f172a, 0 0 2px #0f172a;
+  font-size: clamp(.43rem, 2.4vw, .65rem);
+  font-weight: 700;
+}
+.guide-annotation--hud .guide-annotation__capture {
+  padding-bottom: 1.4rem;
+  background: var(--md-code-bg-color);
+}
+.guide-annotation--hud .guide-annotation__region span {
+  top: calc(100% + .43rem);
+  right: 50%;
+  transform: translateX(50%);
+  color: var(--guide-annotation-legend-color);
+  text-shadow: none;
+}
+.md-typeset .guide-figure figcaption {
+  max-width: none;
+  margin: .55rem 0 0;
+  color: var(--md-default-fg-color);
+  font-style: normal;
+  text-align: start;
+}
+.md-typeset .guide-figure figcaption > p {
+  margin-block: 0 .35rem;
+}
+.md-typeset .guide-annotation figcaption ul.guide-annotation__legend {
+  margin: .35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .guide-annotation figcaption ul.guide-annotation__legend > li {
+  margin-inline-start: 0;
+}
+.guide-annotation__legend strong {
+  color: var(--guide-annotation-legend-color);
+}
+@media (max-width: 480px) {
+  .guide-annotation--hud .guide-annotation__region span { padding-inline: 0; }
+}
+
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link {
+  font-weight: 700;
+}
+
+.md-nav--primary .md-nav[data-md-level] .md-nav__list > .md-nav__item > .md-nav__link {
+  font-weight: 400;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fff;
+}
+
+article.md-content__inner.md-typeset :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption),
+article.md-content__inner.md-typeset table:not([class]) :is(th, td) {
+  text-align: justify;
+}
+
+article.md-content__inner.md-typeset :is(p, li, dd, blockquote, td, figcaption) {
+  hyphens: auto;
+}
+
+[data-md-color-scheme="default"] .md-typeset :is(.behavior-color--yellow, .behavior-color--blue, .behavior-color--red) {
+  -webkit-text-stroke: .45px #151515;
+  paint-order: stroke fill;
+}
+
+[data-md-color-scheme="default"] .md-typeset .behavior-color--yellow {
+  color: #e0aa00;
+  font-weight: 600;
+  -webkit-text-stroke-width: 0;
+}
+
+[data-md-color-scheme="default"] .md-typeset .behavior-color--blue { color: #0053e6; }
+[data-md-color-scheme="default"] .md-typeset .behavior-color--red { color: #d0102a; }
+
+[data-md-color-scheme="slate"] .md-typeset .behavior-color--yellow { color: #ffd329; }
+[data-md-color-scheme="slate"] .md-typeset .behavior-color--blue { color: #64a5ff; }
+[data-md-color-scheme="slate"] .md-typeset .behavior-color--red { color: #ff6070; }
