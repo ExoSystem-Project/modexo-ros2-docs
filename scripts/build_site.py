@@ -117,6 +117,7 @@ def build_edition(work, edition, details, index, source_pages, site_root):
         "generator_label": details["generator_label"],
         "english_guide_notice": details["english_guide_notice"],
         "english_dashboard_notice": details["english_dashboard_notice"],
+        "english_arduino_notice": details["english_arduino_notice"],
         "last_edited_label": details["last_edited_label"],
         "toggle_section_label": details["toggle_section_label"],
         "site_root": site_root,

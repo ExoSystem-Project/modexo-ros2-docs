@@ -473,3 +473,23 @@ article.md-content__inner.md-typeset :is(p, li, dd, blockquote, td, figcaption) 
 .dashboard-annotation__legend strong {
   color: var(--guide-annotation-legend-color);
 }
+
+.arduino-diagram {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.arduino-diagram img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.arduino-diagram:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 4px;
+}
+
+article.md-typeset .arduino-diagram-caption {
+  text-align: start;
+}

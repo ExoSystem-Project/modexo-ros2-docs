@@ -7,6 +7,7 @@
           data-orchestrator="{{ 'orchestrator/requirements/' | url }}"
           data-game="{{ 'Game/user_guide/' | url }}"
           data-dashboard="{{ 'Dashboard/user_guide/' | url }}"
+          data-arduino="{{ 'Arduino/' | url }}"
           data-toggle-label="{{ config.extra.toggle_section_label | d('Toggle section') }}"></script>
   {% if config.extra.site_root and page and page.url != "404.html" %}
     {% for edition in config.extra.editions %}
@@ -19,12 +20,18 @@
 {% block content %}
   {% if page.meta.english_only %}
     {% if config.extra.edition != "en" %}
-      <p class="english-guide-notice">{{ config.extra.english_dashboard_notice if page.meta.dashboard_guide else config.extra.english_guide_notice }}</p>
+      {% set english_notice = config.extra.english_guide_notice %}
+      {% if page.meta.arduino_reference %}
+        {% set english_notice = config.extra.english_arduino_notice %}
+      {% elif page.meta.dashboard_guide %}
+        {% set english_notice = config.extra.english_dashboard_notice %}
+      {% endif %}
+      <p class="english-guide-notice">{{ english_notice }}</p>
     {% endif %}
     <div lang="en">{{ super() }}</div>
     {% if page.meta.dashboard_guide %}
       <script defer src="{{ 'assets/dashboard_guide_annotations.js' | url }}"></script>
-    {% else %}
+    {% elif not page.meta.arduino_reference %}
       <script defer src="{{ 'assets/game_guide_annotations.js' | url }}"></script>
     {% endif %}
   {% else %}

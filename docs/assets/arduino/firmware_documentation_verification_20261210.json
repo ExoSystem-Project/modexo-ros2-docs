@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "kind": "arduino_firmware_documentation_verification",
+  "request_date": "2026-12-10",
+  "timezone": "Europe/Berlin",
+  "status": "PASS",
+  "evidence_origin": "Agent-run static, mathematical and documentation checks; no user-run ROS evidence or firmware execution.",
+  "source_snapshot": "Arduino/updated_arduino_code_20261210",
+  "sketch_sha256": "81e84131bdb4d27bc195117d8c57c2d1dce64402b47080454d57a31a49a8314f",
+  "checks": {
+    "imported_zip_payloads_preserved": {
+      "result": "PASS",
+      "files_checked": 1567,
+      "directories_checked": 449
+    },
+    "public_source_manifest": {
+      "result": "PASS",
+      "files_checked": 1464,
+      "library_records": 26
+    },
+    "previous_reference_and_metadata_preservation": {
+      "result": "PASS",
+      "files_checked": 3138
+    },
+    "pre_existing_unrelated_changes_preserved": {
+      "result": "PASS",
+      "files_checked": 1487
+    },
+    "earlier_daily_report_prefix_preserved": {
+      "result": "PASS"
+    },
+    "credential_archive_cache_exclusions": {
+      "result": "PASS",
+      "files_checked": 103,
+      "private_hashes_and_sizes_omitted": true
+    },
+    "source_assignments_and_active_paths": {
+      "result": "PASS",
+      "io_assignments_checked": 9,
+      "calibration_arrays_checked": 5,
+      "active_admittance_call_sites": 2,
+      "alternative_called_by_sketch": false,
+      "receipt_refresh_call_sites": 3
+    },
+    "analytical_equation_examples": {
+      "result": "PASS",
+      "calculations_checked": 26,
+      "scope": "Independent arithmetic checks of documented formulas; not C++ execution or measured device response.",
+      "calculations": [
+        {
+          "name": "left_position_anchor_15",
+          "value": 15.0
+        },
+        {
+          "name": "left_position_anchor_90",
+          "value": 90.0
+        },
+        {
+          "name": "right_position_anchor_15",
+          "value": 15.0
+        },
+        {
+          "name": "right_position_anchor_90",
+          "value": 90.0
+        },
+        {
+          "name": "force_to_torque_factor",
+          "value": 0.028475999999999998
+        },
+        {
+          "name": "right_pulse_request_at_0_degrees",
+          "value": 2510
+        },
+        {
+          "name": "right_pulse_request_at_15_degrees",
+          "value": 2400
+        },
+        {
+          "name": "right_pulse_request_at_90_degrees",
+          "value": 1850
+        },
+        {
+          "name": "right_pulse_request_at_130_degrees",
+          "value": 1556
+        },
+        {
+          "name": "active_velocity_multiplier",
+          "value": 0.03669354838709671
+        },
+        {
+          "name": "increment_deadband_equivalent_degrees_per_second",
+          "value": 80.0
+        },
+        {
+          "name": "nominal_gate_milliseconds",
+          "value": 10.0
+        },
+        {
+          "name": "assist_midrange",
+          "value": 2.5
+        },
+        {
+          "name": "assist_reverse",
+          "value": -2.5
+        },
+        {
+          "name": "assist_deadzone_boundary",
+          "value": 0.0
+        },
+        {
+          "name": "small_gain",
+          "value": 0.0
+        },
+        {
+          "name": "exact_gain_threshold",
+          "value": 0.25
+        },
+        {
+          "name": "zero_gain",
+          "value": 0.0
+        },
+        {
+          "name": "resistance_at_zero",
+          "value": -0.0
+        },
+        {
+          "name": "resistance_at_limit",
+          "value": -0.0
+        },
+        {
+          "name": "resistance_beyond_limit",
+          "value": -0.0
+        },
+        {
+          "name": "resistance_midrange",
+          "value": -2.4999886983785107
+        },
+        {
+          "name": "sequence_wrapped",
+          "value": true
+        },
+        {
+          "name": "sequence_duplicate",
+          "value": false
+        },
+        {
+          "name": "sequence_old",
+          "value": false
+        },
+        {
+          "name": "sequence_half_range",
+          "value": false
+        }
+      ]
+    },
+    "documentation_structure_and_references": {
+      "result": "PASS",
+      "documents_checked": 7,
+      "main_sections": 8,
+      "consolidated_control_subsections": 8,
+      "local_links_checked": 231,
+      "source_line_anchors_checked": 25
+    },
+    "graphviz_figures": {
+      "result": "PASS",
+      "diagrams_checked": 3,
+      "svg_xml_valid": true,
+      "editable_dot_sources_present": true
+    },
+    "browser_render": {
+      "result": "PASS",
+      "rendered_page_checks": 10,
+      "viewports_css_pixels": [
+        1440,
+        390
+      ],
+      "svg_checks": 3,
+      "distinct_diagram_label_collisions": 0,
+      "failed_images": 0,
+      "missing_alt": 0,
+      "page_overflow_failures": 0,
+      "page_errors": 0,
+      "scope": "Local Markdown preview; original SVGs checked separately. Wide tables scroll inside their own preview containers; full-size diagrams are linked."
+    },
+    "targeted_project_password_scan": {
+      "result": "PASS",
+      "authored_files_checked": 14,
+      "matching_file_paths": [],
+      "scope": "Selected exact non-placeholder project-password literals only; values not emitted. Not a universal secret scan."
+    },
+    "authored_whitespace_and_language": {
+      "result": "PASS",
+      "filename_policy": "English descriptive snake_case or conventional README.md.",
+      "authored_narrative": "English; original source names/comments remain byte-preserved.",
+      "tracked_diff_check": "PASS"
+    }
+  },
+  "primary_references_consulted": [
+    "https://docs.arduino.cc/resources/datasheets/ABX00027-datasheet.pdf",
+    "https://content.arduino.cc/assets/Pinout-NANO33IoT_latest.pdf",
+    "https://store.arduino.cc/products/arduino-nano-33-iot",
+    "https://arduinojson.org/v6/api/json/deserializejson/",
+    "https://arduinojson.org/v6/api/jsonvariant/is/",
+    "https://arduinojson.org/v6/api/json/serializejson/"
+  ],
+  "tools": {
+    "python": "3.10.12",
+    "node": "24.22.3",
+    "browser": "Existing Google Chrome via existing Playwright",
+    "diagrams": "dot - graphviz version 2.43.0 (0)"
+  },
+  "limitations": [
+    "No firmware or library changes, original-toolchain build, upload or readback.",
+    "No C++ behavior tests, ROS, Docker, Unity, Dashboard, acquisition, REC or physical tests.",
+    "No electrical wiring, installed-image, controller stability/passivity or physical-safety acceptance.",
+    "Local preview evidence does not establish a deployed GitLab/site renderer or published page."
+  ],
+  "commit_or_push_performed": false
+}

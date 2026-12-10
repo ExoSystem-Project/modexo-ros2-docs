@@ -1,0 +1,27 @@
+digraph control_signal_flow {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.3", ranksep="0.4", fontname="DejaVu Sans", fontsize=14, label="Active local control paths\nSource-derived, not measured", labelloc=t];
+  node [shape=box, style="rounded,filled", fillcolor="#eff6fa", color="#326078", fontname="DejaVu Sans", fontsize=11, margin="0.15,0.12"];
+  edge [color="#326078", fontname="DejaVu Sans", fontsize=9];
+  command [label="JSON validation + sequence guard\nSelect mode / reference / gain"];
+  impedance [label="Mode 3: ImpedanceController\nAngular error + gain -> desired torque"];
+  torque [label="Modes 2 / 3\nDesired torque + measured torque"];
+  admittance [label="Active AdmittanceController\nq / v / a; fixed T/2 increments\nVirtual angle limits"];
+  gate [label="Position update gate\nChange > 2 degrees"];
+  move [label="MoveTo: finite / range checks\nDegrees -> pulse request"];
+  servo [label="Servo output / mechanics\nActual response unverified", fillcolor="#f0f3f5"];
+  measurement [label="Direct position read\nUsed by impedance / activation", fillcolor="#f0f3f5"];
+  force [label="Stored filtered force counts\nx 0.1356 N/count x 0.21 m", fillcolor="#f0f3f5"];
+  guards [label="Local button / timeout / Wi-Fi loss\nReset + detach request\nNo persistent re-arm lock", fillcolor="#fff3d6", color="#906520"];
+  stop [label="DetachMotor request\nOutput stop; right-arm\npower cutoff not established", fillcolor="#fff3d6", color="#906520"];
+  command -> impedance [label="mode 3: Ref, Gain"];
+  command -> torque [label="mode 2: Val"];
+  measurement -> impedance [label="joint degrees"];
+  force -> torque [label="interaction torque"];
+  impedance -> torque;
+  torque -> admittance -> gate -> move -> servo;
+  command -> gate [label="mode 1: desired degrees"];
+  guards -> stop [label="deactivation", color="#906520"];
+  stop -> servo [label="detach output", style=dashed, color="#906520"];
+  note [shape=note, fillcolor="#f0f3f5", label="AdmittanceController_new is NOT called.\nIts 30-degree/s cap is not active.\nSoftware commands are not physical feedback."];
+  servo -> note [style=invis];
+}

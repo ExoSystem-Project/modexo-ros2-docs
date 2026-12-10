@@ -52,6 +52,14 @@ nav = [
     { "17. Advanced Analysis and Game replay" = "Dashboard/user_guide/17_advanced_analysis_and_game_replay.md" },
     { "18. Settings and troubleshooting" = "Dashboard/user_guide/18_settings_and_troubleshooting.md" },
   ] },
+  { "Arduino" = [
+    { "Firmware Reference" = "Arduino/index.md" },
+    { "Architecture & I/O" = "Arduino/architecture_and_io.md" },
+    { "Firmware Execution" = "Arduino/firmware_execution.md" },
+    { "Communication Protocol" = "Arduino/communication_protocol.md" },
+    { "Control" = "Arduino/control.md" },
+    { "Evidence & Limits" = "Arduino/evidence_and_limits.md" },
+  ] },
   { "Licensing & Credits" = "license.md" },
 ]
 
