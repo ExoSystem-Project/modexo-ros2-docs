@@ -137,13 +137,26 @@ selection and actual measurement freshness are separate properties.
 | Angular velocity | Supplied driver scales register values by 2000/32768 | `IMU.wx/wy/wz` in degrees/s, per driver implementation |
 | Actuator status | Stored `CONTROL_MODE` and last software `ControlVal` | A software command/status report, not independent motor feedback |
 
-The position conversion in [servo_sensor.cpp][position] is:
+The position conversion in [servo_sensor.cpp][position] uses the two
+calibration anchors for the selected arm.
 
 ```text
-q_deg = 15 + 75 * (ADC - Poti15[version-1])
-                  / (Poti90[version-1] - Poti15[version-1])
-right-arm configuration: q_deg = 15 + 75 * (ADC - 60) / 310
+// Equation (1)
+i = version - 1
+q_deg = 15 + 75 * (ADC - Poti15[i]) / (Poti90[i] - Poti15[i])
+
+// Right-arm configuration
+q_deg = 15 + 75 * (ADC - 60) / 310
 ```
+
+$$
+\begin{array}{rl}
+i &= \mathrm{version} - 1\\
+q_{\mathrm{deg}} &= 15 + 75\,\frac{\mathrm{ADC} - \mathrm{Poti15}[i]}{\mathrm{Poti90}[i] - \mathrm{Poti15}[i]}\\
+q_{\mathrm{deg}} &= 15 + 75\,\frac{\mathrm{ADC} - 60}{310}\quad\text{(right arm)}
+\end{array}
+\tag{1}
+$$
 
 It extrapolates outside the calibration anchors; it does not clamp the measured
 angle. The [encoder filter][encoder-filter] acts on degrees. Direct position
