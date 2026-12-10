@@ -1,0 +1,25 @@
+{
+  "title": "Mode 3 impedance control",
+  "nodes": [
+    {"id": "reference", "type": "terminal", "x": 44, "y": 170, "label": "\\theta_{\\mathrm{ref}}\\,[\\mathrm{deg}]"},
+    {"id": "measured", "type": "terminal", "x": 44, "y": 310, "label": "\\theta_m\\,[\\mathrm{deg}]"},
+    {"id": "error_sum", "type": "sum", "x": 205, "y": 170},
+    {"id": "error_branch", "type": "junction", "x": 335, "y": 170},
+    {"id": "normalize", "x": 545, "y": 170, "width": 236, "tex": "\\operatorname{clip}(e/130,-1,1)", "label": "Normalize angular error"},
+    {"id": "raw_gain", "type": "terminal", "x": 425, "y": 310, "label": "G"},
+    {"id": "clamp_gain", "x": 640, "y": 310, "width": 192, "tex": "\\operatorname{clip}(G,-1,1)", "label": "Clamp assistance gain"},
+    {"id": "torque_map", "x": 875, "y": 170, "width": 205, "tex": "\\tau_d=f(e,u,G)"},
+    {"id": "torque_out", "type": "terminal", "x": 1140, "y": 170, "label": "\\tau_d\\,[\\mathrm{N\\,m}]"}
+  ],
+  "edges": [
+    {"from": "reference", "to": "error_sum", "sign": "+"},
+    {"from": "measured", "to": "error_sum", "target_port": "bottom", "sign": "-", "via": [[205, 310]]},
+    {"from": "error_sum", "to": "error_branch", "label": "e\\,[\\mathrm{deg}]", "label_at": [280, 145]},
+    {"from": "error_branch", "to": "normalize"},
+    {"from": "error_branch", "source_port": "top", "to": "torque_map", "target_port": "top", "via": [[335, 65], [875, 65]], "label": "e\\,[\\mathrm{deg}]", "label_at": [615, 43]},
+    {"from": "normalize", "to": "torque_map", "label": "u"},
+    {"from": "raw_gain", "to": "clamp_gain"},
+    {"from": "clamp_gain", "to": "torque_map", "target_port": "bottom", "via": [[875, 310]], "label": "G"},
+    {"from": "torque_map", "to": "torque_out"}
+  ]
+}

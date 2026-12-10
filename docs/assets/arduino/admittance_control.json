@@ -1,0 +1,285 @@
+{
+  "title": "Modes 2 and 3 discrete admittance",
+  "nodes": [
+    {
+      "id": "desired",
+      "type": "terminal",
+      "x": 34,
+      "y": 220,
+      "label": "\\tau_d\\,[\\mathrm{N\\,m}]"
+    },
+    {
+      "id": "measured",
+      "type": "terminal",
+      "x": 34,
+      "y": 80,
+      "label": "\\tau_m\\,[\\mathrm{N\\,m}]"
+    },
+    {
+      "id": "torque_sum",
+      "type": "sum",
+      "x": 155,
+      "y": 220
+    },
+    {
+      "id": "inertia",
+      "x": 300,
+      "y": 220,
+      "tex": "1/J",
+      "label": "Inverse inertia"
+    },
+    {
+      "id": "velocity",
+      "x": 486,
+      "y": 220,
+      "width": 180,
+      "tex": "v'=v_k+a_k\\,T/2",
+      "label": "Velocity update"
+    },
+    {
+      "id": "position",
+      "x": 714,
+      "y": 220,
+      "width": 175,
+      "tex": "q'=q_k+v'\\,T/2",
+      "label": "Trial position"
+    },
+    {
+      "id": "bounds",
+      "x": 970,
+      "y": 220,
+      "width": 187,
+      "tex": "(q_{k+1},v_{k+1})",
+      "label": "Deadband and angle limits"
+    },
+    {
+      "id": "bounded_branch",
+      "type": "junction",
+      "x": 1110,
+      "y": 220
+    },
+    {
+      "id": "degrees",
+      "x": 1240,
+      "y": 220,
+      "width": 100,
+      "tex": "180/\\pi",
+      "label": "Radians to degrees"
+    },
+    {
+      "id": "command",
+      "type": "terminal",
+      "x": 1405,
+      "y": 220,
+      "label": "q_{\\mathrm{deg}}\\,[\\mathrm{deg}]"
+    },
+    {
+      "id": "state",
+      "x": 985,
+      "y": 455,
+      "width": 120,
+      "tex": "z^{-1}",
+      "label": "Stored virtual state"
+    },
+    {
+      "id": "feedback",
+      "x": 300,
+      "y": 455,
+      "width": 175,
+      "tex": "b v_k + k q_k",
+      "label": "Virtual feedback (k = 0)"
+    },
+    {
+      "id": "bounds_state",
+      "type": "junction",
+      "x": 851,
+      "y": 455
+    },
+    {
+      "id": "position_state",
+      "type": "junction",
+      "x": 714,
+      "y": 455
+    },
+    {
+      "id": "velocity_state",
+      "type": "junction",
+      "x": 486,
+      "y": 455
+    }
+  ],
+  "edges": [
+    {
+      "from": "desired",
+      "to": "torque_sum",
+      "sign": "+"
+    },
+    {
+      "from": "measured",
+      "to": "torque_sum",
+      "target_port": "top",
+      "sign": "+",
+      "via": [
+        [
+          155,
+          80
+        ]
+      ]
+    },
+    {
+      "from": "torque_sum",
+      "to": "inertia",
+      "label": "\\tau_{\\mathrm{net}}",
+      "label_at": [
+        215,
+        196
+      ]
+    },
+    {
+      "from": "inertia",
+      "to": "velocity",
+      "label": "a_k",
+      "label_at": [
+        370,
+        196
+      ]
+    },
+    {
+      "from": "velocity",
+      "to": "position",
+      "label": "v'",
+      "label_at": [
+        602,
+        196
+      ]
+    },
+    {
+      "from": "position",
+      "to": "bounds",
+      "label": "(q',v')",
+      "label_at": [
+        838,
+        194
+      ]
+    },
+    {
+      "from": "bounds",
+      "to": "bounded_branch"
+    },
+    {
+      "from": "bounded_branch",
+      "to": "degrees",
+      "label": "q_{k+1}",
+      "label_at": [
+        1151,
+        196
+      ]
+    },
+    {
+      "from": "degrees",
+      "to": "command"
+    },
+    {
+      "from": "bounded_branch",
+      "source_port": "bottom",
+      "to": "state",
+      "target_port": "right",
+      "via": [
+        [
+          1110,
+          455
+        ]
+      ],
+      "label": "(q_{k+1},v_{k+1})",
+      "label_at": [
+        1190,
+        336
+      ]
+    },
+    {
+      "from": "feedback",
+      "source_port": "left",
+      "to": "torque_sum",
+      "target_port": "bottom",
+      "sign": "-",
+      "via": [
+        [
+          155,
+          455
+        ]
+      ]
+    },
+    {
+      "from": "state",
+      "source_port": "left",
+      "to": "bounds_state",
+      "target_port": "right"
+    },
+    {
+      "from": "bounds_state",
+      "source_port": "left",
+      "to": "position_state",
+      "target_port": "right",
+      "label": "(q_k,v_k)",
+      "label_at": [
+        783,
+        430
+      ]
+    },
+    {
+      "from": "position_state",
+      "source_port": "left",
+      "to": "velocity_state",
+      "target_port": "right"
+    },
+    {
+      "from": "velocity_state",
+      "source_port": "left",
+      "to": "feedback",
+      "target_port": "right"
+    },
+    {
+      "from": "bounds_state",
+      "source_port": "top",
+      "to": "bounds",
+      "target_port": "bottom",
+      "via": [
+        [
+          851,
+          335
+        ],
+        [
+          970,
+          335
+        ]
+      ],
+      "label": "q_k",
+      "label_at": [
+        912,
+        311
+      ]
+    },
+    {
+      "from": "position_state",
+      "source_port": "top",
+      "to": "position",
+      "target_port": "bottom",
+      "label": "q_k",
+      "label_at": [
+        744,
+        334
+      ]
+    },
+    {
+      "from": "velocity_state",
+      "source_port": "top",
+      "to": "velocity",
+      "target_port": "bottom",
+      "label": "v_k",
+      "label_at": [
+        516,
+        334
+      ]
+    }
+  ]
+}

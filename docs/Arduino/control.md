@@ -92,7 +92,7 @@ non-finite reference, measurement or gain, then clamps G into [-1, 1].
 
 [![A signed summing junction subtracts the direct joint angle from the reference, then angular error and gain enter the torque mapping.](../assets/arduino/impedance_control.svg)](../assets/arduino/impedance_control.svg){ .arduino-diagram aria-describedby="impedance_control-caption" }
 
-*The impedance stage maps angular error and gain to desired virtual torque. The active admittance consumes that result.*
+*The angular error, its normalized value and the clamped gain enter the nonlinear map in [Equation (2)](#equation-2). The active admittance consumes the desired virtual torque.*
 { #impedance_control-caption .arduino-diagram-caption }
 
 ```text
@@ -151,9 +151,9 @@ $$
 
 These are virtual dynamics, not an identified mechanical model of the EXO.
 
-[![A four-input summing junction adds desired and measured torque and subtracts virtual damping and stiffness feedback before the discrete state updates.](../assets/arduino/admittance_control.svg)](../assets/arduino/admittance_control.svg){ .arduino-diagram aria-describedby="admittance_control-caption" }
+[![A signed summing junction adds desired and measured torque and subtracts combined virtual damping and stiffness. The bounded state feeds the next velocity and position updates.](../assets/arduino/admittance_control.svg)](../assets/arduino/admittance_control.svg){ .arduino-diagram aria-describedby="admittance_control-caption" }
 
-*Each z⁻¹ block holds its value for the next controller invocation. The 0.4° increment threshold acts inside the controller. The > 2° output gate compares software position requests.*
+*The z⁻¹ block supplies the bounded virtual position and velocity to the next invocation. The angle limits clear outward velocity and acceleration. The controller applies the 0.4° deadband internally and returns the bounded position in degrees. The sketch applies the > 2° output gate separately.*
 { #admittance_control-caption .arduino-diagram-caption }
 
 [AdmittanceController(), lines 3–112][admittance] implements:
