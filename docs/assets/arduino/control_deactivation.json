@@ -1,0 +1,147 @@
+{
+  "title": "Local and remote deactivation",
+  "route": "rounded",
+  "nodes": [
+    {
+      "id": "local",
+      "title": "Local triggers",
+      "x": 105.0,
+      "y": 190.0,
+      "kind": "safety",
+      "body": [
+        "Button 2 press",
+        "Active receipt age ≥ 500 ms",
+        "Detected Wi-Fi loss"
+      ],
+      "width": 330.0,
+      "height": 168,
+      "column": 0,
+      "row": 0
+    },
+    {
+      "id": "reset",
+      "title": "deactivateControl()",
+      "x": 105.0,
+      "y": 515.0,
+      "kind": "safety",
+      "body": [
+        "Select Idle and clear defined",
+        "local controller state"
+      ],
+      "width": 330.0,
+      "height": 146,
+      "column": 1,
+      "row": 0
+    },
+    {
+      "id": "remote",
+      "title": "Accepted Type 0",
+      "x": 620.0,
+      "y": 190.0,
+      "kind": "service",
+      "body": [
+        "Remote stop command"
+      ],
+      "width": 320.0,
+      "height": 124,
+      "column": 0,
+      "row": 1
+    },
+    {
+      "id": "idle",
+      "title": "Interpreter selects Idle",
+      "x": 620.0,
+      "y": 405.0,
+      "kind": "process",
+      "body": [
+        "Set CONTROL_MODE to 0"
+      ],
+      "width": 320.0,
+      "height": 124,
+      "column": 1,
+      "row": 1
+    },
+    {
+      "id": "state",
+      "title": "State 5 processes Idle",
+      "x": 620.0,
+      "y": 615.0,
+      "kind": "process",
+      "body": [
+        "Check whether the Servo is attached"
+      ],
+      "width": 320.0,
+      "height": 124,
+      "column": 2,
+      "row": 0
+    },
+    {
+      "id": "detach",
+      "title": "Servo output detachment",
+      "x": 355.0,
+      "y": 910.0,
+      "kind": "safety",
+      "body": [
+        "Request detach when attached"
+      ],
+      "width": 330.0,
+      "height": 124,
+      "column": 3,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "local",
+      "to": "reset",
+      "kind": "event",
+      "label": "Any local trigger"
+    },
+    {
+      "from": "remote",
+      "to": "idle",
+      "kind": "control",
+      "label": "Valid stop"
+    },
+    {
+      "from": "idle",
+      "to": "state",
+      "kind": "control",
+      "label": "Mode 0"
+    },
+    {
+      "from": "reset",
+      "to": "detach",
+      "kind": "event",
+      "source_port": "bottom",
+      "target_port": "left"
+    },
+    {
+      "from": "state",
+      "to": "detach",
+      "kind": "control",
+      "source_port": "bottom",
+      "target_port": "right"
+    }
+  ],
+  "groups": [
+    {
+      "id": "local_path",
+      "label": "Local path",
+      "nodes": [
+        "local",
+        "reset"
+      ]
+    },
+    {
+      "id": "remote_path",
+      "label": "Remote path",
+      "nodes": [
+        "remote",
+        "idle",
+        "state"
+      ]
+    }
+  ],
+  "style": "pipeline-atlas-v1"
+}

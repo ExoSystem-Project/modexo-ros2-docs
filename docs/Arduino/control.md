@@ -13,7 +13,7 @@ The active chain in mode 3 maps angular error to a desired torque, adds measured
 interaction torque in the virtual admittance, and requests a servo position.
 There is no current-control or direct motor-torque output in this sketch.
 
-[![Reference angle, torque and direct position requests follow distinct mode paths before one selector and a shared servo output gate.](../assets/arduino/control_modes_block_diagram.svg)](../assets/arduino/control_modes_block_diagram.svg){ .arduino-diagram aria-describedby="control_modes_block_diagram-caption" }
+[![Three mode paths carry distinct inputs and converge at the shared position update gate.](../assets/arduino/control_modes_block_diagram.svg)](../assets/arduino/control_modes_block_diagram.svg){ .arduino-diagram aria-describedby="control_modes_block_diagram-caption" }
 
 *The mode selects the position request sent to the shared output gate. ActuatorVal reports the last stored software request. Select any diagram to open the full-size SVG.*
 { #control_modes_block_diagram-caption .arduino-diagram-caption }

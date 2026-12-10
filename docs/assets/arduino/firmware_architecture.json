@@ -1,0 +1,215 @@
+{
+  "title": "EduExo architecture",
+  "route": "rounded",
+  "nodes": [
+    {
+      "id": "host",
+      "title": "Orchestrator and host apps",
+      "x": 465.0,
+      "y": 135.0,
+      "kind": "process",
+      "body": [
+        "High-level coordination"
+      ],
+      "width": 320.0,
+      "height": 124,
+      "column": 0,
+      "row": 0
+    },
+    {
+      "id": "udp",
+      "title": "UDP interface",
+      "x": 465.0,
+      "y": 445.0,
+      "kind": "service",
+      "body": [
+        "Parse JSON",
+        "Validate commands"
+      ],
+      "width": 320.0,
+      "height": 146,
+      "column": 1,
+      "row": 0
+    },
+    {
+      "id": "state",
+      "title": "Sequential state machine",
+      "x": 465.0,
+      "y": 685.0,
+      "kind": "process",
+      "body": [
+        "Schedule firmware tasks",
+        "Select local operating mode"
+      ],
+      "width": 320.0,
+      "height": 146,
+      "column": 2,
+      "row": 0
+    },
+    {
+      "id": "safety",
+      "title": "Local deactivation",
+      "x": 865.0,
+      "y": 685.0,
+      "kind": "safety",
+      "body": [
+        "Button, receipt timeout or Wi-Fi loss",
+        "Select Idle and clear local state"
+      ],
+      "width": 285.0,
+      "height": 168,
+      "column": 0,
+      "row": 1
+    },
+    {
+      "id": "acquire",
+      "title": "Acquire and convert",
+      "x": 65.0,
+      "y": 960.0,
+      "kind": "data",
+      "body": [
+        "Store sensor values in ExoData"
+      ],
+      "width": 315.0,
+      "height": 124,
+      "column": 3,
+      "row": 0
+    },
+    {
+      "id": "controllers",
+      "title": "Local controllers",
+      "x": 465.0,
+      "y": 960.0,
+      "kind": "process",
+      "body": [
+        "Calculate a position request"
+      ],
+      "width": 320.0,
+      "height": 124,
+      "column": 4,
+      "row": 0
+    },
+    {
+      "id": "sensors",
+      "title": "Sensors",
+      "x": 65.0,
+      "y": 1285.0,
+      "kind": "device",
+      "body": [
+        "Angle, force, EMG and IMU"
+      ],
+      "width": 315.0,
+      "height": 124,
+      "column": 0,
+      "row": 2
+    },
+    {
+      "id": "servo",
+      "title": "Servo and mechanics",
+      "x": 465.0,
+      "y": 1285.0,
+      "kind": "device",
+      "body": [
+        "Receive a pulse request"
+      ],
+      "width": 320.0,
+      "height": 124,
+      "column": 5,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "host",
+      "to": "udp",
+      "kind": "control",
+      "source_port": "bottom",
+      "target_port": "top",
+      "source_offset": -0.45,
+      "target_offset": -0.45,
+      "label": "UDP commands"
+    },
+    {
+      "from": "udp",
+      "to": "host",
+      "kind": "telemetry",
+      "source_port": "top",
+      "target_port": "bottom",
+      "source_offset": 0.45,
+      "target_offset": 0.45,
+      "back": true,
+      "label": "UDP telemetry"
+    },
+    {
+      "from": "udp",
+      "to": "state",
+      "kind": "control",
+      "label": "Accepted command"
+    },
+    {
+      "from": "safety",
+      "to": "state",
+      "kind": "event"
+    },
+    {
+      "from": "state",
+      "to": "acquire",
+      "kind": "control",
+      "source_port": "left",
+      "target_port": "top",
+      "label": "Read sensors"
+    },
+    {
+      "from": "state",
+      "to": "controllers",
+      "kind": "control",
+      "label": "Selected mode"
+    },
+    {
+      "from": "acquire",
+      "to": "controllers",
+      "kind": "data"
+    },
+    {
+      "from": "sensors",
+      "to": "acquire",
+      "kind": "data",
+      "label": "Measurements"
+    },
+    {
+      "from": "controllers",
+      "to": "servo",
+      "kind": "control",
+      "label": "Pulse request [µs]"
+    }
+  ],
+  "groups": [
+    {
+      "id": "host_space",
+      "label": "Host / ROS 2",
+      "nodes": [
+        "host"
+      ]
+    },
+    {
+      "id": "firmware",
+      "label": "Arduino firmware",
+      "nodes": [
+        "udp",
+        "state",
+        "safety",
+        "acquire",
+        "controllers"
+      ]
+    },
+    {
+      "id": "hardware",
+      "label": "Physical I/O",
+      "nodes": [
+        "sensors",
+        "servo"
+      ]
+    }
+  ],
+  "style": "pipeline-atlas-v1"
+}

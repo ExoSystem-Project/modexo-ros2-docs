@@ -34,8 +34,9 @@ equation calculations, source line anchors, indexes and figure rendering.
 That record describes the original documentation increment. The figures
 are derived from its source inspection. The impedance and admittance SVGs
 were rendered from editable JSON with Control Blocks 1.0.0
-(`academic-control-v1`). The overview and deactivation diagrams were rendered
-from their Graphviz DOT sources with Viz.js 3.32.0 (Graphviz 16.1.3).
+(`academic-control-v1`). The architecture, state machine, mode routing and
+deactivation SVGs were rendered from editable JSON with Pipeline Atlas 1.0.0
+(`pipeline-atlas-v1`).
 
 No C++ behavior test, original-toolchain build, flashed-image readback, ROS
 session, Dashboard/Unity session, acquisition, recording, calibration or

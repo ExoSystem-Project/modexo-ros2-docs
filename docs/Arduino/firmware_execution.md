@@ -11,9 +11,9 @@ The [sketch][sketch] performs one state-switch branch per `loop()` invocation.
 The watchdog check and both debounced buttons run before that branch. It is a
 cooperative program, not separate real-time tasks for acquisition and control.
 
-[![Sequential firmware states from initialization and UDP startup through reception, control, acquisition and telemetry.](../assets/arduino/firmware_state_machine.svg)](../assets/arduino/firmware_state_machine.svg){ .arduino-diagram aria-describedby="firmware_state_machine-caption" }
+[![The regular cycle runs from receive to transmit. A separate panel shows entry into state 0 and the return to UDP startup after reconnection.](../assets/arduino/firmware_state_machine.svg)](../assets/arduino/firmware_state_machine.svg){ .arduino-diagram aria-describedby="firmware_state_machine-caption" }
 
-*One state branch executes per loop iteration. The watchdog and buttons are checked before the selected branch.*
+*One state branch executes per loop iteration. The watchdog and buttons are checked before dispatch. The separate error path can return to UDP startup after Wi-Fi reconnects.*
 { #firmware_state_machine-caption .arduino-diagram-caption }
 
 | State | Work | Next state / important condition |

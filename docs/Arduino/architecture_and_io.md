@@ -17,7 +17,7 @@ are outside the inspected source.
 
 [![Host applications exchange UDP data with Arduino firmware, which reads sensors and requests servo position.](../assets/arduino/firmware_architecture.svg)](../assets/arduino/firmware_architecture.svg){ .arduino-diagram aria-describedby="firmware_architecture-caption" }
 
-*Architecture inferred from the source. Open the full-size diagram to inspect the hardware and firmware boundaries.*
+*The host sends commands and receives telemetry over UDP. The Arduino reads sensors and requests servo position pulses across the physical I/O boundary.*
 { #firmware_architecture-caption .arduino-diagram-caption }
 
 | Layer | Responsibility in this reference |

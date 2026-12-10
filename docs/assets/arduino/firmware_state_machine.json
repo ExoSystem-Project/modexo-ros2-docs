@@ -1,0 +1,239 @@
+{
+  "title": "Firmware states and recovery",
+  "route": "rounded",
+  "nodes": [
+    {
+      "id": "guards",
+      "title": "Every loop entry",
+      "x": 90.0,
+      "y": 120.0,
+      "kind": "safety",
+      "body": [
+        "Check receipt timeout and buttons",
+        "Before the selected state branch"
+      ],
+      "width": 350.0,
+      "height": 146,
+      "column": 0,
+      "row": 0
+    },
+    {
+      "id": "init",
+      "title": "1 · Initialize",
+      "x": 90.0,
+      "y": 350.0,
+      "kind": "process",
+      "body": [
+        "Configure pins and IMU",
+        "Connect Wi-Fi"
+      ],
+      "width": 350.0,
+      "height": 146,
+      "column": 0,
+      "row": 1
+    },
+    {
+      "id": "udp",
+      "title": "2 · Start UDP",
+      "x": 90.0,
+      "y": 585.0,
+      "kind": "service",
+      "body": [
+        "Retry if startup fails",
+        "Take an initial sample on success"
+      ],
+      "width": 350.0,
+      "height": 146,
+      "column": 1,
+      "row": 0
+    },
+    {
+      "id": "receive",
+      "title": "3 · Receive",
+      "x": 90.0,
+      "y": 820.0,
+      "kind": "service",
+      "body": [
+        "Check Wi-Fi and read a datagram"
+      ],
+      "width": 350.0,
+      "height": 124,
+      "column": 2,
+      "row": 0
+    },
+    {
+      "id": "interpret",
+      "title": "4 · Interpret",
+      "x": 90.0,
+      "y": 1055.0,
+      "kind": "decision",
+      "body": [
+        "Parse and validate the command"
+      ],
+      "width": 350.0,
+      "height": 124,
+      "column": 3,
+      "row": 0
+    },
+    {
+      "id": "control",
+      "title": "5 · Run local control",
+      "x": 90.0,
+      "y": 1290.0,
+      "kind": "process",
+      "body": [
+        "Process the selected mode"
+      ],
+      "width": 350.0,
+      "height": 124,
+      "column": 4,
+      "row": 0
+    },
+    {
+      "id": "acquire",
+      "title": "6 · Acquire",
+      "x": 90.0,
+      "y": 1525.0,
+      "kind": "data",
+      "body": [
+        "Wait for the nominal 10 ms gate",
+        "Read sensors when due"
+      ],
+      "width": 350.0,
+      "height": 146,
+      "column": 5,
+      "row": 0
+    },
+    {
+      "id": "send",
+      "title": "7 · Transmit",
+      "x": 90.0,
+      "y": 1760.0,
+      "kind": "service",
+      "body": [
+        "Serialize and send selected data"
+      ],
+      "width": 350.0,
+      "height": 124,
+      "column": 6,
+      "row": 0
+    },
+    {
+      "id": "failure",
+      "title": "0 · Error",
+      "x": 720.0,
+      "y": 585.0,
+      "kind": "safety",
+      "body": [
+        "1: Wi-Fi connection fails",
+        "2: UDP startup times out",
+        "3: Wi-Fi loss is detected",
+        "Other errors stay in state 0"
+      ],
+      "width": 340.0,
+      "height": 190,
+      "column": 3,
+      "row": 1
+    },
+    {
+      "id": "retry",
+      "title": "Reconnect for error 1",
+      "x": 720.0,
+      "y": 850.0,
+      "kind": "process",
+      "body": [
+        "Deactivate before retrying Wi-Fi",
+        "Resume at state 2 when connected"
+      ],
+      "width": 340.0,
+      "height": 146,
+      "column": 4,
+      "row": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "init",
+      "to": "udp",
+      "kind": "control",
+      "label": "Wi-Fi connected"
+    },
+    {
+      "from": "udp",
+      "to": "receive",
+      "kind": "control",
+      "label": "UDP started"
+    },
+    {
+      "from": "receive",
+      "to": "interpret",
+      "kind": "control",
+      "label": "Datagram read"
+    },
+    {
+      "from": "receive",
+      "to": "control",
+      "kind": "control",
+      "source_port": "right",
+      "target_port": "right",
+      "label": "No datagram read"
+    },
+    {
+      "from": "interpret",
+      "to": "control",
+      "kind": "control"
+    },
+    {
+      "from": "control",
+      "to": "acquire",
+      "kind": "control"
+    },
+    {
+      "from": "acquire",
+      "to": "send",
+      "kind": "control",
+      "label": "Sample taken"
+    },
+    {
+      "from": "send",
+      "to": "receive",
+      "kind": "feedback",
+      "source_port": "left",
+      "target_port": "left",
+      "label": "Next receive cycle"
+    },
+    {
+      "from": "receive",
+      "to": "failure",
+      "kind": "event",
+      "source_port": "right",
+      "target_port": "bottom",
+      "label": "Detected Wi-Fi loss"
+    },
+    {
+      "from": "failure",
+      "to": "retry",
+      "kind": "event",
+      "label": "Error 1 only"
+    },
+    {
+      "from": "retry",
+      "to": "udp",
+      "kind": "feedback",
+      "source_port": "left",
+      "target_port": "right",
+      "label": "Wi-Fi restored"
+    }
+  ],
+  "groups": [
+    {
+      "id": "error_handling",
+      "label": "Error and reconnection",
+      "nodes": [
+        "failure",
+        "retry"
+      ]
+    }
+  ],
+  "style": "pipeline-atlas-v1"
+}

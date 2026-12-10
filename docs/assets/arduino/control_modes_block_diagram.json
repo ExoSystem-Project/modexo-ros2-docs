@@ -1,0 +1,150 @@
+{
+  "title": "Signal routing by operating mode",
+  "route": "rounded",
+  "nodes": [
+    {
+      "id": "position",
+      "title": "Mode 1 · Position",
+      "x": 70.0,
+      "y": 145.0,
+      "kind": "data",
+      "body": [
+        "Val is a position [deg]"
+      ],
+      "width": 270.0,
+      "height": 124,
+      "column": 0,
+      "row": 0
+    },
+    {
+      "id": "torque",
+      "title": "Mode 2 · Admittance",
+      "x": 425.0,
+      "y": 145.0,
+      "kind": "data",
+      "body": [
+        "Val is desired torque [N·m]"
+      ],
+      "width": 270.0,
+      "height": 124,
+      "column": 0,
+      "row": 1
+    },
+    {
+      "id": "combined",
+      "title": "Mode 3 · Combined",
+      "x": 885.0,
+      "y": 145.0,
+      "kind": "data",
+      "body": [
+        "Reference and direct angle [deg]",
+        "Dimensionless gain"
+      ],
+      "width": 290.0,
+      "height": 146,
+      "column": 0,
+      "row": 2
+    },
+    {
+      "id": "impedance",
+      "title": "Impedance",
+      "x": 885.0,
+      "y": 405.0,
+      "kind": "process",
+      "body": [
+        "Returns desired virtual torque"
+      ],
+      "width": 290.0,
+      "height": 124,
+      "column": 1,
+      "row": 0
+    },
+    {
+      "id": "admittance",
+      "title": "Admittance",
+      "x": 425.0,
+      "y": 405.0,
+      "kind": "process",
+      "body": [
+        "Adds force-derived torque",
+        "Returns a position request"
+      ],
+      "width": 270.0,
+      "height": 146,
+      "column": 2,
+      "row": 0
+    },
+    {
+      "id": "gate",
+      "title": "Shared output gate",
+      "x": 425.0,
+      "y": 705.0,
+      "kind": "decision",
+      "body": [
+        "Change > 2° from the last",
+        "stored software request"
+      ],
+      "width": 270.0,
+      "height": 146,
+      "column": 3,
+      "row": 0
+    },
+    {
+      "id": "servo",
+      "title": "MoveTo()",
+      "x": 425.0,
+      "y": 940.0,
+      "kind": "service",
+      "body": [
+        "Check request and convert angle",
+        "Servo pulse request [µs]"
+      ],
+      "width": 270.0,
+      "height": 168,
+      "column": 4,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "position",
+      "to": "gate",
+      "kind": "data",
+      "source_port": "bottom",
+      "target_port": "left",
+      "label": "Position [deg]"
+    },
+    {
+      "from": "torque",
+      "to": "admittance",
+      "kind": "data",
+      "label": "Desired torque [N·m]"
+    },
+    {
+      "from": "combined",
+      "to": "impedance",
+      "kind": "data",
+      "label": "Impedance inputs"
+    },
+    {
+      "from": "impedance",
+      "to": "admittance",
+      "kind": "data",
+      "label": "Virtual torque"
+    },
+    {
+      "from": "admittance",
+      "to": "gate",
+      "kind": "data",
+      "label": "Position [deg]"
+    },
+    {
+      "from": "gate",
+      "to": "servo",
+      "kind": "control",
+      "label": "Admitted request"
+    }
+  ],
+  "groups": [],
+  "style": "pipeline-atlas-v1"
+}
