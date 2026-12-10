@@ -397,3 +397,79 @@ article.md-content__inner.md-typeset :is(p, li, dd, blockquote, td, figcaption) 
   color: var(--md-default-fg-color--light);
   font-size: .72rem;
 }
+
+.dashboard-annotation__capture {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.dashboard-annotation__capture:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 4px;
+}
+
+.dashboard-annotation__surface {
+  position: relative;
+  display: block;
+}
+
+.dashboard-annotation__surface img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.dashboard-annotation__marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: .21em .33em;
+  border-radius: .26em;
+  background: #991b2d;
+  color: #fff;
+  box-shadow: 0 0 0 1px #fff;
+  font-size: clamp(8px, 1vw, 11px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dashboard-annotation__arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dashboard-annotation__arrows line {
+  stroke: #991b2d;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.dashboard-annotation__arrows .dashboard-annotation__arrow-outline {
+  stroke: #fff;
+  stroke-width: 3.5px;
+}
+
+.dashboard-annotation__arrows marker path {
+  fill: #991b2d;
+  stroke: #fff;
+  stroke-width: .5;
+}
+
+.md-typeset .dashboard-annotation__legend {
+  margin: .35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .dashboard-annotation__legend > li {
+  margin-inline-start: 0;
+}
+
+.dashboard-annotation__legend strong {
+  color: var(--guide-annotation-legend-color);
+}
