@@ -1,37 +1,39 @@
 digraph admittance_control {
-  graph [rankdir=TB, bgcolor="white", pad="0.24", nodesep="0.3", ranksep="0.43",
-         fontname="Arial", fontsize=16, label="Active admittance and output updates", labelloc=t];
-  node [shape=box, style="rounded,filled", fillcolor="#eff6fa", color="#326078",
-        fontname="Arial", fontsize=12, margin="0.14,0.10"];
-  edge [color="#326078", fontname="Arial", fontsize=10];
+  graph [rankdir=TB, bgcolor="white", pad="0.24", nodesep="0.30", ranksep="0.34",
+         splines=polyline, fontname="Arial", fontsize=15, label="Modes 2 and 3 · Discrete admittance", labelloc=t];
+  node [shape=box, style=filled, fillcolor="white", color="#25354a",
+        fontname="Arial", fontsize=12, margin="0.13,0.10"];
+  edge [color="#25354a", fontname="Arial", fontsize=10, arrowsize=0.73];
 
-  desired [label="Mode 2: Val\nMode 3: impedance output"];
-  force [label="Stored filtered force counts\nForce conversion and lever arm"];
-  sum [label="Virtual acceleration\na = (τd + τm − b·v − k·q) / J"];
-  velocity [label="Update velocity\nv′ = v + a·T/2"];
-  position [label="Trial virtual position\nq′ = q + v′·T/2"];
-  deadband [label="Position increment deadband\nKeep q when |q′ − q| ≤ 0.4° expressed in rad"];
-  limits [label="Virtual angle bounds: 0° to 130°\nClear outward velocity and acceleration"];
-  memory [label="Stored virtual state\nq [rad], v [rad/s]", fillcolor="#f0f3f5"];
-  conversion [label="Return the bounded angle\nRadians → degrees"];
-  last [label="Last position request\nAdmitted by the output gate", fillcolor="#f0f3f5"];
-  gate [label="Sketch output gate\n|candidate − last request| > 2°", fillcolor="#fff3d6", color="#906520"];
-  motor [label="MoveTo checks and conversion\nRequested angle → servo pulse request [µs]"];
+  desired [shape=plaintext, label="Desired virtual\ntorque τd [N·m]"];
+  measured [shape=plaintext, label="Force-derived interaction\ntorque τm [N·m]"];
+  sum [shape=circle, fixedsize=true, width=0.46, height=0.46, label="Σ"];
+  inertia [label="1/J", fillcolor="#eef4fa"];
+  velocity [label="Velocity update\nv′ = vk + a·T/2"];
+  position [label="Position update\nq′ = qk + v′·T/2"];
+  bounds [label="Increment deadband and angle limits\nClear outward v and a at the bounds", fillcolor="#eef4fa"];
+  memory [label="z⁻¹\nVirtual q, v"];
+  damping [label="Damping gain b\nb·vk [N·m]"];
+  spring [label="Stiffness gain k = 0\nk·qk [N·m]"];
+  degrees [label="rad → deg"];
+  gate [label="Separate output gate\n|Δ stored request| > 2°"];
+  pulse [shape=plaintext, label="Servo pulse request [µs]\nafter MoveTo() mapping"];
 
-  { rank=same; desired; force; }
-  { rank=same; limits; memory; }
-  { rank=same; gate; last; }
-  desired -> sum [label="τd [N·m]"];
-  force -> sum [label="τm [N·m]"];
-  sum -> velocity [label="a [rad/s²]"];
+  { rank=same; desired; measured; }
+  { rank=same; sum; damping; spring; }
+  { rank=same; bounds; memory; }
+  desired -> sum [headlabel="+", labeldistance=1.15];
+  measured -> sum [headlabel="+", labeldistance=1.15];
+  sum -> inertia [label="net virtual torque [N·m]"];
+  inertia -> velocity [label="a [rad/s²]"];
   velocity -> position [label="v′ [rad/s]"];
-  position -> deadband [label="q′ [rad]"];
-  deadband -> limits [label="q after hold [rad]"];
-  limits -> memory [label="bounded q and v"];
-  memory -> sum [style=dashed, label="q and v at next call", constraint=false];
-  limits -> conversion [label="bounded q [rad]"];
-  conversion -> gate [label="candidate [°]"];
-  last -> gate [label="last request [°]"];
-  gate -> motor [label="admitted request [°]"];
-  motor -> last [style=dashed, label="record request after call [°]", constraint=false];
+  position -> bounds [label="q′ [rad]"];
+  bounds -> memory [label="bounded q, v"];
+  memory -> damping [label="vk", constraint=false];
+  memory -> spring [label="qk", constraint=false];
+  damping -> sum [headlabel="−", labeldistance=1.1, constraint=false];
+  spring -> sum [headlabel="−", labeldistance=1.1, constraint=false];
+  bounds -> degrees [label="q [rad]"];
+  degrees -> gate [label="candidate [°]"];
+  gate -> pulse;
 }

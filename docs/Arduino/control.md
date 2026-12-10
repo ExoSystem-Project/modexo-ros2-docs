@@ -13,10 +13,10 @@ The active chain in mode 3 maps angular error to a desired torque, adds measured
 interaction torque in the virtual admittance, and requests a servo position.
 There is no current-control or direct motor-torque output in this sketch.
 
-[![The three active mode paths converge on a servo position request, while local guards lead to output detachment.](../assets/arduino/control_signal_flow.svg)](../assets/arduino/control_signal_flow.svg){ .arduino-diagram aria-describedby="control_signal_flow-caption" }
+[![Reference angle, torque and direct position requests follow distinct mode paths before one selector and a shared servo output gate.](../assets/arduino/control_modes_block_diagram.svg)](../assets/arduino/control_modes_block_diagram.svg){ .arduino-diagram aria-describedby="control_modes_block_diagram-caption" }
 
-*Source-derived overview of the active position, admittance and combined modes. ActuatorVal reports a stored software request. Select any diagram to open the full-size SVG.*
-{ #control_signal_flow-caption .arduino-diagram-caption }
+*The mode selects the position request sent to the shared output gate. ActuatorVal reports the last stored software request. Select any diagram to open the full-size SVG.*
+{ #control_modes_block_diagram-caption .arduino-diagram-caption }
 
 | Quantity / code name | Units and role |
 | --- | --- |
@@ -31,9 +31,19 @@ There is no current-control or direct motor-torque output in this sketch.
 The measured interaction torque used in modes 2/3 is:
 
 ```text
+// Equation (1)
 F_N = 0.1356 * Force_counts
 tau_m = 0.21 * F_N = 0.028476 * Force_counts   [N m]
 ```
+
+$$
+\begin{array}{rl}
+F_{\mathrm{N}} &= (0.1356\,\mathrm{N/count})\,F_{\mathrm{counts}}\\
+\tau_m &= (0.21\,\mathrm{m})\,F_{\mathrm{N}}\\
+       &= (0.028476\,\mathrm{N\,m/count})\,F_{\mathrm{counts}}
+\end{array}
+\tag{1}
+$$
 
 `Force_counts` already contains offset removal and filtering; do not subtract
 268 again in this equation. The position argument passed to
@@ -80,12 +90,13 @@ term. Define e = reference minus directly measured position, in degrees, and
 u = clamp(e/130, -1, 1). The [active function][impedance] first rejects
 non-finite reference, measurement or gain, then clamps G into [-1, 1].
 
-[![Reference angle, direct joint angle and gain enter the positive, negative or zero-gain torque mapping.](../assets/arduino/impedance_control.svg)](../assets/arduino/impedance_control.svg){ .arduino-diagram aria-describedby="impedance_control-caption" }
+[![A signed summing junction subtracts the direct joint angle from the reference, then angular error and gain enter the torque mapping.](../assets/arduino/impedance_control.svg)](../assets/arduino/impedance_control.svg){ .arduino-diagram aria-describedby="impedance_control-caption" }
 
 *The impedance stage maps angular error and gain to desired virtual torque. The active admittance consumes that result.*
 { #impedance_control-caption .arduino-diagram-caption }
 
 ```text
+// Equation (2)
 if abs(G) < 0.05:
     tau_d = 0
 else if G > 0:
@@ -94,6 +105,20 @@ else if G > 0:
 else:
     tau_d = G * 10 * tanh(e/10) * (1 - abs(u))
 ```
+
+$$
+\begin{array}{rl}
+M &= 10\,\mathrm{N\,m}\\
+\tau_d &=
+\begin{cases}
+0, & |G|<0.05,\\
+0, & G\ge 0.05,\ |e|\le 3^\circ,\\
+GMu, & G\ge 0.05,\ |e|>3^\circ,\\
+GM\tanh(e/10^\circ)(1-|u|), & G\le -0.05.
+\end{cases}
+\end{array}
+\tag{2}
+$$
 
 | Feature | Source behavior / interpretation |
 | --- | --- |
@@ -115,14 +140,20 @@ An admittance controller turns applied/desired torque into virtual motion.
 The continuous model suggested by the implementation is:
 
 ```text
+// Equation (3)
 J * q_ddot + b * q_dot + k * q = tau_d + tau_m
 ```
 
+$$
+J\ddot q+b\dot q+kq=\tau_d+\tau_m
+\tag{3}
+$$
+
 These are virtual dynamics, not an identified mechanical model of the EXO.
 
-[![Desired and measured interaction torque feed virtual acceleration, half-step velocity and position updates, limits, and a separate servo request gate.](../assets/arduino/admittance_control.svg)](../assets/arduino/admittance_control.svg){ .arduino-diagram aria-describedby="admittance_control-caption" }
+[![A four-input summing junction adds desired and measured torque and subtracts virtual damping and stiffness feedback before the discrete state updates.](../assets/arduino/admittance_control.svg)](../assets/arduino/admittance_control.svg){ .arduino-diagram aria-describedby="admittance_control-caption" }
 
-*The state uses the fixed configured step T. The 0.4° increment threshold acts inside the controller. The > 2° output gate compares software position requests.*
+*Each z⁻¹ block holds its value for the next controller invocation. The 0.4° increment threshold acts inside the controller. The > 2° output gate compares software position requests.*
 { #admittance_control-caption .arduino-diagram-caption }
 
 [AdmittanceController(), lines 3–112][admittance] implements:
@@ -139,13 +170,31 @@ These are virtual dynamics, not an identified mechanical model of the EXO.
 The actual discrete operations, in their source order, are:
 
 ```text
+// Equation (4)
 a_k = (tau_d + tau_m - b*v_k - k*q_k) / J
 v_next = v_k + a_k * T/2
 q_trial = q_k + v_next * T/2
-q_next = q_k if abs(q_trial-q_k) <= 0.4*pi/180, else q_trial
-apply angle limits and outward-state cancellation
+q_hold = q_k if abs(q_trial-q_k) <= 0.4*pi/180, else q_trial
+q_next = clamp(q_hold, q_min, q_max)
+// At either limit, clear outward virtual velocity and acceleration.
 return q_next * 180/pi
 ```
+
+$$
+\begin{array}{rl}
+a_k &= \frac{\tau_d+\tau_m-bv_k-kq_k}{J}\\
+v' &= v_k+a_k\frac{T}{2}\\
+q_{\mathrm{trial}} &= q_k+v'\frac{T}{2}\\
+q_{\mathrm{hold}} &=
+\begin{cases}
+q_k, & |q_{\mathrm{trial}}-q_k|\le 0.4\pi/180,\\
+q_{\mathrm{trial}}, & \text{otherwise}
+\end{cases}\\
+q_{k+1} &= \operatorname{clip}(q_{\mathrm{hold}},q_{\min},q_{\max})\\
+q_{\mathrm{deg}} &= q_{k+1}\frac{180}{\pi}
+\end{array}
+\tag{4}
+$$
 
 Both integration increments use **T/2**. This must not be described as a
 standard full-step Euler update or a complete trapezoidal integration. The
@@ -174,9 +223,20 @@ non-finite, clamps degrees to [0, 130], converts them and calls
 `writeMicroseconds()`. For the selected right-arm constants:
 
 ```text
+// Equation (5)
 pulse_us_float = 2400 + (q_deg - 15) * (1850 - 2400) / 75
-pulse_us_requested = int(pulse_us_float)  # truncation toward zero
+pulse_us_requested = int(pulse_us_float)  // truncation toward zero
 ```
+
+$$
+\begin{array}{rl}
+p_{\mathrm{float}} &= 2400
+  + (q_{\mathrm{deg}}-15)\frac{1850-2400}{75}\\
+p_{\mathrm{request}} &= \operatorname{trunc}(p_{\mathrm{float}})
+   \quad [\mu\mathrm{s}]
+\end{array}
+\tag{5}
+$$
 
 | Joint request | Calculated pulse request |
 | --- | --- |
@@ -301,9 +361,12 @@ but that does not make this function the active controller.
 
 For the alternative, let d be its smoothed torque deadzone and use
 `tau_eff = sign(tau_m) * max(abs(tau_m)-d, 0)`. With total torque
-`tau = tau_d + tau_eff`, its unconstrained velocity calculation is:
+`tau = tau_d + tau_eff`, its update through the velocity cap is:
 
 ```text
+// Equation (6)
+tau_eff = sign(tau_m) * max(abs(tau_m) - d, 0)
+tau = tau_d + tau_eff
 time_constant = J/b
 alpha = exp(-T/time_constant)
 v_inf = tau/b
@@ -312,6 +375,20 @@ v_next = clamp(v_next, -30*pi/180, +30*pi/180)
 q_next = q + 0.5*(v+v_next)*T
 a_next = (v_next-v)/T
 ```
+
+$$
+\begin{array}{rl}
+\tau_{\mathrm{eff}} &= \operatorname{sgn}(\tau_m)
+                   \max(|\tau_m|-d,0)\\
+\tau &= \tau_d+\tau_{\mathrm{eff}}\\
+t_c &= J/b,\quad \alpha = \exp(-T/t_c)\\
+v_\infty &= \tau/b,\quad v' = \alpha v+(1-\alpha)v_\infty\\
+v_{k+1} &= \operatorname{clip}(v',-\pi/6,\pi/6)\\
+q_{k+1} &= q_k+\tfrac12(v+v_{k+1})T\\
+a_{k+1} &= (v_{k+1}-v)/T
+\end{array}
+\tag{6}
+$$
 
 The exponential velocity step is exact only for the linear constant-input
 subproblem before nonlinear limits/deadzone; the complete controller is not

@@ -493,3 +493,50 @@ article.md-content__inner.md-typeset :is(p, li, dd, blockquote, td, figcaption) 
 article.md-typeset .arduino-diagram-caption {
   text-align: start;
 }
+
+.display-equation {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  max-width: 100%;
+  margin: 1em 0;
+  padding: .25em .4em;
+  overflow-x: auto;
+}
+
+.display-equation math {
+  flex: 1 0 auto;
+  margin: 0;
+  color: inherit;
+  font-family: "STIX Two Math", "Cambria Math", math;
+  font-size: clamp(.63rem, 3.25vw, .9rem);
+}
+
+.display-equation mtd[columnalign="right"] {
+  text-align: right;
+}
+
+.display-equation mtd[columnalign="left"] {
+  text-align: left;
+}
+
+.display-equation .equation-number {
+  flex: none;
+  color: var(--md-default-fg-color--light);
+}
+
+@media (max-width: 520px) {
+  .display-equation {
+    flex-wrap: wrap;
+    gap: .25rem;
+  }
+
+  .display-equation math {
+    flex-basis: 100%;
+    font-size: clamp(.6rem, 3.08vw, .8rem);
+  }
+
+  .display-equation .equation-number {
+    margin-inline-start: auto;
+  }
+}

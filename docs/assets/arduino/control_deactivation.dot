@@ -1,28 +1,31 @@
 digraph control_deactivation {
-  graph [rankdir=TB, bgcolor="white", pad="0.24", nodesep="0.3", ranksep="0.45",
-         fontname="Arial", fontsize=16, label="Local deactivation and remote Idle request", labelloc=t];
-  node [shape=box, style="rounded,filled", fillcolor="#eff6fa", color="#326078",
-        fontname="Arial", fontsize=12, margin="0.14,0.10"];
-  edge [color="#326078", fontname="Arial", fontsize=10];
+  graph [rankdir=TB, bgcolor="white", pad="0.24", nodesep="0.28", ranksep="0.39",
+         splines=polyline, fontname="Arial", fontsize=15, label="Software deactivation paths", labelloc=t];
+  node [shape=box, style=filled, fillcolor="white", color="#25354a",
+        fontname="Arial", fontsize=12, margin="0.13,0.10"];
+  edge [color="#25354a", fontname="Arial", fontsize=10, arrowsize=0.73];
 
   button [label="Local button 2\nDebounced press"];
-  timeout [label="Active-mode receipt timeout\nAge ≥ 500 ms at loop entry"];
-  wifi [label="Wi-Fi loss\nDetected by firmware"];
-  remote [label="Remote Type 0\nValid parsed command"];
-  local [label="deactivateControl()\nSelect Idle and clear gain, desired torque,\ncontrol value, velocity and acceleration",
-         fillcolor="#fff3d6", color="#906520"];
-  idle [label="Interpreter selects Idle\nCONTROL_MODE = 0"];
-  state [label="State 5 processes Idle"];
-  detach [label="DetachMotor request\nIf the Servo is attached", fillcolor="#fff3d6", color="#906520"];
-  next [label="Future valid activation is possible\nThese paths do not latch an inhibit", fillcolor="#f0f3f5"];
+  timeout [label="Receipt age ≥ 500 ms\nWhile active · loop entry"];
+  wifi [label="Detected Wi-Fi loss"];
+  remote [label="Accepted remote\nType 0"];
+  either [shape=circle, fixedsize=true, width=0.44, height=0.44, label="OR", fontsize=10];
+  reset [label="deactivateControl()\nIdle + local state resets", fillcolor="#fff3d6"];
+  idle [label="Mode = Idle"];
+  state [label="Process Idle in state 5"];
+  detach [label="DetachMotor request\nIf attached", fillcolor="#eef4fa"];
+  output [shape=plaintext, label="Servo output path"];
 
   { rank=same; button; timeout; wifi; remote; }
-  button -> local [label="press event"];
-  timeout -> local [label="timeout"];
-  wifi -> local [label="loss"];
-  remote -> idle [label="accepted stop"];
-  idle -> state [label="mode 0"];
-  local -> detach;
+  { rank=same; either; idle; }
+  { rank=same; reset; state; }
+  button -> either [label="press event"];
+  timeout -> either [label="timeout"];
+  wifi -> either [label="loss"];
+  either -> reset [label="deactivate"];
+  remote -> idle;
+  idle -> state;
+  reset -> detach;
   state -> detach;
-  detach -> next [style=dashed, label="subsequent command handling"];
+  detach -> output [label="detach"];
 }

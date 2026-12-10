@@ -33,7 +33,7 @@ equality, previous references, unrelated user changes, I/O/constant references,
 equation calculations, source line anchors, indexes and figure rendering.
 That record describes the original documentation increment. The figures
 are derived from its source inspection. Each SVG in this preview has a
-matching editable Graphviz file. The three new control details were rendered
+matching editable Graphviz file. The four control block diagrams were rendered
 with Viz.js 3.32.0 (Graphviz 16.1.3).
 
 No C++ behavior test, original-toolchain build, flashed-image readback, ROS

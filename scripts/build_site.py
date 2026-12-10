@@ -13,6 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import yaml
+from latex2mathml.converter import convert
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,7 @@ SOURCE = ROOT / "docs"
 OUTPUT = ROOT / "site"
 SHARED = re.compile(r"^<!-- shared: ([a-z0-9_]+) -->\n(.*?)^<!-- /shared -->\n", re.M | re.S)
 INCLUDE = re.compile(r"^<!-- include: ([a-z0-9_]+) -->\n", re.M)
+DISPLAY_EQUATION = re.compile(r"^\$\$\n((?:(?!^\$\$$).)+?)\n\\tag\{([1-9]\d*)\}\n\$\$$", re.M | re.S)
 
 
 def documents(directory):
@@ -44,6 +46,15 @@ def source_edit_date(path):
     if history.returncode == 0 and timestamp:
         return datetime.fromtimestamp(int(timestamp), ZoneInfo("Europe/Berlin")).date().isoformat()
     return None
+
+
+def render_equation(match):
+    latex, number = match.groups()
+    math = convert(latex, display="block")
+    return (
+        f'<div class="display-equation" id="equation-{number}">\n'
+        f'{math}\n<span class="equation-number">({number})</span>\n</div>'
+    )
 
 
 def prepare_content(destination, edition, details, source_pages):
@@ -80,7 +91,7 @@ def prepare_content(destination, edition, details, source_pages):
                 content = "---\n" + field + "---\n\n" + content
         page = destination / name
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(content, encoding="utf-8")
+        page.write_text(DISPLAY_EQUATION.sub(render_equation, content), encoding="utf-8")
 
 
 def translate_navigation(items, labels):

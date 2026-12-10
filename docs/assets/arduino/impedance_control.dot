@@ -1,33 +1,25 @@
 digraph impedance_control {
-  graph [rankdir=TB, bgcolor="white", pad="0.24", nodesep="0.28", ranksep="0.42",
-         fontname="Arial", fontsize=16, label="Mode 3 impedance mapping", labelloc=t];
-  node [shape=box, style="rounded,filled", fillcolor="#eff6fa", color="#326078",
-        fontname="Arial", fontsize=12, margin="0.14,0.10"];
-  edge [color="#326078", fontname="Arial", fontsize=10];
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.27", ranksep="0.44",
+         splines=polyline, fontname="Arial", fontsize=15, label="Mode 3 · Impedance", labelloc=t];
+  node [shape=box, style=filled, fillcolor="white", color="#25354a",
+        fontname="Arial", fontsize=12, margin="0.13,0.10"];
+  edge [color="#25354a", fontname="Arial", fontsize=10, arrowsize=0.73];
 
-  reference [label="Target reference\ntarget_pos"];
-  measured [label="Direct joint angle read\nposIs"];
-  gain [label="Assistance gain\nG"];
-  validate [label="Validate all three inputs\nClamp finite G to [−1, 1]"];
-  invalid [label="Return NaN\nNo detach in this function", fillcolor="#fff3d6", color="#906520"];
-  error [label="Signed error e = reference − measurement\nu = clamp(e / 130°, −1, 1)"];
-  map [label="Select mapping by clamped gain\nSmall gain |G| < 0.05 gives zero"];
-  assist [label="Positive gain\n|e| ≤ 3° gives zero\nOtherwise τd = G × 10 N·m × u"];
-  resist [label="Negative gain\nτd = G × 10 N·m × tanh(e / 10°) × (1 − |u|)"];
-  output [label="Desired virtual torque τd\nInput to the active admittance"];
+  ref [shape=plaintext, label="Reference θref [°]"];
+  encoder [label="Direct joint angle\nservoposDeg()"];
+  gain [label="Clamp gain G\n[−1, 1]"];
+  difference [shape=circle, fixedsize=true, width=0.41, height=0.41, label="Σ"];
+  normalization [label="Normalized error\nu = clip(e/130°, −1, 1)"];
+  map [label="Nonlinear torque map\nGain and angle deadzones\nEquation (2)", fillcolor="#eef4fa"];
+  torque [shape=plaintext, label="Desired virtual\ntorque τd [N·m]"];
 
-  { rank=same; reference; measured; gain; }
-  { rank=same; validate; invalid; }
-  { rank=same; assist; resist; }
-  reference -> validate [label="degrees"];
-  measured -> validate [label="degrees"];
-  gain -> validate [label="dimensionless"];
-  validate -> invalid [label="non-finite"];
-  validate -> error [label="finite reference and measurement"];
-  error -> map [label="e [°], u [unitless], clamped G"];
-  map -> assist [label="G ≥ 0.05"];
-  map -> resist [label="G ≤ −0.05"];
-  map -> output [label="τd = 0 N·m", weight=1];
-  assist -> output [label="τd [N·m]"];
-  resist -> output [label="τd [N·m]"];
+  { rank=same; ref; encoder; }
+  { rank=same; normalization; gain; }
+  ref -> difference [headlabel="+", labeldistance=1.1];
+  encoder -> difference [label="θm [°]", headlabel="−", labeldistance=1.1];
+  difference -> normalization [label="e [°]"];
+  difference -> map [label="e [°]", constraint=false];
+  normalization -> map [label="u"];
+  gain -> map [label="G"];
+  map -> torque;
 }
