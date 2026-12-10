@@ -1,0 +1,770 @@
+{
+  "schema_version": 1,
+  "capture_date": "2026-12-08",
+  "timezone": "Europe/Berlin",
+  "dashboard_version": "0.3.0",
+  "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+  "interface_language": "en",
+  "capture_environment": "Ubuntu desktop; Playwright 1.62.1; system Google Chrome headless; SwiftShader rendering; disposable browser contexts",
+  "path_base": "Published PNG paths are relative to this manifest. Raw and build paths refer to the original capture workspace.",
+  "build_provenance": {
+    "version": "0.3.0",
+    "source": "dc8d899b183185e4e4363b4573519fa5692edb20",
+    "node": "24.22.3",
+    "files": {
+      "../../../web/modexo-dashboard/dist/backend/src/index.js": "6c98281136acfacc5abf2a6984101b1792e18ffbf4bd972c5a63694164a009bc",
+      "../../../web/modexo-dashboard/frontend/dist/index.html": "81dc06e93f41baf0740acff652446777ff81e87f4d7c6daa789d3cc439345d35",
+      "../../../web/modexo-dashboard/frontend/dist/assets/ExoViewer3D-BuOLcOOh.js": "efe9c48590e845f6089784e9c8ccde5791966073b54986c0d1144be80ad24c88",
+      "../../../web/modexo-dashboard/frontend/dist/assets/index-BT8xkPRh.css": "04207abb40ab542fb992d1de5a77ae7861ddce1d1b765c9dbb6bc0b876782a94",
+      "../../../web/modexo-dashboard/frontend/dist/assets/index-BUhKihKf.js": "333dd7248d48d116d66ad29b22c58f2ca1314110fdace6f8e7c33212ac30b67b"
+    },
+    "synthetic_zip_sha256": "1798714fcf44a5ee259bb42a2d0e6142317e00a165f978266dd4e2639d5d9629"
+  },
+  "recording_started": false,
+  "ros_acquisition_started": false,
+  "hardware_connected": false,
+  "experimental_emg_analysis_executed": false,
+  "images": [
+    {
+      "file": "01_overview.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "25fec3781f11d9f978ecf9cd60ef46c5ae4b4cf86ca5c6c0efc0ab10c9fb7d0d",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:58:04.735Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "LOCAL_DASHBOARD/",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/01_overview.png",
+      "raw_sha256": "34a1397140ba80fce23dde0a0502590c95c7a5d8d8da85ba022f9c042169ea1c",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "02_dark_theme.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "29f2ce58f97ff25d2699b26de46f1b37bba808ffdc9f69ada8ae2a4cf5e417ef",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:58:24.830Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "LOCAL_DASHBOARD/",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/02_dark_theme.png",
+      "raw_sha256": "c6e6069b1cf04b8a11bf0a67ca33e7f87ba0b5488eeea88acc012c97d0ca8c14",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "04_viewer_blue_isometric.png",
+      "width": 380,
+      "height": 1531,
+      "sha256": "a57cef73c4b5c42676353abe79e57aa359808ca5531c778a349cda7343e48a49",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Actual DEMO Blue Y Bot in isometric view; unscaled viewer crop",
+      "captured_at_utc": "2026-12-08T16:15:15.992Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 2200
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/04_viewer_blue_isometric.png",
+      "raw_sha256": "85002b1ff8c7cbd128c35d94331ea53b0a63f500fada6934c8706815e515b6b2",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "04_viewer_pink_left.png",
+      "width": 380,
+      "height": 1531,
+      "sha256": "bb1474d467e57fe00297de7fef029c91e736012bc437d032e7f96d278e00c643",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Actual DEMO Pink X Bot, left arm, front view; unscaled viewer crop from a taller capture viewport",
+      "captured_at_utc": "2026-12-08T16:15:14.517Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 2200
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/04_viewer_pink_left.png",
+      "raw_sha256": "4204585578fcef2d08a8980ffc54df66d108529a7e11e986cb24b6aab5bbdc9d",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "05_telemetry_details.png",
+      "width": 594,
+      "height": 301,
+      "sha256": "30e612470bff8f2d3d4f8e767c5d103e7c33ae1d3231701134829ff760ef4ca8",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO; unsupported device readings remain unavailable",
+      "captured_at_utc": "2026-12-08T16:01:50.702Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/05_telemetry_details.png",
+      "raw_sha256": "926e0c0d3efeb6f0282d6229151120e167f27affc5b3f30761a60442a6213ed2",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "06_stale_telemetry.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d6b71a25523789f17e1318d749e56ce56e12e2fd7666b57d83ef250c61330ef4",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Existing EMG fixture paused; retained stale values are not current measurements",
+      "captured_at_utc": "2026-12-08T16:07:20.958Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/06_stale_telemetry.png",
+      "raw_sha256": "cf82fbd0583ee9961c24d6b9d00ce3b39af09f2e87848342383db93762460b26",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "07_disconnected.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "3dc80f3e14398b0eab4398da013da1c7efe3f262031e501955b0446370a1435a",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Existing EMG fixture transport disconnected; no ROS or hardware",
+      "captured_at_utc": "2026-12-08T16:07:22.210Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/07_disconnected.png",
+      "raw_sha256": "346de00abec8e67f4e1ace75c800f8564281862999e264ee727a257b9bff6465",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "08_history_diagnostics.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e19905e834d8170f54739b75567f76b4f0d9434cd62fa066c798da85d43cc32f",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T16:03:59.073Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "settings",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/08_history_diagnostics.png",
+      "raw_sha256": "b42eb0750e63fc19a1bd4f48a94de28ee14d05df1431c740896b27a6c781cca5",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "09_session_analysis.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e1b7f079168e3c72db066ad6f27c5aec984bee7405f80c439d86be065d751eba",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Actual DEMO angle; Dashboard velocity, acceleration, jerk and ROM cards",
+      "captured_at_utc": "2026-12-08T16:15:18.641Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/09_session_analysis.png",
+      "raw_sha256": "c0cc862222a8bbb7ed695783bb35e41fd627c1f7d15a621d2c9abdea2fc6fb50",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "10_editor_mode.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2494126bb310c3a194d12e5240d6e378cf4ce9eb3e5b2625a8d015ac5cb27693",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:58:50.766Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/10_editor_mode.png",
+      "raw_sha256": "32113262b8b8988b96b167e2f350783ab3ee591d268e7307e5b5e9f51af0e6c9",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "11_editor_configuration.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "aed23bb9850d709d63ba1f450d418d52c15db83908b896ce6ba3d931362e3406",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:59:40.504Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/11_editor_configuration.png",
+      "raw_sha256": "405e25a9b8059e11529241e0de6c4041cd6fc632c6267e8c42ea2784b67f0fc2",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "12_editor_dimensions.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4a9f1e92a18f087c1e89a055d0b0dcf9bc02fed0fbcbc925dda2b1766d5ca4e4",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:59:58.474Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/12_editor_dimensions.png",
+      "raw_sha256": "dbfcb6973862c48007870e1ffd01d624456ed613a4dcdd038580e5fdc56e021f",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "13_editor_metric_menu.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "7afb2ac36cd21fd4f0347ca4d81c0c7cf995bbf6d2bd10d06d436389366f5acb",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:59:41.196Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/13_editor_metric_menu.png",
+      "raw_sha256": "6928d81c2151731ef4446ed85d3c272125e46176d40b297cacda4f7da60cb3e0",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "14_editor_detached.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "bc2b887e9166953a906a82315668f3927ccb7077ccfec90cc25443196a554a3c",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:59:57.781Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/14_editor_detached.png",
+      "raw_sha256": "05f9f28a785da5b7c2bc3e47866d0d38266106ff05f902f1f23918718e85c726",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "15_editor_transposed.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "cfc2d0cbcdbe705fe267e28af462f3e3597b4107619e5d4882d7caa482b91b97",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:59:59.057Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/15_editor_transposed.png",
+      "raw_sha256": "8a112eb98341e57b66a3aeb9bc81e7c393a510826cdc55a34c8623d162784f86",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "16_editor_save_profile.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8ff57b54c67f2546a801d483bfbc010adc64738202cad2b5ed980d631b0eaee5",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:59:59.869Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/16_editor_save_profile.png",
+      "raw_sha256": "8159c00890350003d0054818b019b9700c914cb920201ca048d85eea1a6849bc",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "17_editor_move.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "bf99036738c87b02bf47b43ce21a2fff69dfb1d6024aa6cc7bc2af642ef920ab",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Actual DEMO editor; card reordered by keyboard movement",
+      "captured_at_utc": "2026-12-08T16:12:49.791Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/17_editor_move.png",
+      "raw_sha256": "0c4c7de16443d99e0f1b4fe0ca10fdd11f433d4a84a1cce168c785ebb7eca285",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "18_profile_management.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1c91ee53776fbb714e6ed14530cbea12b17769015321546ab2153d637f1c5fa2",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T16:00:24.011Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/18_profile_management.png",
+      "raw_sha256": "f7ab974505c8c48d903d970a7efda741edae82a27adacfe655307dca2c41e4f0",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "19_profile_import.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4509f57606c6e691d93c31fd4e57d00fa2db85a140b98d5ef02ff607235d09cb",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T16:00:39.122Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "settings",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/19_profile_import.png",
+      "raw_sha256": "a4db79abeb16731bc891a75941188ac5ab1f4ebfa2960e9ca2d6f0817d9ba3f7",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "20_profiles_backup.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "b0126ee1c5fb931e568ee8a31e905cb85cc61c980756f4a14d1ea1bb5d7cf388",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T16:00:39.578Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "settings",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/20_profiles_backup.png",
+      "raw_sha256": "176e8ebfa908a64225812f4b8e875b7037ae4bf72adb8f5c230d9f3c1adc593e",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "21_history_configuration.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "2ec38e868f0440356cdf6c5070b03d5a952415076dbd17972962d483291a3f88",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Actual DEMO history configuration; synthetic angle and extrema options",
+      "captured_at_utc": "2026-12-08T16:13:21.084Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/21_history_configuration.png",
+      "raw_sha256": "67486c100c03b1807dbf5bef3a2b3f90bc19245bc85689625f471936e038a473",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "22_history_chart.png",
+      "width": 594,
+      "height": 301,
+      "sha256": "f8eb6123df3391c7a6fc680cb9a19b330254fd4332b9f061b7508f7bc8903ab0",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Actual DEMO history with window extrema enabled",
+      "captured_at_utc": "2026-12-08T16:13:22.738Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/22_history_chart.png",
+      "raw_sha256": "dcce2c07b10fe5ff230fc489679f37d52a8e6480f6f7a30777ed9ae728f4deea",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "23_movement_calibration_locked.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "ede68fb0b6495fa27bfc9591ee36a779de513ac061a6e4b67031ebe85694a2b1",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Normalized-control browser fixture; no ROS or hardware",
+      "captured_at_utc": "2026-12-08T16:06:19.339Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "calibration",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/23_movement_calibration_locked.png",
+      "raw_sha256": "0d9a24fd8bea4c9c557d31010a80d6aa7d47ae6f1fe8dd089f618f69bbe2c08d",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "24_movement_calibration_saved.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "0272dbfeb68f675d6dbf7c218708ba29d696c8938a38e31d8eb3324af9ff7a2c",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Normalized-control browser fixture; simulated capture and persistence receipt",
+      "captured_at_utc": "2026-12-08T16:06:25.576Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "calibration",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/24_movement_calibration_saved.png",
+      "raw_sha256": "392f8607cdc7e24c0f790e942a82b93a33f80f7c4b49c8d9bd843573660a62ff",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "26_emg_setpoint_preview.png",
+      "width": 1204,
+      "height": 1011,
+      "sha256": "bc64cbb5e93dd91cc5a56ba55c8b8ffb737896ec220c6b0b667766788d1a04fd",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Existing EMG browser fixture; synthetic ADC counts, unsaved setpoint preview",
+      "captured_at_utc": "2026-12-08T16:06:54.139Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "calibration",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/26_emg_setpoint_preview.png",
+      "raw_sha256": "63ac1a17c477b54f3ff12cd7976790e1caec9169c0f5f05384b3006edde2265f",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "27_emg_setpoints_saved.png",
+      "width": 1204,
+      "height": 1011,
+      "sha256": "a967686fdf7184c16c9788b56c0a015dbb89624341be515329c47f4973366632",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Existing EMG browser fixture; atomic pair saved to disposable data directory",
+      "captured_at_utc": "2026-12-08T16:06:55.256Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "calibration",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/27_emg_setpoints_saved.png",
+      "raw_sha256": "baa7bd5263c1d58d21bfd15abaad57450c5e7216884b86129391c76916f8d416",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "28_emg_activation.png",
+      "width": 380,
+      "height": 1468,
+      "sha256": "dfbc168dbd7a0bd5c56f81fc14809e41b63bbc5a5686a0f05e01a265f9b38b79",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Existing EMG fixture; synthetic received counts above demonstration thresholds for both enabled regions",
+      "captured_at_utc": "2026-12-08T16:15:20.366Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 2200
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/28_emg_activation.png",
+      "raw_sha256": "0dfee7f962687d520271b6ad6146fe0f53883a72dfb57e0706630783b3d11fba",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "30_operator_settings.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "989283e9a459ebc47e588c04f4861f6aafae69875386748efb88e0c46e9a9f47",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Dashboard DEMO and disposable operational fixture",
+      "captured_at_utc": "2026-12-08T15:58:26.345Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "settings",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/30_operator_settings.png",
+      "raw_sha256": "5f77ac6f71d85709c3055c053d9bd3af52b502f6b55ebaa2c4aeaa84ce7277d8",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "31_controller_locked.png",
+      "width": 594,
+      "height": 617,
+      "sha256": "8d9c0b58f76d4d1e99cdb2b50c37c9cc790e6d17ef8f11c9eefe44acf5d83a57",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Disposable operational fixture; simulated controls only",
+      "captured_at_utc": "2026-12-08T16:01:52.806Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/31_controller_locked.png",
+      "raw_sha256": "f976eb8aa8dd48db83663791ddd0a39275f9901fd251d2659208ee0fbdca70c8",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "31_controller_unlocked.png",
+      "width": 594,
+      "height": 617,
+      "sha256": "a3ab102e825d0c3e62ea475cb56b9f7b7dda7d6db9189f4e435ccf9a6ca67f4b",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Disposable operational fixture; manual reference selected without physical actuation",
+      "captured_at_utc": "2026-12-08T16:02:17.450Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/31_controller_unlocked.png",
+      "raw_sha256": "4c435c943fe48b3116c45a6b40f1803779becdabafb02d89037dccc6be926e41",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "32_recording_inactive.png",
+      "width": 594,
+      "height": 617,
+      "sha256": "db2d2eecdb41d071592a37cd9f8a0e35a339cedca5a95212729e1e54d5caa946",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Disposable operational fixture; REC remains IDLE; recording was not started",
+      "captured_at_utc": "2026-12-08T16:01:52.150Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "overview",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/32_recording_inactive.png",
+      "raw_sha256": "cad6a6822a6acd692564ddc7e5b3ce8b1f447f5e1cf5d6550dd902757e2b6964",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "33_postprocessing_import.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5d0554bc7d14e81320f571a90e8df2cb07eeb0935fe07ca2dc7c1a34ead77ae1",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Synthetic checksummed ZIP; authored telemetry and Game geometry",
+      "captured_at_utc": "2026-12-08T16:04:58.469Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "postprocessing/advanced",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/33_postprocessing_import.png",
+      "raw_sha256": "23d50d40ab8fa4146bf609315dfdddccc6b73e0a00cc55f7331795c2c6175ead",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "34_default_analysis.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "14fa35b9680d348867b37dd9de9098fb5882917f9de609dfab02f106c10dce84",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Real Postprocessing service; synthetic session, 1501 telemetry samples spanning 60 s",
+      "captured_at_utc": "2026-12-08T16:11:49.993Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "postprocessing/default",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/34_default_analysis.png",
+      "raw_sha256": "40f8e6d096f899564ac38256780458a0c197aa7576802192aa5344ad2934f948",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "35_default_statistics.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "49ae62dbd4d92ad7a60232e53eddbe79df0fb0405b1484276f5e09193537407d",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Real Postprocessing service; calculated synthetic signal and timing statistics",
+      "captured_at_utc": "2026-12-08T16:11:50.732Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "postprocessing/default",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/35_default_statistics.png",
+      "raw_sha256": "b5f3fa8cbe9c6203267ea896bf77ae77f8d5f5e1e2b5dc0ed3037ba6aa15b877",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "36_advanced_analysis.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "32ef0b1bb13c3e0df9a1db01918736633c6522857de99697fdc0bb10b5f62cd1",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Real Postprocessing service; synthetic ZIP; replay disabled",
+      "captured_at_utc": "2026-12-08T16:11:38.478Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "postprocessing/advanced",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/36_advanced_analysis.png",
+      "raw_sha256": "2c65cc4a1c44db8541eb2b211aed543a7ee59b756044b4908b058859615fe6cf",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "37_advanced_game_replay.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1ee25f44718a3ceea4d2e1053c78a1bdf184ee09e37d724f6018c21e44adaf49",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Real Postprocessing service; synthetic telemetry and authored object geometry",
+      "captured_at_utc": "2026-12-08T16:12:14.802Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "postprocessing/advanced",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/37_advanced_game_replay.png",
+      "raw_sha256": "4bcf7141c7d2e48284c1ac115747a699a966b532a61c300b0303393fcdc6f3c3",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "38_expanded_analysis.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "25e8f24468bd27e44e2e6fbf1989d1a4f608bda1215a0fcbc897e8b6b87b2724",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Real Postprocessing service; independent synthetic-data analysis view",
+      "captured_at_utc": "2026-12-08T16:11:43.265Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "LOCAL_DASHBOARD/?analysis=7d091337e8d24c71b948bcf756a9d9c4&view=7d368e4e1d714fb1849715e82ffd0a1c#postprocessing/advanced",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/38_expanded_analysis.png",
+      "raw_sha256": "c99d6d050fc4ef8447d6daa7aa49fe81a232795949feb4806efefbd99b10a4cb",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "39_connection_settings.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5d408d9d464e96d4db7b2a5d48d62f5a72b725e84e2eb97f777ecd395fb23e8b",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Actual DEMO backend configuration and visual mapping; no EXO IP applied",
+      "captured_at_utc": "2026-12-08T16:13:23.707Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "settings",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/39_connection_settings.png",
+      "raw_sha256": "6d693776776eb53167b9805243ec01c7a6c99688d3e429798ccc7cff5ed7fc14",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    },
+    {
+      "file": "40_notifications.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "736e93c9ded933ff311691836e3ba572fc88771c5b02beb3fbff8845483b0b66",
+      "dashboard_version": "0.3.0",
+      "source_revision": "dc8d899b183185e4e4363b4573519fa5692edb20",
+      "interface_language": "en",
+      "data_origin": "Actual disposable profile notifications, including rejected malformed JSON",
+      "captured_at_utc": "2026-12-08T16:13:24.287Z",
+      "capture_viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "application_route": "settings",
+      "raw_file": "../../../.cache/dashboard_guide_20261208/raw/40_notifications.png",
+      "raw_sha256": "40b3bed46e5a139b02df575417b7356b58064b1be3dd998ef09da1504fc0b449",
+      "processing": "Lossless PNG optimization; pixel equality verified; no content edits"
+    }
+  ]
+}

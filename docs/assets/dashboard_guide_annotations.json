@@ -1,0 +1,1138 @@
+{
+  "overview-introduction": [
+    {
+      "label": "Upper-body kinematics shows the 3D model and its elbow angle.",
+      "marker": [
+        17.188,
+        52.315
+      ]
+    },
+    {
+      "label": "System state reports the data source, requested and confirmed mode, and time since reception.",
+      "marker": [
+        60.938,
+        52.5
+      ]
+    },
+    {
+      "label": "Real Time Telemetry shows current readings and their availability.",
+      "marker": [
+        91.146,
+        32.593
+      ]
+    }
+  ],
+  "navigation-theme": [
+    {
+      "label": "Select the interface language. The guide uses English.",
+      "marker": [
+        86.979,
+        12.963
+      ],
+      "target": [
+        86.979,
+        4.537
+      ]
+    },
+    {
+      "label": "The sun button switches the dark workspace to the light theme.",
+      "marker": [
+        94.688,
+        12.963
+      ],
+      "target": [
+        94.688,
+        4.537
+      ]
+    }
+  ],
+  "overview-reception": [
+    {
+      "label": "Data source identifies the active source. Here it is the synthetic udp_mock fixture.",
+      "marker": [
+        9.062,
+        7.037
+      ],
+      "target": [
+        13.177,
+        7.037
+      ]
+    },
+    {
+      "label": "Time since reception measures freshness in seconds.",
+      "marker": [
+        50.781,
+        13.704
+      ],
+      "target": [
+        50.781,
+        7.13
+      ]
+    },
+    {
+      "label": "Telemetry Dashboard Reading rate reports the displayed reading frequency in hertz.",
+      "marker": [
+        65.104,
+        13.704
+      ],
+      "target": [
+        63.75,
+        3.889
+      ]
+    }
+  ],
+  "stale-telemetry": [
+    {
+      "label": "The stale telemetry warning says the last known pose and values are retained.",
+      "marker": [
+        41.667,
+        25.0
+      ],
+      "target": [
+        36.458,
+        25.0
+      ]
+    }
+  ],
+  "disconnected-telemetry": [
+    {
+      "label": "No telemetry connection points to the Dashboard server and its data source.",
+      "marker": [
+        47.083,
+        24.907
+      ],
+      "target": [
+        40.208,
+        24.907
+      ]
+    }
+  ],
+  "viewer-model-and-arm": [
+    {
+      "label": "Pink selects the X Bot model.",
+      "marker": [
+        33.684,
+        11.953
+      ],
+      "target": [
+        28.421,
+        8.099
+      ]
+    },
+    {
+      "label": "Left arm selects the side used in the visualization.",
+      "marker": [
+        68.421,
+        4.115
+      ],
+      "target": [
+        68.421,
+        5.421
+      ]
+    },
+    {
+      "label": "The Front camera button restores the front preset.",
+      "marker": [
+        11.579,
+        53.233
+      ],
+      "target": [
+        10.526,
+        51.796
+      ]
+    }
+  ],
+  "viewer-camera-and-arc": [
+    {
+      "label": "The camera preset row includes Isometric and Reset.",
+      "marker": [
+        87.105,
+        50.816
+      ],
+      "target": [
+        75.0,
+        50.751
+      ]
+    },
+    {
+      "label": "Show elbow angle arc controls the visibility of the arc.",
+      "marker": [
+        57.632,
+        54.409
+      ],
+      "target": [
+        45.526,
+        54.409
+      ]
+    }
+  ],
+  "telemetry-availability": [
+    {
+      "label": "Elbow angle is supplied by the DEMO source in degrees.",
+      "marker": [
+        25.253,
+        33.223
+      ],
+      "target": [
+        14.31,
+        33.223
+      ]
+    },
+    {
+      "label": "Force sensor (raw) is unavailable from this source.",
+      "marker": [
+        74.747,
+        32.89
+      ],
+      "target": [
+        65.488,
+        32.89
+      ]
+    }
+  ],
+  "history-controls": [
+    {
+      "label": "Sensor / field selects the signal shown in the history card.",
+      "marker": [
+        65.104,
+        24.259
+      ],
+      "target": [
+        76.302,
+        12.87
+      ]
+    },
+    {
+      "label": "Time window sets the displayed period. This example uses 30 seconds.",
+      "marker": [
+        71.354,
+        25.648
+      ],
+      "target": [
+        76.302,
+        20.833
+      ]
+    },
+    {
+      "label": "Show maximum and minimum enables extrema for the selected window.",
+      "marker": [
+        94.01,
+        26.111
+      ],
+      "target": [
+        87.083,
+        26.111
+      ]
+    },
+    {
+      "label": "Absolute switches the extrema to the acquisition scope.",
+      "marker": [
+        84.115,
+        30.278
+      ],
+      "target": [
+        80.312,
+        30.278
+      ]
+    }
+  ],
+  "history-extrema": [
+    {
+      "label": "Min is the lowest displayed value in the window.",
+      "marker": [
+        17.677,
+        86.711
+      ],
+      "target": [
+        12.29,
+        86.711
+      ]
+    },
+    {
+      "label": "Scope identifies the 30-second display window.",
+      "marker": [
+        23.906,
+        93.023
+      ],
+      "target": [
+        18.35,
+        93.023
+      ]
+    },
+    {
+      "label": "Max is the highest displayed value in the same window.",
+      "marker": [
+        79.966,
+        87.043
+      ],
+      "target": [
+        86.532,
+        87.043
+      ]
+    }
+  ],
+  "history-diagnostics": [
+    {
+      "label": "History diagnostics describes the retained browser history and detected gaps.",
+      "marker": [
+        72.5,
+        50.185
+      ],
+      "target": [
+        65.729,
+        50.185
+      ]
+    }
+  ],
+  "session-analysis-cards": [
+    {
+      "label": "Angular velocity estimates degrees per second from the elbow angle.",
+      "marker": [
+        51.198,
+        15.0
+      ]
+    },
+    {
+      "label": "Angular acceleration derives from filtered velocity.",
+      "marker": [
+        82.812,
+        15.0
+      ]
+    },
+    {
+      "label": "Angular jerk derives from filtered acceleration.",
+      "marker": [
+        51.302,
+        44.259
+      ]
+    },
+    {
+      "label": "Range of motion uses the difference between the valid maximum and minimum in the window.",
+      "marker": [
+        82.812,
+        44.259
+      ]
+    }
+  ],
+  "editor-toolbar": [
+    {
+      "label": "Finish Editing exits the editable grid.",
+      "marker": [
+        84.115,
+        25.463
+      ],
+      "target": [
+        89.479,
+        25.463
+      ]
+    },
+    {
+      "label": "Grid columns and the undo/redo buttons affect the draft layout.",
+      "marker": [
+        46.875,
+        25.741
+      ],
+      "target": [
+        46.615,
+        32.037
+      ]
+    },
+    {
+      "label": "Save Profile opens the dialog for writing the layout to a browser profile.",
+      "marker": [
+        54.167,
+        25.926
+      ],
+      "target": [
+        54.167,
+        31.667
+      ]
+    },
+    {
+      "label": "The card’s ellipsis opens actions for that card.",
+      "marker": [
+        58.854,
+        41.296
+      ],
+      "target": [
+        64.323,
+        40.741
+      ]
+    }
+  ],
+  "editor-configuration": [
+    {
+      "label": "Sensor / field 1 selects the displayed elbow angle.",
+      "marker": [
+        66.927,
+        24.259
+      ],
+      "target": [
+        76.302,
+        12.778
+      ]
+    },
+    {
+      "label": "Unavailable field: rawForce remains in the layout even when the source has no value.",
+      "marker": [
+        72.656,
+        26.111
+      ],
+      "target": [
+        76.302,
+        20.833
+      ]
+    },
+    {
+      "label": "Apply updates the layout draft. Use Save Profile separately to store it.",
+      "marker": [
+        96.719,
+        63.704
+      ],
+      "target": [
+        97.031,
+        57.13
+      ]
+    }
+  ],
+  "editor-dimensions": [
+    {
+      "label": "Move to position changes the card’s order.",
+      "marker": [
+        79.062,
+        58.611
+      ],
+      "target": [
+        83.646,
+        59.167
+      ]
+    },
+    {
+      "label": "Rows and Columns set the card’s span in the current grid.",
+      "marker": [
+        79.062,
+        66.759
+      ],
+      "target": [
+        83.646,
+        66.389
+      ]
+    }
+  ],
+  "editor-metric-menu": [
+    {
+      "label": "The metric’s ellipsis opens actions for a single reading.",
+      "marker": [
+        82.188,
+        43.981
+      ],
+      "target": [
+        81.25,
+        46.852
+      ]
+    },
+    {
+      "label": "Detach into separate box moves the reading into its own card.",
+      "marker": [
+        63.854,
+        60.185
+      ],
+      "target": [
+        70.729,
+        60.833
+      ]
+    },
+    {
+      "label": "Merge into selects a destination for grouping the reading.",
+      "marker": [
+        77.083,
+        74.444
+      ],
+      "target": [
+        77.865,
+        67.315
+      ]
+    }
+  ],
+  "editor-save-profile": [
+    {
+      "label": "Choose Update selected profile to overwrite the chosen layout, or Save as new profile to create another named layout.",
+      "marker": [
+        49.74,
+        45.833
+      ],
+      "target": [
+        45.26,
+        45.833
+      ]
+    },
+    {
+      "label": "Save Profile commits the selected layout to browser storage.",
+      "marker": [
+        60.833,
+        63.333
+      ],
+      "target": [
+        61.198,
+        67.593
+      ]
+    }
+  ],
+  "manage-profile": [
+    {
+      "label": "Rename Profile applies the name in the field above.",
+      "marker": [
+        60.677,
+        60.556
+      ],
+      "target": [
+        60.677,
+        55.463
+      ]
+    },
+    {
+      "label": "Duplicate Profile makes a copy of the selected layout.",
+      "marker": [
+        41.51,
+        69.444
+      ],
+      "target": [
+        40.521,
+        62.963
+      ]
+    },
+    {
+      "label": "Delete Profile requires confirmation.",
+      "marker": [
+        47.083,
+        68.426
+      ],
+      "target": [
+        47.083,
+        62.963
+      ]
+    }
+  ],
+  "profile-import": [
+    {
+      "label": "Import as Copy preserves existing profiles when names or identities collide.",
+      "marker": [
+        54.167,
+        62.87
+      ],
+      "target": [
+        53.385,
+        56.667
+      ]
+    },
+    {
+      "label": "Replace Existing requires an additional confirmation.",
+      "marker": [
+        60.312,
+        63.148
+      ],
+      "target": [
+        60.312,
+        56.667
+      ]
+    }
+  ],
+  "profile-backup": [
+    {
+      "label": "Export Profile JSON exports the selected profile. Export All Profiles exports the collection.",
+      "marker": [
+        24.219,
+        70.37
+      ],
+      "target": [
+        23.854,
+        66.019
+      ]
+    },
+    {
+      "label": "Import JSON opens the profile import flow.",
+      "marker": [
+        35.521,
+        70.37
+      ],
+      "target": [
+        35.521,
+        66.019
+      ]
+    }
+  ],
+  "presentation-preferences": [
+    {
+      "label": "Dashboard name changes the branding displayed in this browser.",
+      "marker": [
+        32.812,
+        79.167
+      ],
+      "target": [
+        27.344,
+        80.463
+      ]
+    },
+    {
+      "label": "Interface language controls the Dashboard’s language.",
+      "marker": [
+        41.354,
+        96.296
+      ],
+      "target": [
+        45.312,
+        96.296
+      ]
+    }
+  ],
+  "dashboard-connection": [
+    {
+      "label": "Saved EXO IPv4 addresses lists acquisition destinations where supported.",
+      "marker": [
+        72.917,
+        19.63
+      ]
+    },
+    {
+      "label": "Dashboard WebSocket URL identifies the current Dashboard stream.",
+      "marker": [
+        78.125,
+        58.241
+      ]
+    },
+    {
+      "label": "ROS bridge URL belongs to the backend connection configuration.",
+      "marker": [
+        70.312,
+        71.944
+      ],
+      "target": [
+        64.948,
+        72.13
+      ]
+    }
+  ],
+  "notification-history": [
+    {
+      "label": "The first entry reports a rejected profile JSON import.",
+      "marker": [
+        92.604,
+        7.593
+      ],
+      "target": [
+        89.583,
+        12.037
+      ]
+    },
+    {
+      "label": "Profile “Default” saved confirms the profile action in the disposable browser.",
+      "marker": [
+        92.812,
+        20.463
+      ],
+      "target": [
+        85.833,
+        20.741
+      ]
+    }
+  ],
+  "calibration-locked": [
+    {
+      "label": "Local viewer. Commands are unavailable until the local operator authenticates.",
+      "marker": [
+        49.06,
+        12.87
+      ],
+      "target": [
+        42.6,
+        12.87
+      ]
+    },
+    {
+      "label": "State and confirmation. Read Requested mode, Confirmed mode and Confirmation authority separately.",
+      "marker": [
+        29.4,
+        39.05
+      ],
+      "target": [
+        24,
+        39.25
+      ]
+    },
+    {
+      "label": "The endpoint controls are disabled, including Cancel capture and lock.",
+      "marker": [
+        75.1,
+        68.98
+      ],
+      "target": [
+        71.61,
+        68.98
+      ]
+    },
+    {
+      "label": "Unlock is disabled in this viewer session.",
+      "marker": [
+        87.92,
+        89.81
+      ],
+      "target": [
+        92.08,
+        89.44
+      ]
+    }
+  ],
+  "calibration-endpoints": [
+    {
+      "label": "Minimum and Maximum display the captured endpoints from the fixture.",
+      "marker": [
+        89.32,
+        57.59
+      ],
+      "target": [
+        94.01,
+        57.5
+      ]
+    },
+    {
+      "label": "Capture minimum and Capture maximum stage each endpoint.",
+      "marker": [
+        40.36,
+        58.52
+      ],
+      "target": [
+        40.62,
+        63.89
+      ]
+    },
+    {
+      "label": "Apply and save submits both endpoints.",
+      "marker": [
+        57.29,
+        56.94
+      ],
+      "target": [
+        57.19,
+        63.89
+      ]
+    },
+    {
+      "label": "No persisted application has been confirmed. Check this status before treating the endpoints as saved.",
+      "marker": [
+        57.29,
+        72.22
+      ],
+      "target": [
+        53.12,
+        69.26
+      ]
+    }
+  ],
+  "emg-setpoint-preview": [
+    {
+      "label": "EMG1 and EMG2 Setpoint inputs show values in counts. Preview identifies the pending changes.",
+      "marker": [
+        23.09,
+        21.66
+      ],
+      "target": [
+        17.86,
+        21.27
+      ]
+    },
+    {
+      "label": "Apply saves both pending setpoints together. Cancel discards both previews.",
+      "marker": [
+        18.69,
+        32.34
+      ],
+      "target": [
+        14.45,
+        32.25
+      ]
+    },
+    {
+      "label": "The EMG1 and EMG2 Setpoint lines are the thresholds being previewed.",
+      "marker": [
+        35.71,
+        76.16
+      ],
+      "target": [
+        35.8,
+        80.22
+      ]
+    },
+    {
+      "label": "Received EMG signals are the blue traces. This figure shows synthetic counts.",
+      "marker": [
+        82.14,
+        91.89
+      ],
+      "target": [
+        88.12,
+        86.65
+      ]
+    }
+  ],
+  "emg-setpoints-saved": [
+    {
+      "label": "Saved setpoint and its timestamp appear below each input after the pair is saved.",
+      "marker": [
+        27.16,
+        24.93
+      ],
+      "target": [
+        20.51,
+        25.12
+      ]
+    },
+    {
+      "label": "Activation uses the saved threshold. The received EMG1 value is below the illustrated setpoint and reads Inactive.",
+      "marker": [
+        46.35,
+        55.0
+      ],
+      "target": [
+        46.18,
+        59.15
+      ]
+    }
+  ],
+  "emg-activation": [
+    {
+      "label": "Biceps is Active because the received EMG1 count exceeds the saved setpoint. The model shows this region in orange.",
+      "marker": [
+        16.58,
+        25.48
+      ],
+      "target": [
+        32.11,
+        26.02
+      ]
+    },
+    {
+      "label": "Forearm is Active because the received EMG2 count exceeds the saved setpoint. The model shows this region in green.",
+      "marker": [
+        16.58,
+        32.02
+      ],
+      "target": [
+        31.32,
+        31.81
+      ]
+    },
+    {
+      "label": "Show EMG activation displays the enabled regions on the model.",
+      "marker": [
+        63.16,
+        64.24
+      ],
+      "target": [
+        51.58,
+        64.24
+      ]
+    },
+    {
+      "label": "EMG channel, Received signal, Setpoint and Activation show how each region reached its displayed state.",
+      "marker": [
+        42.11,
+        74.59
+      ],
+      "target": [
+        50.53,
+        75.68
+      ]
+    }
+  ],
+  "operator-authenticated": [
+    {
+      "label": "Authorized operator session confirms authentication in this Dashboard browser.",
+      "marker": [
+        25.26,
+        12.87
+      ],
+      "target": [
+        20.89,
+        12.87
+      ]
+    },
+    {
+      "label": "Disable operator · request Idle is available in the Operator card.",
+      "marker": [
+        24.06,
+        38.61
+      ],
+      "target": [
+        19.69,
+        39.07
+      ]
+    }
+  ],
+  "controller-locked": [
+    {
+      "label": "Requested value remains visible while the Gain controls and Commit value are disabled.",
+      "marker": [
+        39.06,
+        40.03
+      ],
+      "target": [
+        28.28,
+        40.68
+      ]
+    },
+    {
+      "label": "Unconfirmed is the reported state in this capture.",
+      "marker": [
+        46.13,
+        50.08
+      ],
+      "target": [
+        52.02,
+        50.24
+      ]
+    },
+    {
+      "label": "IDLE remains available as the priority request.",
+      "marker": [
+        80.64,
+        50.08
+      ],
+      "target": [
+        86.36,
+        50.08
+      ]
+    }
+  ],
+  "controller-reference": [
+    {
+      "label": "Requested value reports the Gain request. Commit value is disabled when there is no pending change.",
+      "marker": [
+        39.56,
+        40.19
+      ],
+      "target": [
+        28.11,
+        40.68
+      ]
+    },
+    {
+      "label": "Reference angle (°) contains the manual target. Apply reference submits it.",
+      "marker": [
+        78.62,
+        65.8
+      ],
+      "target": [
+        80.81,
+        71.31
+      ]
+    },
+    {
+      "label": "Reference selected · inactive · No authoritative confirmation is the state shown for this fixture.",
+      "marker": [
+        78.5,
+        92.38
+      ],
+      "target": [
+        68.45,
+        92.38
+      ]
+    }
+  ],
+  "recording-inactive": [
+    {
+      "label": "Exo data and Game data select the data to include.",
+      "marker": [
+        45.12,
+        18.8
+      ],
+      "target": [
+        37.71,
+        18.8
+      ]
+    },
+    {
+      "label": "REC is the recording control. The capture procedure left it untouched.",
+      "marker": [
+        20.37,
+        28.04
+      ],
+      "target": [
+        15.15,
+        28.04
+      ]
+    },
+    {
+      "label": "The timer reads 00:00 in the Ready to record state.",
+      "marker": [
+        83.33,
+        28.04
+      ],
+      "target": [
+        90.07,
+        28.04
+      ]
+    }
+  ],
+  "import-validated-zip": [
+    {
+      "label": "Recording shows the imported ZIP.",
+      "marker": [
+        21.7,
+        26.3
+      ],
+      "target": [
+        23.5,
+        21.2
+      ]
+    },
+    {
+      "label": "Recording session selects one session from that ZIP.",
+      "marker": [
+        32.15,
+        29.0
+      ],
+      "target": [
+        31.25,
+        22.04
+      ]
+    },
+    {
+      "label": "Run analysis starts processing the selected session in Advanced Analysis.",
+      "marker": [
+        48.49,
+        29.0
+      ],
+      "target": [
+        48.44,
+        22.04
+      ]
+    },
+    {
+      "label": "Recording validation reports Checksums verified for the imported file.",
+      "marker": [
+        19.22,
+        68.89
+      ],
+      "target": [
+        21.88,
+        73.98
+      ]
+    }
+  ],
+  "default-analysis-statistics": [
+    {
+      "label": "Time (s) — PC recorder reception is the time axis for these offline plots.",
+      "marker": [
+        72.6,
+        43.98
+      ],
+      "target": [
+        68.39,
+        43.98
+      ]
+    },
+    {
+      "label": "Recorded-signal statistics list each signal’s unit, valid and missing samples, and summary values.",
+      "marker": [
+        30.42,
+        48.8
+      ],
+      "target": [
+        26.77,
+        50.0
+      ]
+    },
+    {
+      "label": "Timing quality reports the host time base, packet count, duration and observed rate.",
+      "marker": [
+        33.07,
+        76.11
+      ],
+      "target": [
+        28.75,
+        73.15
+      ]
+    }
+  ],
+  "advanced-analysis-interval": [
+    {
+      "label": "Expand Exoskeleton data or Recorded Game data to choose available channels.",
+      "marker": [
+        40.62,
+        43.98
+      ],
+      "target": [
+        36.46,
+        43.98
+      ]
+    },
+    {
+      "label": "Interval [s] sets the visible time window for the plots.",
+      "marker": [
+        50.47,
+        47.04
+      ],
+      "target": [
+        50.47,
+        52.59
+      ]
+    },
+    {
+      "label": "The plot toolbar includes view restoration, pan and zoom controls.",
+      "marker": [
+        80.78,
+        60.65
+      ],
+      "target": [
+        84.84,
+        58.52
+      ]
+    }
+  ],
+  "advanced-game-replay": [
+    {
+      "label": "Game Replay is enabled alongside the signal plots.",
+      "marker": [
+        41.61,
+        21.02
+      ],
+      "target": [
+        39.48,
+        14.72
+      ]
+    },
+    {
+      "label": "The scene shows the Game objects reconstructed from the authored synthetic poses.",
+      "marker": [
+        82.19,
+        38.06
+      ],
+      "target": [
+        78.96,
+        43.7
+      ]
+    },
+    {
+      "label": "Play and Speed control replay playback. Drag Time to inspect a point in the session.",
+      "marker": [
+        78.8,
+        73
+      ],
+      "target": [
+        78.2,
+        66.0
+      ]
+    },
+    {
+      "label": "Expand replay opens an enlarged view of the replay.",
+      "marker": [
+        93.2,
+        61.8
+      ],
+      "target": [
+        89.8,
+        61.8
+      ]
+    }
+  ]
+}

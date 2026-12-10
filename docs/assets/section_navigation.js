@@ -1,6 +1,6 @@
 (() => {
-  const { orchestrator, game, toggleLabel } = document.currentScript.dataset;
-  const landingPages = [orchestrator, game].map(href => new URL(href, document.baseURI).pathname);
+  const { orchestrator, game, dashboard, toggleLabel } = document.currentScript.dataset;
+  const landingPages = [orchestrator, game, dashboard].map(href => new URL(href, document.baseURI).pathname);
   const sections = document.querySelectorAll(".md-nav--primary > .md-nav__list > .md-nav__item--nested");
 
   for (const section of sections) {
