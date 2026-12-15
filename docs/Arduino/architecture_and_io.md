@@ -66,14 +66,14 @@ and SAMD21 port names identify the same signals on the board.
 
 | Arduino pin / SAMD21 | Firmware function | Configuration and evidence |
 | --- | --- | --- |
-| <span class="pin-label pin-label--analog">A1</span> `PB02` | EMG1 · analog input (`EMG1_PIN`) | Explicit `INPUT`, raw ADC counts. <span class="pin-label pin-label--fault">Prior board fault</span> |
+| <span class="pin-label pin-label--analog">A1</span> `PB02` | EMG1 · analog input (`EMG1_PIN`) | Explicit `INPUT`, raw ADC counts. |
 | <span class="pin-label pin-label--analog">A2</span> `PA11` <span class="pin-label pin-label--pwm">PWM</span> | EMG2 · analog input (`EMG2_PIN`) | Explicit `INPUT`, raw ADC counts. The EMG channel numbers identify inputs. Muscle assignment requires separate confirmation. |
-| <span class="pin-label pin-label--analog">A3</span> `PA10` <span class="pin-label pin-label--pwm">PWM</span> | Servo position feedback · analog input (`SERVO_PIN_ANALOG`) | The firmware converts ADC readings to joint degrees. It uses direct and filtered paths with no explicit `pinMode()`. <span class="pin-label pin-label--fault">Prior board fault</span> |
+| <span class="pin-label pin-label--analog">A3</span> `PA10` <span class="pin-label pin-label--pwm">PWM</span> | Servo position feedback · analog input (`SERVO_PIN_ANALOG`) | The firmware converts ADC readings to joint degrees. It uses direct and filtered paths with no explicit `pinMode()`. |
 | <span class="pin-label pin-label--i2c">A4 / SDA</span> `PB08` | I²C data | Shared board bus for the onboard IMU. |
 | <span class="pin-label pin-label--i2c">A5 / SCL</span> `PB09` <span class="pin-label pin-label--pwm">PWM</span> | I²C clock | Clock line for the same bus. |
 | <span class="pin-label pin-label--analog">A7</span> `PB03` | Force sensor · analog input (`FORCE_PIN`) | The firmware subtracts a 268-count offset, filters the reading and converts it to force or torque for control. It reads the pin with no explicit `pinMode()`. |
 | <span class="pin-label pin-label--digital">D2</span> `PB10` <span class="pin-label pin-label--pwm">PWM</span> | Motor power switch · left arm only (`MOSFET_PIN`) | Configured as `OUTPUT` only in `version = 1`. The helpers conditionally request HIGH on attach and LOW on detach. There is no explicit initial LOW write. |
-| <span class="pin-label pin-label--digital">D3</span> `PB11` <span class="pin-label pin-label--pwm">PWM</span> | Servo command · digital pulse output (`SERVO_PIN`) | An active mode attaches the servo. The firmware requests pulse widths in microseconds through `Servo.writeMicroseconds()`. <span class="pin-label pin-label--fault">Prior board fault</span> |
+| <span class="pin-label pin-label--digital">D3</span> `PB11` <span class="pin-label pin-label--pwm">PWM</span> | Servo command · digital pulse output (`SERVO_PIN`) | An active mode attaches the servo. The firmware requests pulse widths in microseconds through `Servo.writeMicroseconds()`. |
 | <span class="pin-label pin-label--digital">D4</span> `PA07` | Status LED · digital output (`LED_PIN`) | Explicit `OUTPUT`. Blinks during startup and errors, and the connection path requests HIGH. Physical LED polarity remains unverified. |
 | <span class="pin-label pin-label--digital">D5</span> `PA05` <span class="pin-label pin-label--pwm">PWM</span> | Unassigned in the replacement build | Servo command in the 10 December source snapshot. |
 | <span class="pin-label pin-label--digital">D8</span> `PA18` | Button 2 · digital input (`BUTTON2_PIN`) | `INPUT_PULLUP`. A stable LOW triggers local control deactivation after more than 50 ms. See [Embedded safety mechanisms](control.md#embedded-safety-mechanisms). |
@@ -84,7 +84,6 @@ and SAMD21 port names identify the same signals on the board.
   <li><span class="pin-label pin-label--digital">Digital I/O</span></li>
   <li><span class="pin-label pin-label--pwm">PWM capable (~)</span></li>
   <li><span class="pin-label pin-label--i2c">I²C bus</span></li>
-  <li><span class="pin-label pin-label--fault">Prior board fault</span></li>
 </ul>
 
 The pin color identifies the signal category. The separate **PWM** label
@@ -92,8 +91,7 @@ matches Arduino's `~` notation for supported PWM outputs. A pin can support
 PWM and serve as an analog input, digital input or I²C line in this firmware.
 [Arduino PWM reference][board-pwm]
 
-The fault labels identify A1, A3 and D3 as pins mentioned in fault comments
-about the removed board. The operator reported the replacement wiring and
+The operator reported the replacement wiring and
 provided serial output showing Wi-Fi connection and UDP listener startup.
 A PlatformIO build completed with these assignments. Sensor reception and
 physical servo response remain unverified.
