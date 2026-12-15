@@ -19,10 +19,14 @@ arduino_reference: true
 
 This reference describes the EduExo Arduino source received on **10 December
 2026 (Europe/Berlin)**. It is intended for engineers reading or maintaining
-the system. The evidence comes from static source inspection, manufacturer
-documentation and analytical calculations. The installed firmware and its
-build environment remain unverified. Source links are pinned to the
-development revision and require project access.
+the system. The archive establishes the received source identity. The technical
+reference uses static source inspection, manufacturer documentation and
+analytical calculations. Source links are pinned to the development revision
+and require project access.
+
+The [current I/O table](architecture_and_io.md#application-pin-assignments)
+includes the 15 December replacement board. It lists EMG1 on A1, EMG2 on A2,
+servo command on D3 and position feedback on A3.
 
 The source is [updated_arduino_code_20261210][snapshot], imported from the local
 `UpdatedArduinoCode.zip`. Its [manifest][manifest] records 1,464 public source

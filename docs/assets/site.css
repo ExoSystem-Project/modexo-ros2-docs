@@ -526,13 +526,11 @@ article.md-content__inner.md-typeset code {
 .pin-label--digital { --pin-color: #245c92; }
 .pin-label--pwm { --pin-color: #6543a5; }
 .pin-label--i2c { --pin-color: #17684e; }
-.pin-label--fault { --pin-color: #9c4221; }
 
 [data-md-color-scheme="slate"] .pin-label--analog { --pin-color: #f2a5ce; }
 [data-md-color-scheme="slate"] .pin-label--digital { --pin-color: #94c9fc; }
 [data-md-color-scheme="slate"] .pin-label--pwm { --pin-color: #cbb8ff; }
 [data-md-color-scheme="slate"] .pin-label--i2c { --pin-color: #80d5b2; }
-[data-md-color-scheme="slate"] .pin-label--fault { --pin-color: #ffb389; }
 
 @media (max-width: 38em) {
   .md-typeset table:not([class]):has(.pin-label) :is(th, td) {

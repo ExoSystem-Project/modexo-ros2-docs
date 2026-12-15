@@ -250,7 +250,9 @@ requests; the missing Servo/core implementation prevents a claim about actual
 pulse widths, refresh rate, library clipping or mechanical travel.
 
 Attach enables the left-only MOSFET branch if applicable, delays 100 ms,
-sets `MOTORSTATE`, reads position, calls `MoveTo()` and then `servo.attach(D5)`.
+sets `MOTORSTATE`, reads position, calls `MoveTo()` and then
+`servo.attach(SERVO_PIN)`. The replacement right-arm build assigns
+`SERVO_PIN` to D3. [Current pin assignments](architecture_and_io.md#application-pin-assignments)
 This order attempts to preload the current position; it does not prove a
 jump-free first pulse. Detach stops Servo output when attached and drives the
 MOSFET LOW only for `version == 1`. For the selected right-arm path, detach

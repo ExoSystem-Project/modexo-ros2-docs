@@ -59,22 +59,24 @@ behavior**, without assigning an uninspected physical IMU revision.
 
 ### Application pin assignments
 
-The table follows the **10 December 2026 firmware reference** with
-`version = 2` (right arm). Pin labels and SAMD21 port names identify the
-same signals on the Nano 33 IoT. [Arduino pinout][board-pinout] · [Firmware pin definitions][pins]
+The right-arm Nano 33 IoT (`version = 2`) was last replaced on
+**15 December 2026**. The table shows the replacement board's wiring and
+matching PlatformIO build. Arduino pin labels and SAMD21 port names
+identify the same signals on the board.
+[Arduino pinout][board-pinout]
 
 | Arduino pin / SAMD21 | Firmware function | Configuration and evidence |
 | --- | --- | --- |
-| <span class="pin-label pin-label--analog">A1</span> `PB02` | EMG2 · analog input (`EMG2_PIN`) | Explicit `INPUT`, raw ADC counts. <span class="pin-label pin-label--fault">Reported fault</span> The EMG1 comment describes a past failure on A1. This revision reads EMG2 here. |
-| <span class="pin-label pin-label--analog">A2</span> `PA11` <span class="pin-label pin-label--pwm">PWM</span> | EMG1 · analog input (`EMG1_PIN`) | Explicit `INPUT`, raw ADC counts. The channel number identifies an input, with muscle assignment to be confirmed separately. |
-| <span class="pin-label pin-label--analog">A3</span> `PA10` <span class="pin-label pin-label--pwm">PWM</span> | Servo position feedback · analog input (`SERVO_PIN_ANALOG`) | The firmware converts ADC readings to joint degrees. It uses direct and filtered paths, with no explicit `pinMode()`. <span class="pin-label pin-label--fault">Reported fault</span> The position-feedback comment describes A3 as damaged. This revision reads position here. |
+| <span class="pin-label pin-label--analog">A1</span> `PB02` | EMG1 · analog input (`EMG1_PIN`) | Explicit `INPUT`, raw ADC counts. |
+| <span class="pin-label pin-label--analog">A2</span> `PA11` <span class="pin-label pin-label--pwm">PWM</span> | EMG2 · analog input (`EMG2_PIN`) | Explicit `INPUT`, raw ADC counts. The EMG channel numbers identify inputs. Muscle assignment requires separate confirmation. |
+| <span class="pin-label pin-label--analog">A3</span> `PA10` <span class="pin-label pin-label--pwm">PWM</span> | Servo position feedback · analog input (`SERVO_PIN_ANALOG`) | The firmware converts ADC readings to joint degrees. It uses direct and filtered paths with no explicit `pinMode()`. |
 | <span class="pin-label pin-label--i2c">A4 / SDA</span> `PB08` | I²C data | Shared board bus for the onboard IMU. |
 | <span class="pin-label pin-label--i2c">A5 / SCL</span> `PB09` <span class="pin-label pin-label--pwm">PWM</span> | I²C clock | Clock line for the same bus. |
 | <span class="pin-label pin-label--analog">A7</span> `PB03` | Force sensor · analog input (`FORCE_PIN`) | The firmware subtracts a 268-count offset, filters the reading and converts it to force or torque for control. It reads the pin with no explicit `pinMode()`. |
 | <span class="pin-label pin-label--digital">D2</span> `PB10` <span class="pin-label pin-label--pwm">PWM</span> | Motor power switch · left arm only (`MOSFET_PIN`) | Configured as `OUTPUT` only in `version = 1`. The helpers conditionally request HIGH on attach and LOW on detach. There is no explicit initial LOW write. |
-| <span class="pin-label pin-label--digital">D3</span> `PB11` <span class="pin-label pin-label--pwm">PWM</span> | Unassigned in this sketch | <span class="pin-label pin-label--fault">Reported fault</span> The servo command comment describes D3 as damaged. |
+| <span class="pin-label pin-label--digital">D3</span> `PB11` <span class="pin-label pin-label--pwm">PWM</span> | Servo command · digital pulse output (`SERVO_PIN`) | An active mode attaches the servo. The firmware requests pulse widths in microseconds through `Servo.writeMicroseconds()`. |
 | <span class="pin-label pin-label--digital">D4</span> `PA07` | Status LED · digital output (`LED_PIN`) | Explicit `OUTPUT`. Blinks during startup and errors, and the connection path requests HIGH. Physical LED polarity remains unverified. |
-| <span class="pin-label pin-label--digital">D5</span> `PA05` <span class="pin-label pin-label--pwm">PWM</span> | Servo command · digital pulse output (`SERVO_PIN`) | An active mode attaches the servo. The firmware requests pulse widths in microseconds through `Servo.writeMicroseconds()`. The pulse period and library limits remain unverified. |
+| <span class="pin-label pin-label--digital">D5</span> `PA05` <span class="pin-label pin-label--pwm">PWM</span> | Unassigned in the replacement build | Servo command in the 10 December source snapshot. |
 | <span class="pin-label pin-label--digital">D8</span> `PA18` | Button 2 · digital input (`BUTTON2_PIN`) | `INPUT_PULLUP`. A stable LOW triggers local control deactivation after more than 50 ms. See [Embedded safety mechanisms](control.md#embedded-safety-mechanisms). |
 | <span class="pin-label pin-label--digital">D9</span> `PA20` <span class="pin-label pin-label--pwm">PWM</span> | Button 1 · digital input (`BUTTON1_PIN`) | `INPUT_PULLUP`. A stable LOW after more than 50 ms checks Wi-Fi status and toggles telemetry transmission. |
 
@@ -83,7 +85,6 @@ same signals on the Nano 33 IoT. [Arduino pinout][board-pinout] · [Firmware pin
   <li><span class="pin-label pin-label--digital">Digital I/O</span></li>
   <li><span class="pin-label pin-label--pwm">PWM capable (~)</span></li>
   <li><span class="pin-label pin-label--i2c">I²C bus</span></li>
-  <li><span class="pin-label pin-label--fault">Reported fault</span></li>
 </ul>
 
 The pin color identifies the signal category. The separate **PWM** label
@@ -91,11 +92,16 @@ matches Arduino's `~` notation for supported PWM outputs. A pin can support
 PWM and serve as an analog input, digital input or I²C line in this firmware.
 [Arduino PWM reference][board-pwm]
 
-The fault labels record historical source comments. The electrical condition of
-A1, A3 and D3 remains unverified. The earlier 1 December snapshot assigns
-position feedback to A0, EMG1 to A3, EMG2 to A2 and servo command to D6.
-[Earlier pin definitions][previous-pins] · [10 December setup][init] ·
-[Button handling][buttons] · [Motor helpers][motor]
+The operator reported the replacement wiring and
+provided serial output showing Wi-Fi connection and UDP listener startup.
+A PlatformIO build completed with these assignments. Sensor reception and
+physical servo response remain unverified.
+
+The 10 December source snapshot assigns EMG1 to A2, EMG2 to A1 and servo
+command to D5. The 1 December snapshot assigns position feedback to A0,
+EMG1 to A3, EMG2 to A2 and servo command to D6.
+[10 December pin definitions][pins] · [1 December pin definitions][previous-pins] ·
+[Pin initialization][init] · [Button handling][buttons] · [Motor helpers][motor]
 
 An initial level is only claimed when explicitly written. A source declaration
 or `pinMode()` call is not a measurement of a powered pin. The missing-Wi-Fi-module
@@ -119,6 +125,10 @@ deduced from these GPIO declarations.
 
 ### Left/right configuration and comment discrepancies
 
+The operator reports occasional pin failures during prior use. The underlying
+cause remains unidentified. Comments about damaged pins refer to the removed
+board.
+
 `version` indexes the two calibration entries below; most pin constants do not
 change with it. `maxAngles = {0, 130}` is a lower/upper bound, **not** a pair of
 left/right values.
@@ -137,8 +147,8 @@ calibration. Merely changing `version` cannot validate that configuration.
 
 | Location / comment | Executable declaration or behavior | Documentation treatment |
 | --- | --- | --- |
-| Servo output comment names digital pins 3/6 | `SERVO_PIN = 5` | Use D5 for this source revision |
-| Position/EMG comments name earlier assignments and reported faults | Position feedback uses A3, EMG1 uses A2 and EMG2 uses A1 | See the fault labels in [Application pin assignments](#application-pin-assignments) |
+| Servo output comment names digital pins 3/6 | The 10 December snapshot declares `SERVO_PIN = 5`. The replacement build declares `SERVO_PIN = 3`. | Use D3 for the replacement right-arm board. |
+| Position/EMG comments name earlier assignments and reported faults | The replacement build uses A3 for position feedback, A1 for EMG1 and A2 for EMG2. | See [Application pin assignments](#application-pin-assignments). |
 | `T_s` header comment says milliseconds | Sketch computes 0.01 and gate multiplies by 1000 | Use seconds for dynamics; milliseconds for the gate |
 | Admittance comment mentions 0.2 degrees | `angle_bound = 0.4` | Describe the 0.4-degree executable comparison |
 | UDP/reconnect comments mention Bluetooth | Calls use WiFiUDP | Describe UDP, retaining the original source untouched |
