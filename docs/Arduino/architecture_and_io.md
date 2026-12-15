@@ -59,9 +59,10 @@ behavior**, without assigning an uninspected physical IMU revision.
 
 ### Application pin assignments
 
-The table follows the **replacement right-arm Nano 33 IoT** (`version = 2`)
-wired on **15 December 2026** and the matching PlatformIO build. Pin labels
-and SAMD21 port names identify the same signals on the board.
+The right-arm Nano 33 IoT (`version = 2`) was last replaced on
+**15 December 2026**. The table shows the replacement board's wiring and
+matching PlatformIO build. Arduino pin labels and SAMD21 port names
+identify the same signals on the board.
 [Arduino pinout][board-pinout]
 
 | Arduino pin / SAMD21 | Firmware function | Configuration and evidence |
@@ -123,6 +124,10 @@ design, sensor supply, level shifter, current driver or servo power rail can be
 deduced from these GPIO declarations.
 
 ### Left/right configuration and comment discrepancies
+
+The operator reports occasional pin failures during prior use. The underlying
+cause remains unidentified. Comments about damaged pins refer to the removed
+board.
 
 `version` indexes the two calibration entries below; most pin constants do not
 change with it. `maxAngles = {0, 130}` is a lower/upper bound, **not** a pair of
