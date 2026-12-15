@@ -18,13 +18,14 @@ installation_tutorial:
 
 # Downloads para Linux { #linux-downloads }
 
+
 Instale o ExoSystem pelo tutorial guiado ou [consulte todas as releases Linux](#linux-releases).
 
-Os instaladores da v0.3.0-rc.1 distribuem os aplicativos do ExoSystem. O menu do Ubuntu usa os nomes originais com o prefixo ModExo para essa versão.
+Os instaladores da v0.3.0-rc.2 distribuem os aplicativos do ExoSystem. O menu do Ubuntu usa os nomes originais com o prefixo ModExo para essa versão.
 
-## Instale o ExoSystem v0.3.0-rc.1 em um PC { #installation-tutorial }
+## Instale o ExoSystem v0.3.0-rc.2 em um PC { #installation-tutorial }
 
-Este tutorial cobre o Orchestrator, o Dashboard e o Game com dados simulados. A instalação e a primeira abertura foram testadas no Ubuntu Desktop 22.04.5 com Docker, imagens correspondentes e pré-requisitos já instalados. A última etapa inclui a recuperação de um erro de encerramento da rc.1 publicada.
+Este tutorial cobre o Orchestrator, o Dashboard e o Game no mesmo PC com dados simulados. Use-o para conferir a primeira abertura e o encerramento dos instaladores **0.3.0-rc.2**. Isso não valida o EXO físico, gravação/exportação, transporte entre dois PCs nem desempenho. A recuperação da rc.1 deixou de ser o procedimento normal desta versão.
 
 ### Prepare o computador { #install-prepare .installation-step }
 
@@ -36,10 +37,10 @@ Se outra versão do ModExo estiver aberta, finalize as gravações e exportaçõ
 
 Salve os três instaladores e o arquivo de checksums juntos. O download público dispensa conta no GitHub.
 
-- [Instalador do Orchestrator (.run)][rc1-orchestrator]
-- [Instalador do Dashboard (.run)][rc1-dashboard]
-- [Instalador do Game (.run)][rc1-game]
-- [SHA256SUMS][rc1-checksums]
+- [Instalador do Orchestrator (.run)][rc2-orchestrator]
+- [Instalador do Dashboard (.run)][rc2-dashboard]
+- [Instalador do Game (.run)][rc2-game]
+- [SHA256SUMS][rc2-checksums]
 
 O Orchestrator e o Dashboard baixam as imagens Docker que faltam durante a instalação e reaproveitam as imagens correspondentes já verificadas. As três imagens somam cerca de **750 MiB**, além dos pré-requisitos do sistema.
 
@@ -47,11 +48,11 @@ O Orchestrator e o Dashboard baixam as imagens Docker que faltam durante a insta
 
 Abra o Terminal e crie uma pasta para os quatro arquivos.
 
-<!-- include: rc1_download_directory -->
+<!-- include: rc2_download_directory -->
 
 Mova os quatro arquivos baixados para essa pasta. Na mesma janela do Terminal, rode a verificação de checksums.
 
-<!-- include: rc1_check_downloads -->
+<!-- include: rc2_check_downloads -->
 
 Confira se os três arquivos `.run` aparecem com `OK`. O comando pula arquivos ausentes, então verifique se cada instalador aparece antes de continuar.
 
@@ -59,7 +60,7 @@ Confira se os três arquivos `.run` aparecem com `OK`. O comando pula arquivos a
 
 Rode este comando na pasta de downloads para verificar o conteúdo dos três instaladores.
 
-<!-- include: rc1_check_payloads -->
+<!-- include: rc2_check_payloads -->
 
 Avance quando a saída confirmar a verificação de cada componente. Se algum falhar, baixe novamente o arquivo afetado e repita a verificação.
 
@@ -67,7 +68,7 @@ Avance quando a saída confirmar a verificação de cada componente. Se algum fa
 
 Rode o instalador na pasta de downloads com seu usuário normal. Se a instalação de dependências ou o acesso ao Docker exigirem `sudo`, o instalador pedirá sua senha local do Ubuntu.
 
-<!-- include: rc1_install_orchestrator -->
+<!-- include: rc2_install_orchestrator -->
 
 Aguarde a confirmação de que o Orchestrator foi instalado.
 
@@ -75,7 +76,7 @@ Aguarde a confirmação de que o Orchestrator foi instalado.
 
 Rode o instalador na mesma pasta. Ele instala o Dashboard e seu ambiente de pós-processamento.
 
-<!-- include: rc1_install_dashboard -->
+<!-- include: rc2_install_dashboard -->
 
 Aguarde a confirmação de que o Dashboard foi instalado.
 
@@ -83,7 +84,7 @@ Aguarde a confirmação de que o Dashboard foi instalado.
 
 Rode o instalador na mesma pasta. O arquivo inclui o executável Unity.
 
-<!-- include: rc1_install_game -->
+<!-- include: rc2_install_game -->
 
 Procure **ModExo Orchestrator**, **ModExo Dashboard** e **ModExo Game** no menu de aplicativos do Ubuntu. Se o GNOME pedir autorização para abrir um atalho da área de trabalho, escolha **Permitir iniciar** no menu de contexto do atalho.
 
@@ -92,7 +93,7 @@ Procure **ModExo Orchestrator**, **ModExo Dashboard** e **ModExo Game** no menu 
 1. Abra o **ModExo Orchestrator**. Selecione **`5 Setup`** e depois **`1 synthetic JSON mock`**. Responda **`n`** à opção de acesso por SSH para este teste no mesmo PC.
 2. Escolha **`2 Start`**. Em seguida, escolha **`1 Status`** e confira `Orchestrator: RUNNING` e `Configured source: udp_mock`.
 
-A fonte simulada fornece a telemetria de teste. Para operar o exoesqueleto físico, consulte os guias anexados à [pré-release no GitHub][rc1-release].
+A fonte simulada fornece a telemetria de teste. Para operar o exoesqueleto físico, consulte os guias anexados à [pré-release no GitHub][rc2-release].
 
 ### Abra o Dashboard e confira a telemetria { #install-open-dashboard .installation-step }
 
@@ -111,16 +112,14 @@ A fonte simulada fornece a telemetria de teste. Para operar o exoesqueleto físi
 2. Pressione **Ctrl+C** no terminal do Dashboard para encerrar o Dashboard e o serviço de análise.
 3. No painel do Orchestrator, selecione **`3 Stop`** e depois **`1 Status`**. O resultado esperado é `Orchestrator: STANDBY`. Use a ação explícita **Stop** para parar a aquisição.
 
-#### Recuperação de erro no encerramento da rc.1 { #install-shutdown-recovery }
+#### Confira o encerramento e recupere uma parada com falha { #install-shutdown-recovery }
 
-A rc.1 publicada pode mostrar `container inspect ... returned non-zero exit status 1` durante o encerramento se o Docker remover um contêiner antes da inspeção final.
+O inicializador da rc.2 inclui a correção para contêineres removidos automaticamente pelo Docker durante o encerramento. Depois da sequência normal, confirme `Orchestrator: STANDBY`. Se o estado for incerto, use as ações protegidas de parada dos aplicativos instalados em um terminal:
 
-Para este teste simulado com **REC OFF**, confira o estado do Orchestrator e repita os comandos de parada dos próprios aplicativos.
+<!-- include: rc2_stop_recovery -->
 
-<!-- include: rc1_stop_recovery -->
-
-Quando os contêineres já tiverem sido removidos, a saída esperada é `Stopped only this component's verified containers. Persistent data was preserved.` e o Orchestrator deve mostrar `STANDBY`. Se o Docker continuar inacessível, o contêiner pertencer a outra instância ou o estado do REC for incerto, guarde o erro e investigue antes de tentar novamente. Preserve os registros de propriedade e as verificações de segurança dos inicializadores.
+Espere `Stopped only this component's verified containers. Persistent data was preserved.` e `Orchestrator: STANDBY`. Se o Docker estiver inacessível, a propriedade do contêiner for diferente ou o estado do REC for incerto, guarde o erro e investigue antes de tentar novamente. Não apague arquivos de propriedade nem remova contêineres à força para contornar as verificações.
 
 ## Releases para Linux { #linux-releases }
 
-<!-- include: rc1_download_links -->
+<!-- include: rc2_download_links -->
