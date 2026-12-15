@@ -37,6 +37,10 @@
   {% else %}
     {{ super() }}
   {% endif %}
+  {% if page.meta.arduino_pinout %}
+    {% include "partials/arduino_pinout.html" %}
+    <script defer src="{{ 'assets/arduino/pinout.js' | url }}"></script>
+  {% endif %}
   {% if page.meta.releases %}
     {% set labels = page.meta.releases %}
     <div class="release-list"
