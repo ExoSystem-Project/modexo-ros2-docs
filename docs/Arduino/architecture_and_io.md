@@ -118,11 +118,6 @@ alias must be resolved against the selected board core, not assumed to be D4.
 | Power/reference/ground | Board +3V3, VIN, VUSB, AREF and GND | Rails are not application GPIO. Board VUSB jumper behavior is documented by the manufacturer; actual EXO power distribution is unknown |
 | Legacy BLE helpers | Separate, uncalled library helpers contain other pin usage | Their servo pin and built-in LED are not the active UDP sketch's pin map |
 
-The [official product FAQ][board-product] explains the VUSB jumper and A4/A5
-pull-ups. No external connector pin order, wire color, shielding, ground-return
-design, sensor supply, level shifter, current driver or servo power rail can be
-deduced from these GPIO declarations.
-
 ### Left/right configuration and comment discrepancies
 
 The operator reports occasional pin failures during prior use. The underlying
