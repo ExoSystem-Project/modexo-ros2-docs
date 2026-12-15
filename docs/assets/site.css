@@ -553,6 +553,339 @@ article.md-typeset .arduino-diagram-caption {
   text-align: start;
 }
 
+.arduino-pinout {
+  container: arduino-pinout / inline-size;
+  padding: clamp(.55rem, 2vw, 1rem);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .65rem;
+  background-color: var(--md-code-bg-color);
+  --pinout-active: #2471dc;
+}
+
+[data-md-color-scheme="slate"] .arduino-pinout { --pinout-active: #62a1ff; }
+
+.arduino-pinout__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.arduino-pinout__tabs button {
+  min-height: 2.4rem;
+  padding: .35rem .2rem;
+  border-bottom: .15rem solid transparent;
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.arduino-pinout__tabs button[aria-selected="true"] {
+  border-bottom-color: var(--pinout-active);
+  color: var(--md-default-fg-color);
+}
+
+.arduino-pinout button:focus-visible {
+  outline: 2px solid var(--pinout-active);
+  outline-offset: 3px;
+}
+
+.md-typeset .arduino-pinout-sources {
+  color: var(--md-default-fg-color--light);
+  font-size: .73rem;
+}
+
+article.md-typeset .arduino-pinout :is(p, dd),
+article.md-typeset p.arduino-pinout-sources {
+  text-align: start;
+  hyphens: manual;
+}
+
+.arduino-pinout__explorer { margin-top: .65rem; }
+
+.arduino-pinout__stage {
+  position: relative;
+  display: grid;
+  grid-template-areas: "map detail";
+  grid-template-columns: minmax(0, min(54%, 16rem)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.3rem, 1cqi, .55rem);
+  padding: clamp(.35rem, 2cqi, .9rem);
+  border-radius: .45rem;
+  background: #bdbdbd;
+}
+
+.arduino-pinout__marker[aria-pressed="true"] { z-index: 2; }
+
+.arduino-pinout__stage[data-selected-side="left"] {
+  grid-template-areas: "detail map";
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(54%, 16rem));
+}
+
+.arduino-pinout__stage:not([data-selected-side]) {
+  grid-template-areas: "map";
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.arduino-pinout__stage:not([data-selected-side]) .arduino-pinout__map {
+  width: min(54%, 16rem);
+}
+
+.arduino-pinout__map {
+  position: relative;
+  grid-area: map;
+  justify-self: center;
+  width: min(100%, 16rem);
+  aspect-ratio: 5 / 8;
+}
+
+.arduino-pinout__map img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent),
+              linear-gradient(transparent, #000 16% 84%, transparent);
+  mask-composite: intersect;
+}
+
+.arduino-pinout [data-category="analog"] { --pinout-category: #85345e; }
+.arduino-pinout [data-category="digital"] { --pinout-category: #245c92; }
+.arduino-pinout [data-category="i2c"] { --pinout-category: #17684e; }
+.arduino-pinout [data-category="power"] { --pinout-category: #843e18; }
+.arduino-pinout [data-category="system"] { --pinout-category: #505564; }
+
+.arduino-pinout__marker {
+  position: absolute;
+  top: var(--pin-y);
+  width: 25%;
+  height: 4.2%;
+  padding: 0;
+  transform: translateY(-50%);
+  color: white;
+  font: inherit;
+  font-size: clamp(.49rem, 1.35cqi, .65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  --pinout-marker: var(--pinout-category);
+}
+
+.arduino-pinout__marker[data-side="left"] { right: 71.8%; }
+.arduino-pinout__marker[data-side="right"] { left: 71.8%; }
+.arduino-pinout__marker:is(:hover, [aria-pressed="true"]) { --pinout-marker: #14213a; }
+
+.arduino-pinout__marker::before {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  transform: translateY(-50%);
+  background-color: var(--pinout-marker);
+  content: "";
+}
+
+.arduino-pinout__marker::after {
+  position: absolute;
+  top: 50%;
+  width: clamp(.25rem, 1.35cqi, .44rem);
+  aspect-ratio: 1;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background-color: var(--pinout-marker);
+  content: "";
+}
+
+.arduino-pinout__marker[data-side="left"]::after { right: 0; transform: translate(50%, -50%); }
+.arduino-pinout__marker[data-side="right"]::after { left: 0; transform: translate(-50%, -50%); }
+
+.arduino-pinout__pin-badge {
+  position: absolute;
+  top: 50%;
+  min-width: 2.45em;
+  padding: .12em .3em;
+  transform: translateY(-50%);
+  border-radius: .22rem;
+  background-color: var(--pinout-marker);
+}
+
+.arduino-pinout__marker[data-side="left"] .arduino-pinout__pin-badge { left: 0; }
+.arduino-pinout__marker[data-side="right"] .arduino-pinout__pin-badge { right: 0; }
+.arduino-pinout__marker[aria-pressed="true"] .arduino-pinout__pin-badge { box-shadow: 0 0 0 1px #fff, 0 0 0 3px #14213a; }
+
+.arduino-pinout__pin-connection {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #17202b;
+  font-size: clamp(.49rem, 1.65cqi, .78rem);
+  white-space: nowrap;
+}
+
+.arduino-pinout__marker[data-side="left"] .arduino-pinout__pin-connection {
+  right: calc(100% + .35rem);
+}
+
+.arduino-pinout__marker[data-side="right"] .arduino-pinout__pin-connection {
+  left: calc(100% + .35rem);
+}
+
+#pinout-project .arduino-pinout__stage:not([data-selected-side]) .arduino-pinout__pin-connection {
+  display: block;
+}
+
+.arduino-pinout__detail {
+  display: grid;
+  grid-area: detail;
+  grid-template-rows: auto 1fr auto;
+  align-self: stretch;
+  position: relative;
+  z-index: 2;
+  gap: .55rem;
+  min-width: 0;
+  padding: clamp(.45rem, 2cqi, 1rem);
+  border-radius: .7rem;
+  background: var(--pinout-bubble);
+  font-size: clamp(.63rem, 2.1cqi, .82rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  --pinout-bubble: color-mix(in srgb, var(--md-default-bg-color) 80%, transparent);
+}
+
+.arduino-pinout__detail[hidden] { display: none; }
+
+.arduino-pinout__close {
+  position: absolute;
+  z-index: 1;
+  top: .25rem;
+  right: .25rem;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: .3rem;
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.arduino-pinout__close:hover {
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color);
+}
+
+.arduino-pinout__detail::before {
+  position: absolute;
+  top: var(--bubble-arrow, 50%);
+  right: 100%;
+  width: var(--bubble-tail, 0px);
+  height: clamp(.65rem, 3cqi, 1.2rem);
+  transform: translateY(-50%);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  background: var(--pinout-bubble);
+  pointer-events: none;
+  content: "";
+}
+
+.arduino-pinout__detail[data-side="left"]::before {
+  right: auto;
+  left: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.arduino-pinout__detail--leaving {
+  position: absolute;
+  grid-area: auto;
+  pointer-events: none;
+}
+
+.arduino-pinout__detail[data-side="left"] { transform-origin: right center; }
+.arduino-pinout__detail[data-side="right"] { transform-origin: left center; }
+
+.arduino-pinout__pin-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .45rem;
+  padding-inline-end: 1.35rem;
+}
+
+.arduino-pinout__pin-title {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.arduino-pinout__pin-title [data-pin-label] {
+  flex: none;
+  display: inline-block;
+  padding: .1rem .35rem;
+  border-radius: .23rem;
+  background: var(--pinout-category);
+  color: white;
+}
+
+.arduino-pinout__pin-id span {
+  color: var(--md-default-fg-color--light);
+  font-size: .68rem;
+}
+
+.arduino-pinout__pin-functions {
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  padding-top: .4rem;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .arduino-pinout__detail p {
+  margin: .15rem 0 0;
+}
+
+.md-typeset .arduino-pinout__specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: .55rem .85rem;
+  margin: .75rem 0 0;
+  padding-top: .65rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: .75rem;
+}
+
+.md-typeset .arduino-pinout__specs dd { margin: .1rem 0 0; }
+.arduino-pinout__specs dt { font-weight: 700; }
+
+@container arduino-pinout (max-width: 23rem) {
+  .arduino-pinout__marker::before,
+  .arduino-pinout__pin-badge { display: none; }
+  .arduino-pinout__marker[aria-pressed="true"] .arduino-pinout__pin-badge { display: block; font-size: .45rem; }
+  .arduino-pinout__marker[aria-pressed="true"]::after { box-shadow: 0 0 0 1px #14213a; }
+
+  #pinout-project .arduino-pinout__stage:not([data-selected-side]) .arduino-pinout__map { width: 49%; }
+  #pinout-project .arduino-pinout__stage:not([data-selected-side]) .arduino-pinout__pin-badge {
+    display: block;
+    padding-block: 0;
+    font-size: .45rem;
+    line-height: 1;
+  }
+  #pinout-project .arduino-pinout__stage:not([data-selected-side]) .arduino-pinout__marker::before { display: block; }
+  .arduino-pinout__pin-connection { line-height: 1; }
+}
+
+@container arduino-pinout (max-width: 18rem) {
+  .arduino-pinout__pin-connection { font-size: 0; }
+  .arduino-pinout__pin-connection::after {
+    font-size: .49rem;
+    content: attr(data-compact);
+  }
+}
+
 .display-equation {
   display: flex;
   align-items: baseline;

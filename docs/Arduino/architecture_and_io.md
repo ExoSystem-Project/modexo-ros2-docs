@@ -1,6 +1,7 @@
 ---
 english_only: true
 arduino_reference: true
+arduino_pinout: true
 ---
 
 # Architecture & I/O
@@ -70,8 +71,8 @@ identify the same signals on the board.
 | <span class="pin-label pin-label--analog">A1</span> `PB02` | EMG1 · analog input (`EMG1_PIN`) | Explicit `INPUT`, raw ADC counts. |
 | <span class="pin-label pin-label--analog">A2</span> `PA11` <span class="pin-label pin-label--pwm">PWM</span> | EMG2 · analog input (`EMG2_PIN`) | Explicit `INPUT`, raw ADC counts. The EMG channel numbers identify inputs. Muscle assignment requires separate confirmation. |
 | <span class="pin-label pin-label--analog">A3</span> `PA10` <span class="pin-label pin-label--pwm">PWM</span> | Servo position feedback · analog input (`SERVO_PIN_ANALOG`) | The firmware converts ADC readings to joint degrees. It uses direct and filtered paths with no explicit `pinMode()`. |
-| <span class="pin-label pin-label--i2c">A4 / SDA</span> `PB08` | I²C data | Shared board bus for the onboard IMU. |
-| <span class="pin-label pin-label--i2c">A5 / SCL</span> `PB09` <span class="pin-label pin-label--pwm">PWM</span> | I²C clock | Clock line for the same bus. |
+| <span class="pin-label pin-label--i2c">A4 / SDA</span> `PB08` | Onboard IMU · I²C data | Shared board bus carrying accelerometer and gyroscope data. |
+| <span class="pin-label pin-label--i2c">A5 / SCL</span> `PB09` <span class="pin-label pin-label--pwm">PWM</span> | Onboard IMU · I²C clock | Clock for the same shared bus. |
 | <span class="pin-label pin-label--analog">A7</span> `PB03` | Force sensor · analog input (`FORCE_PIN`) | The firmware subtracts a 268-count offset, filters the reading and converts it to force or torque for control. It reads the pin with no explicit `pinMode()`. |
 | <span class="pin-label pin-label--digital">D2</span> `PB10` <span class="pin-label pin-label--pwm">PWM</span> | Motor power switch · left arm only (`MOSFET_PIN`) | Configured as `OUTPUT` only in `version = 1`. The helpers conditionally request HIGH on attach and LOW on detach. There is no explicit initial LOW write. |
 | <span class="pin-label pin-label--digital">D3</span> `PB11` <span class="pin-label pin-label--pwm">PWM</span> | Servo command · digital pulse output (`SERVO_PIN`) | An active mode attaches the servo. The firmware requests pulse widths in microseconds through `Servo.writeMicroseconds()`. |
@@ -79,6 +80,7 @@ identify the same signals on the board.
 | <span class="pin-label pin-label--digital">D5</span> `PA05` <span class="pin-label pin-label--pwm">PWM</span> | Unassigned in the replacement build | Servo command in the 10 December source snapshot. |
 | <span class="pin-label pin-label--digital">D8</span> `PA18` | Button 2 · digital input (`BUTTON2_PIN`) | `INPUT_PULLUP`. A stable LOW triggers local control deactivation after more than 50 ms. See [Embedded safety mechanisms](control.md#embedded-safety-mechanisms). |
 | <span class="pin-label pin-label--digital">D9</span> `PA20` <span class="pin-label pin-label--pwm">PWM</span> | Button 1 · digital input (`BUTTON1_PIN`) | `INPUT_PULLUP`. A stable LOW after more than 50 ms checks Wi-Fi status and toggles telemetry transmission. |
+| <span class="pin-label pin-label--digital">D13</span> `PA17` | Onboard LED · Wi-Fi fault (`PIN_LED`) | The missing-module loop attempts to blink the onboard LED. The installed Nano 33 IoT core resolves `PIN_LED` to D13. The replacement application setup explicitly configures the D4 status LED as output. |
 
 <ul class="pin-legend" role="list" aria-label="Pin color legend" tabindex="0">
   <li><span class="pin-label pin-label--analog">Analog input</span></li>
@@ -97,25 +99,40 @@ provided serial output showing Wi-Fi connection and UDP listener startup.
 A PlatformIO build completed with these assignments. Sensor reception and
 physical servo response remain unverified.
 
+### Arduino Nano 33 IoT pinout
+
+![Top view of the Arduino Nano 33 IoT with the USB connector on the left and 15 contacts along each edge.](../assets/arduino/nano_33_iot_top.png){ #arduino-pinout-render width="1600" height="1000" loading="lazy" }
+
+Top-view render adapted from **Arduino Nano 33 IoT** by AppliedSBC, under
+[CC BY-SA 4.0][render-license]. [Model credits and changes][render-credits] ·
+[Original top-view render](../assets/arduino/nano_33_iot_top.png) ·
+[Arduino pinout][board-pinout] · [Board datasheet][board-manual] ·
+[SAMD21 datasheet][chip-datasheet]
+{ .arduino-pinout-sources }
+
+### Earlier assignments
+
 The 10 December source snapshot assigns EMG1 to A2, EMG2 to A1 and servo
 command to D5. The 1 December snapshot assigns position feedback to A0,
 EMG1 to A3, EMG2 to A2 and servo command to D6.
 [10 December pin definitions][pins] · [1 December pin definitions][previous-pins] ·
 [Pin initialization][init] · [Button handling][buttons] · [Motor helpers][motor]
 
-An initial level is only claimed when explicitly written. A source declaration
-or `pinMode()` call is not a measurement of a powered pin. The missing-Wi-Fi-module
-loop uses board-defined `PIN_LED`, rather than the application `LED_PIN`; that
-alias must be resolved against the selected board core, not assumed to be D4.
+The Project connections map follows the local
+`Arduino/eduexo_right_firmware` PlatformIO source for `version = 2`,
+including `getData()`, `initializePins()` and `checkWiFiModule()`.
+The installed [Arduino SAMD board variant (1.8.14)][board-variant] resolves the I²C and onboard LED
+aliases. The operator confirmed that the right-arm Arduino receives power
+through VIN. The supply voltage and exact GND header contact are unverified.
 
 ### Internal interfaces and signals outside the application table
 
 | Interface | Code / board evidence | Use and limits |
 | --- | --- | --- |
 | IMU I2C | Supplied driver creates its normal non-UNO-WiFi-Rev2 instance on `Wire`, address `0x6A` | Nano 33 IoT A4/SDA and A5/SCL are shared board I2C signals; keep their documented bus role distinct from general analog inputs |
-| Wi-Fi module | WiFiNINA manages the board radio interface | Application UDP is not a UART pin assignment; internal radio wiring belongs to the board design |
+| Wi-Fi module | WiFiNINA manages the onboard NINA-W102 through the board's internal SPI1 interface | The external SPI header contacts have no project radio assignment |
 | USB serial | `Serial.begin(115200)` | Diagnostic channel; the sketch does not create a `Serial1` protocol on RX/TX |
-| Power/reference/ground | Board +3V3, VIN, VUSB, AREF and GND | Rails are not application GPIO. Board VUSB jumper behavior is documented by the manufacturer; actual EXO power distribution is unknown |
+| Power/reference/ground | The operator confirmed VIN as the right-arm Arduino supply input | Both GND contacts are board ground. The physical return contact and supply voltage are unverified. +3V3, VUSB and AREF are board references. |
 | Legacy BLE helpers | Separate, uncalled library helpers contain other pin usage | Their servo pin and built-in LED are not the active UDP sketch's pin map |
 
 ### Left/right configuration and comment discrepancies
@@ -218,3 +235,7 @@ description; historical behavior must not be copied into this reference.
 [board-pinout]: https://content.arduino.cc/assets/Pinout-NANO33IoT_latest.pdf
 [board-pwm]: https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino
 [board-product]: https://store.arduino.cc/products/arduino-nano-33-iot
+[chip-datasheet]: https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf
+[board-variant]: https://github.com/arduino/ArduinoCore-samd/blob/1.8.14/variants/nano_33_iot/variant.h
+[render-license]: https://creativecommons.org/licenses/by-sa/4.0/
+[render-credits]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/81c1b58/docs/Arduino/assets/arduino_nano_33_iot/ATTRIBUTION.md

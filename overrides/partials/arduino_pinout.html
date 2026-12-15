@@ -1,0 +1,43 @@
+<template id="arduino-pinout-template">
+  <div class="arduino-pinout" role="region" aria-labelledby="arduino-nano-33-iot-pinout">
+    <div class="arduino-pinout__tabs" role="tablist" aria-label="Pinout view">
+      <button type="button" role="tab" id="pinout-project-tab"
+              aria-controls="pinout-project" aria-selected="true">Project connections</button>
+      <button type="button" role="tab" id="pinout-board-tab"
+              aria-controls="pinout-board" aria-selected="false" tabindex="-1">Board specifications</button>
+    </div>
+    <div id="pinout-project" role="tabpanel" aria-labelledby="pinout-project-tab">
+      <div class="arduino-pinout__explorer">
+        <div class="arduino-pinout__stage">
+          <div class="arduino-pinout__map" aria-label="Top view pin map with USB at the bottom" role="group"></div>
+          <div class="arduino-pinout__detail" role="status" aria-atomic="true" hidden>
+            <button type="button" class="arduino-pinout__close" aria-label="Close pin details">×</button>
+            <header class="arduino-pinout__pin-id">
+              <div class="arduino-pinout__pin-title">
+                <strong data-pin-label></strong>
+                <strong data-pin-function></strong>
+              </div>
+              <span data-pin-port></span>
+              <span data-pin-header></span>
+            </header>
+            <p data-pin-description></p>
+            <div class="arduino-pinout__pin-functions">
+              <strong>Pin functions</strong>
+              <p data-pin-capabilities></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="pinout-board" role="tabpanel" aria-labelledby="pinout-board-tab" hidden>
+      <dl class="arduino-pinout__specs">
+        <div><dt>Microcontroller</dt><dd>SAMD21G18A · Arm Cortex‑M0+ · 48 MHz</dd></div>
+        <div><dt>Memory</dt><dd>256 KB flash · 32 KB SRAM</dd></div>
+        <div><dt>I/O</dt><dd>3.3 V logic · 7 mA maximum per I/O pin</dd></div>
+        <div><dt>Analog</dt><dd>8 ADC inputs · 10-bit DAC on A0</dd></div>
+        <div><dt>Wired interfaces</dt><dd>USB · UART · SPI · I²C</dd></div>
+        <div><dt>Wireless</dt><dd>NINA-W102 · Wi-Fi and Bluetooth Low Energy</dd></div>
+      </dl>
+    </div>
+  </div>
+</template>
