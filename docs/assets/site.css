@@ -20,6 +20,12 @@
   margin-block: 0.125rem;
 }
 
+@media (min-width: 82em) {
+  .md-grid {
+    max-width: min(96rem, 95%);
+  }
+}
+
 .md-typeset table:not([class]) th {
   font-weight: 700;
 }
@@ -359,13 +365,20 @@ a.doc-github-link:hover {
   --md-default-bg-color: #fff;
 }
 
-article.md-content__inner.md-typeset :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption),
-article.md-content__inner.md-typeset table:not([class]) :is(th, td) {
+article.md-content__inner.md-typeset :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption) {
   text-align: justify;
 }
 
-article.md-content__inner.md-typeset :is(p, li, dd, blockquote, td, figcaption) {
+article.md-content__inner.md-typeset table:not([class]) :is(th, td):not([style]) {
+  text-align: start;
+}
+
+article.md-content__inner.md-typeset :is(p, li, dd, blockquote, figcaption) {
   hyphens: auto;
+}
+
+article.md-content__inner.md-typeset code {
+  hyphens: manual;
 }
 
 [data-md-color-scheme="default"] .md-typeset :is(.behavior-color--yellow, .behavior-color--blue, .behavior-color--red) {
@@ -477,6 +490,54 @@ article.md-content__inner.md-typeset :is(p, li, dd, blockquote, td, figcaption) 
 .arduino-diagram {
   display: inline-block;
   max-width: 100%;
+}
+
+.md-typeset ul.pin-legend:not([hidden]) {
+  display: flex;
+  gap: .35rem;
+  margin: .65rem 0;
+  padding: 0 0 .2rem;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.md-typeset ul.pin-legend > li {
+  flex: none;
+  margin: 0;
+}
+
+.pin-legend:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 3px;
+}
+
+.pin-label {
+  display: inline-block;
+  padding: .12em .45em;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  color: var(--pin-color);
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.pin-label--analog { --pin-color: #85345e; }
+.pin-label--digital { --pin-color: #245c92; }
+.pin-label--pwm { --pin-color: #6543a5; }
+.pin-label--i2c { --pin-color: #17684e; }
+.pin-label--fault { --pin-color: #9c4221; }
+
+[data-md-color-scheme="slate"] .pin-label--analog { --pin-color: #f2a5ce; }
+[data-md-color-scheme="slate"] .pin-label--digital { --pin-color: #94c9fc; }
+[data-md-color-scheme="slate"] .pin-label--pwm { --pin-color: #cbb8ff; }
+[data-md-color-scheme="slate"] .pin-label--i2c { --pin-color: #80d5b2; }
+[data-md-color-scheme="slate"] .pin-label--fault { --pin-color: #ffb389; }
+
+@media (max-width: 38em) {
+  .md-typeset table:not([class]):has(.pin-label) :is(th, td) {
+    padding: .55rem .6rem;
+  }
 }
 
 .arduino-diagram img {

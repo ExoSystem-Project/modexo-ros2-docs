@@ -59,21 +59,43 @@ behavior**, without assigning an uninspected physical IMU revision.
 
 ### Application pin assignments
 
-Assignments come from [EduExo.h, lines 30–52][pins]; setup comes from
-[initializePins()][init], [button handling][buttons] and [motor helpers][motor].
-MCU port aliases in the second column come from the manufacturer pinout.
+The table follows the **10 December 2026 firmware reference** with
+`version = 2` (right arm). Pin labels and SAMD21 port names identify the
+same signals on the Nano 33 IoT. [Arduino pinout][board-pinout] · [Firmware pin definitions][pins]
 
-| Function / symbol | Arduino label / SAMD21 port | Direction and signal | Source setup / initial behavior | Interpretation |
-| --- | --- | --- | --- | --- |
-| Position feedback, `SERVO_PIN_ANALOG` | A3 / PA10 | Analog input | Read with `analogRead()`; no explicit `pinMode()` or pull-up call for this input | ADC value converted to joint degrees; direct and filtered paths coexist |
-| Force, `FORCE_PIN` | A7 / PB03 | Analog input | No explicit pin-mode or pull-up call; software offset is 268 counts | Offset-corrected and filtered counts; converted to force/torque for control |
-| EMG channel 1, `EMG1_PIN` | A2 / PA11 | Analog input | Explicit `INPUT` | Raw `analogRead()` counts; channel is not an anatomical muscle label |
-| EMG channel 2, `EMG2_PIN` | A1 / PB02 | Analog input | Explicit `INPUT` | Same processing as channel 1 |
-| Servo command, `SERVO_PIN` | D5 / PA05 | Digital pulse output through Servo | Not attached by `setup()`; attached by an active mode | Pulse width requested in microseconds; actual period/library limits unverified |
-| Status LED, `LED_PIN` | D4 / PA07 | Digital output | Explicit `OUTPUT`; blink calls occur around startup and errors; connection paths write HIGH | Source uses HIGH for a connected indication; physical LED polarity unverified |
-| Button 1, `BUTTON1_PIN` | D9 / PA20 | Digital input, software active LOW | `INPUT_PULLUP`; stable LOW generates an event after more than 50 ms debounce | Wi-Fi status and telemetry-transmission toggle |
-| Button 2, `BUTTON2_PIN` | D8 / PA18 | Digital input, software active LOW | `INPUT_PULLUP`; same debounce behavior | Calls local control deactivation; details in [Embedded safety mechanisms](control.md#embedded-safety-mechanisms) |
-| Motor power switch, `MOSFET_PIN` | D2 / PB10 | Digital output only for `version == 1` | `OUTPUT` only for left-arm selection; no explicit initial LOW write | HIGH requested on attach and LOW on detach, conditionally; not used as a power cutoff for `version == 2` |
+| Arduino pin / SAMD21 | Firmware function | Configuration and evidence |
+| --- | --- | --- |
+| <span class="pin-label pin-label--analog">A1</span> `PB02` | EMG2 · analog input (`EMG2_PIN`) | Explicit `INPUT`, raw ADC counts. <span class="pin-label pin-label--fault">Reported fault</span> The EMG1 comment describes a past failure on A1. This revision reads EMG2 here. |
+| <span class="pin-label pin-label--analog">A2</span> `PA11` <span class="pin-label pin-label--pwm">PWM</span> | EMG1 · analog input (`EMG1_PIN`) | Explicit `INPUT`, raw ADC counts. The channel number identifies an input, with muscle assignment to be confirmed separately. |
+| <span class="pin-label pin-label--analog">A3</span> `PA10` <span class="pin-label pin-label--pwm">PWM</span> | Servo position feedback · analog input (`SERVO_PIN_ANALOG`) | The firmware converts ADC readings to joint degrees. It uses direct and filtered paths, with no explicit `pinMode()`. <span class="pin-label pin-label--fault">Reported fault</span> The position-feedback comment describes A3 as damaged. This revision reads position here. |
+| <span class="pin-label pin-label--i2c">A4 / SDA</span> `PB08` | I²C data | Shared board bus for the onboard IMU. |
+| <span class="pin-label pin-label--i2c">A5 / SCL</span> `PB09` <span class="pin-label pin-label--pwm">PWM</span> | I²C clock | Clock line for the same bus. |
+| <span class="pin-label pin-label--analog">A7</span> `PB03` | Force sensor · analog input (`FORCE_PIN`) | The firmware subtracts a 268-count offset, filters the reading and converts it to force or torque for control. It reads the pin with no explicit `pinMode()`. |
+| <span class="pin-label pin-label--digital">D2</span> `PB10` <span class="pin-label pin-label--pwm">PWM</span> | Motor power switch · left arm only (`MOSFET_PIN`) | Configured as `OUTPUT` only in `version = 1`. The helpers conditionally request HIGH on attach and LOW on detach. There is no explicit initial LOW write. |
+| <span class="pin-label pin-label--digital">D3</span> `PB11` <span class="pin-label pin-label--pwm">PWM</span> | Unassigned in this sketch | <span class="pin-label pin-label--fault">Reported fault</span> The servo command comment describes D3 as damaged. |
+| <span class="pin-label pin-label--digital">D4</span> `PA07` | Status LED · digital output (`LED_PIN`) | Explicit `OUTPUT`. Blinks during startup and errors, and the connection path requests HIGH. Physical LED polarity remains unverified. |
+| <span class="pin-label pin-label--digital">D5</span> `PA05` <span class="pin-label pin-label--pwm">PWM</span> | Servo command · digital pulse output (`SERVO_PIN`) | An active mode attaches the servo. The firmware requests pulse widths in microseconds through `Servo.writeMicroseconds()`. The pulse period and library limits remain unverified. |
+| <span class="pin-label pin-label--digital">D8</span> `PA18` | Button 2 · digital input (`BUTTON2_PIN`) | `INPUT_PULLUP`. A stable LOW triggers local control deactivation after more than 50 ms. See [Embedded safety mechanisms](control.md#embedded-safety-mechanisms). |
+| <span class="pin-label pin-label--digital">D9</span> `PA20` <span class="pin-label pin-label--pwm">PWM</span> | Button 1 · digital input (`BUTTON1_PIN`) | `INPUT_PULLUP`. A stable LOW after more than 50 ms checks Wi-Fi status and toggles telemetry transmission. |
+
+<ul class="pin-legend" role="list" aria-label="Pin color legend" tabindex="0">
+  <li><span class="pin-label pin-label--analog">Analog input</span></li>
+  <li><span class="pin-label pin-label--digital">Digital I/O</span></li>
+  <li><span class="pin-label pin-label--pwm">PWM capable (~)</span></li>
+  <li><span class="pin-label pin-label--i2c">I²C bus</span></li>
+  <li><span class="pin-label pin-label--fault">Reported fault</span></li>
+</ul>
+
+The pin color identifies the signal category. The separate **PWM** label
+matches Arduino's `~` notation for supported PWM outputs. A pin can support
+PWM and serve as an analog input, digital input or I²C line in this firmware.
+[Arduino PWM reference][board-pwm]
+
+The fault labels record historical source comments. The electrical condition of
+A1, A3 and D3 remains unverified. The earlier 1 December snapshot assigns
+position feedback to A0, EMG1 to A3, EMG2 to A2 and servo command to D6.
+[Earlier pin definitions][previous-pins] · [10 December setup][init] ·
+[Button handling][buttons] · [Motor helpers][motor]
 
 An initial level is only claimed when explicitly written. A source declaration
 or `pinMode()` call is not a measurement of a powered pin. The missing-Wi-Fi-module
@@ -115,8 +137,8 @@ calibration. Merely changing `version` cannot validate that configuration.
 
 | Location / comment | Executable declaration or behavior | Documentation treatment |
 | --- | --- | --- |
-| Servo output comment names digital pins 3/6 | `SERVO_PIN = 5` | D5 is the active assignment; old pin comments are not wiring evidence |
-| Position/EMG comments mention damaged or earlier pins | Current constants are A3, A2 and A1 respectively | Retain comments as history; do not infer a repaired physical channel |
+| Servo output comment names digital pins 3/6 | `SERVO_PIN = 5` | Use D5 for this source revision |
+| Position/EMG comments name earlier assignments and reported faults | Position feedback uses A3, EMG1 uses A2 and EMG2 uses A1 | See the fault labels in [Application pin assignments](#application-pin-assignments) |
 | `T_s` header comment says milliseconds | Sketch computes 0.01 and gate multiplies by 1000 | Use seconds for dynamics; milliseconds for the gate |
 | Admittance comment mentions 0.2 degrees | `angle_bound = 0.4` | Describe the 0.4-degree executable comparison |
 | UDP/reconnect comments mention Bluetooth | Calls use WiFiUDP | Describe UDP, retaining the original source untouched |
@@ -178,6 +200,7 @@ description; historical behavior must not be copied into this reference.
 [glossary]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/3fe501feb92112e2e38eb307fee90db169336a79/docs/ROS2/ros2_glossary.md
 [buttons]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/3fe501feb92112e2e38eb307fee90db169336a79/Arduino/updated_arduino_code_20261210/ArduinoCode/ArduinoCode.ino#L164
 [pins]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/3fe501feb92112e2e38eb307fee90db169336a79/Arduino/updated_arduino_code_20261210/libraries/EduExo/src/EduExo.h#L30
+[previous-pins]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/3fe501feb92112e2e38eb307fee90db169336a79/Arduino/EduExoCode_Demo03122026/libraries/EduExo/src/EduExo.h#L28
 [init]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/3fe501feb92112e2e38eb307fee90db169336a79/Arduino/updated_arduino_code_20261210/libraries/EduExo/src/utility/helpers/initializePins.cpp#L2
 [motor]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/3fe501feb92112e2e38eb307fee90db169336a79/Arduino/updated_arduino_code_20261210/libraries/EduExo/src/utility/motor/motorfunctions.cpp#L22
 [acquisition]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/3fe501feb92112e2e38eb307fee90db169336a79/Arduino/updated_arduino_code_20261210/libraries/EduExo/src/utility/sensors/getData.cpp#L7
@@ -188,4 +211,5 @@ description; historical behavior must not be copied into this reference.
 [imu-read]: https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/3fe501feb92112e2e38eb307fee90db169336a79/Arduino/updated_arduino_code_20261210/libraries/EduExo/src/utility/sensors/IMURead.cpp#L5
 [board-manual]: https://docs.arduino.cc/resources/datasheets/ABX00027-datasheet.pdf
 [board-pinout]: https://content.arduino.cc/assets/Pinout-NANO33IoT_latest.pdf
+[board-pwm]: https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino
 [board-product]: https://store.arduino.cc/products/arduino-nano-33-iot
