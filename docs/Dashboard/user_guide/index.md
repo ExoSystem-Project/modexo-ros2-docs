@@ -21,6 +21,9 @@ source revision `dc8d899b183185e4e4363b4573519fa5692edb20`. The 8 December
 > in a browser on the PC where the Dashboard is running.
 > See the [operator guides for the Linux release](https://github.com/ExoSystem-Project/modexo-ros2-docs/releases/tag/v0.3.0-rc.1) for setup instructions.
 
+[Chapter 14](14_recording_sessions.md) documents the separate end-to-end
+recording test on the corrected local candidate with simulated exoskeleton input.
+
 ## Chapters
 
 | Chapter | Focus |
@@ -38,7 +41,7 @@ source revision `dc8d899b183185e4e4363b4573519fa5692edb20`. The 8 December
 | [11. EMG calibration and visualization](11_emg_calibration_and_visualization.md) | EMG setpoints, shared chart and region indicators. |
 | [12. Experimental EMG analysis](12_experimental_emg_analysis.md) | Development notice only; no functional demonstration. |
 | [13. Operator and exoskeleton control](13_operator_and_exoskeleton_control.md) | Local authentication and simulated controller examples. |
-| [14. Recording sessions — REC](14_recording_sessions.md) | Untested recording warning and inactive controls. |
+| [14. Recording sessions — REC](14_recording_sessions.md) | Starting, stopping, ZIP download and simulated test results. |
 | [15. Importing recordings for analysis](15_importing_recordings.md) | ZIP validation, session selection and processing. |
 | [16. Default Analysis](16_default_analysis.md) | Computed static plots and statistics. |
 | [17. Advanced Analysis and Game replay](17_advanced_analysis_and_game_replay.md) | Channels, intervals, expanded views and recorded geometry. |

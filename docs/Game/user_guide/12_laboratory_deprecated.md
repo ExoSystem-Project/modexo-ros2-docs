@@ -10,8 +10,9 @@ english_only: true
 > can be recognized. Deprecation is documented here; the current player does not
 > display this notice itself.
 
-Recording through the Dashboard remains
-untested and may not work in the current version.
+The [Dashboard recording chapter](../../Dashboard/user_guide/14_recording_sessions.md)
+describes the replacement workflow and its end-to-end test on a local
+candidate with simulated exoskeleton input.
 
 ## Where it appears
 

@@ -33,8 +33,8 @@ History is bounded to five minutes / 60,000 points; it is not a lossless recorde
 Open Settings → **History diagnostics** to inspect source, relay/browser/render
 rates, bounds and delivery information. Distinguish the sensor reception cadence
 from relay delivery and chart redraw frequency. After a disconnect, confirm that
-the source/session and newest samples match the current run. REC has a separate,
-unverified Dashboard workflow described in [chapter 14](14_recording_sessions.md).
+the source/session and newest samples match the current run. For session storage
+and export, follow the REC workflow in [chapter 14](14_recording_sessions.md).
 
 ---
 

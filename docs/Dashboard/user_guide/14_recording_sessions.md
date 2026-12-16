@@ -7,29 +7,48 @@ dashboard_guide: true
 
 [Guide index](index.md) · [← Previous: 13. Operator and exoskeleton control](13_operator_and_exoskeleton_control.md) · [Next: 15. Importing recordings for analysis →](15_importing_recordings.md)
 
-> Recording sessions through the Dashboard has not yet been tested and may not work on the current version.
+Dashboard recording passed end-to-end testing on the corrected local candidate
+on 14 December 2026. The test ran on one PC with simulated exoskeleton packets
+and the real ROS 2 Jazzy, Dashboard, recorder and Unity Game components.
+Physical exoskeleton, two-PC and installed-release acceptance remain pending.
 
-The **Recording Options** card exposes the intended session recording controls.
-Add it from Edit Dashboard if it is absent from the saved profile. Its data
-selection distinguishes exoskeleton data and Game data; inspect the selection
-before any future recording test. A partial selection is not complete acquisition.
+Add the **Recording** card from **Edit Dashboard** if it is absent from your
+profile. Sign in as a local operator and check that the source is available.
+Under **Recording sources**, select **Exo data**, **Game data**, or both.
+This selection controls what the session stores. Starting acquisition and
+selecting data leave REC idle until you explicitly start it.
 
 [![Inactive Recording card with data selection and REC control](../../assets/dashboard/32_recording_inactive.png)](../../assets/dashboard/32_recording_inactive.png){ data-dashboard-figure="recording-inactive" }
 
-*Disposable operational fixture with recording status IDLE. REC was not clicked and no recording was created. Click the image to open the full-resolution PNG.*
+*Recording card at IDLE in the guide's illustrative fixture. Click the image to open the full-resolution PNG.*
 
-The current interface provides **REC**, an intended recording timer/status and
-**STOP** for an active session. According to the implementation, an accepted
-start is meant to create a recording owned by the operator; stopping is meant
-to finalize it and prepare an export/download job. Pending, completion and failure
-messages are intended to distinguish the steps. These descriptions document the
-existing controls and intended behavior; this guide does not establish that the
-Dashboard recording or download path works in this version.
+## Record and download a session
 
-Opening the Dashboard, selecting fields, starting full acquisition or preparing
-this documentation does not implicitly start REC. Recording acceptance remains
-a separate future test. The next chapters use a ZIP authored directly from
-synthetic tables; it was not recorded through these controls.
+1. Select **REC** and wait for the **Recording** status. If prompted to restart
+   the Game, choose **Restart and record** or **Record partial session** to
+   continue from the current point.
+2. Select **STOP** in the Dashboard. A Dashboard-owned recording can span
+   multiple Game trials. Wait for **Recording finalized** and keep the
+   Orchestrator–Dashboard connection open while the ZIP is prepared and transferred.
+3. Check that the ZIP appears in the browser's downloads. If you cancel the
+   download, use **Download ZIP** to retrieve the same export.
+4. Open the ZIP in [Default or Advanced Analysis](15_importing_recordings.md)
+   and confirm the session and selected channels.
+
+If the Dashboard backend loses ownership of an active session, the recorder
+finalizes it as incomplete. The Dashboard shows **Incomplete recording** and the
+session is ineligible for ZIP export.
+
+## What the test verified
+
+The test verified Exo-only, Game-only and combined sessions, including
+finalization, matching ZIP exports and import of a recorded combined ZIP in
+both analysis profiles. The analysis used a 512 MiB table budget and writable
+Jupyter runtime directories. Across 13 complete recordings, the recorder
+reported zero internal queue drops. Two runs had 37 missing input sequence IDs
+in total. Mean Game frame rates with REC were 59.87 FPS at 720p and 59.86 FPS
+at 1080p in the measured runs. See the [end-to-end test report (project access required)](https://gitlab.lrz.de/00000000014CB6ED/eduexo_game_ros2/-/blob/ebcffce5458bf50bd2edb5e3f149626576e953ac/docs/ROS2/simulated_recording_e2e_test_report_20261214.md)
+for the candidate configuration, integrity checks and recovery scenarios.
 
 ---
 

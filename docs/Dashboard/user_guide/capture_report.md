@@ -14,8 +14,9 @@ preserves the full session record.
 This edition of the [guide](index.md) contains 18 English chapters, an index,
 previous/next navigation and 39 original desktop PNGs. Seventeen
 functional chapters have relevant screenshots. Chapter 12 contains only the
-approved development notice, apart from its heading and navigation. Chapter 14
-begins with the approved recording warning and shows an inactive recording card.
+approved development notice, apart from its heading and navigation. The original Chapter 14
+showed an inactive recording card. The later simulated recording test is
+documented in the [updated recording chapter](14_recording_sessions.md).
 Chapter 8 has eight illustrations covering editing, configuration, dimensions,
 movement, metric separation/grouping, transposition and saving.
 

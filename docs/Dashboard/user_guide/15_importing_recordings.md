@@ -23,6 +23,10 @@ ZIP should be corrected at its source, not renamed to bypass validation.
 
 *Authored checksummed synthetic archive with two sessions, 25 Hz telemetry, Game samples/events and object geometry. No personal recording or Dashboard REC was used. Click the image to open the full-resolution PNG.*
 
+The separate end-to-end recording test also imported a combined Exo and Game
+ZIP captured using Dashboard REC and completed both analysis profiles. See
+[chapter 14](14_recording_sessions.md) for the tested configuration.
+
 Choose a **Recording session**, then the Default/Advanced profile and **Run
 analysis**. The steps show load, validate, preprocess, analysis, visualization
 and Game processing where applicable. Open Analysis Overview/Technical details
