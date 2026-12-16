@@ -18,7 +18,9 @@ and Debug. The title screen still uses the name **EDUEXO**.
 
 > **Deprecated:** Laboratory remains available in this version and will be
 > removed in a future release. Session recording is moving to the Dashboard.
-> Chapter 12 documents the legacy interface while it is still visible.
+> Chapter 12 documents the legacy interface while it is still visible. See the
+> [Dashboard recording chapter](../../Dashboard/user_guide/14_recording_sessions.md)
+> for the current workflow and the scope of its simulated acceptance test.
 
 The annotated menu, HUD and results screenshots include lettered callouts. Select an image to open its original capture.
 

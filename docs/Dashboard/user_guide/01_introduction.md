@@ -28,9 +28,9 @@ Read a requested value and its authoritative confirmation separately.
 
 The screenshots use disposable DEMO/fixture data, or an authored synthetic ZIP
 processed by the real analysis service. They do not establish ROS, hardware or
-clinical validation. No Dashboard recording was started. Experimental EMG
-analysis is covered only by the notice in [chapter 12](12_experimental_emg_analysis.md).
-The recording limitation is stated in [chapter 14](14_recording_sessions.md).
+clinical validation. Experimental EMG analysis is covered by the notice in
+[chapter 12](12_experimental_emg_analysis.md). The separate simulated
+end-to-end recording test and its scope are described in [chapter 14](14_recording_sessions.md).
 
 ---
 
